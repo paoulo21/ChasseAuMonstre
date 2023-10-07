@@ -1,12 +1,11 @@
 # ** _CHASSE AU MONSTRE_ **
 
-Développé par <HOCINE CHEBOUT> / <ILLIES DOUHAB> / <MANEL DOUHAB>  / <PAUL-LOUIS GOMIS>
+Développés par HOCINE CHEBOUT, ILLIES DOUHAB, MANEL DOUHAB & PAUL-LOUIS GOMIS
 
 Contacts :
 * <hocine.chebout.etu@univ-lille.fr>
 * <manel.boumansour.etu@univ-lille.fr>
 * <illies.douhab.etu@univ-lille.fr>
-* <hocine.chebout.etu@univ-lille.fr>
 * <paullouis.gomis.etu@univ-lille.fr>
 
 ## Présentation de la "Chasse au Monstre"
