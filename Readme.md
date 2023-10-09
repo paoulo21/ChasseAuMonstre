@@ -1,4 +1,4 @@
-# ** _CHASSE AU MONSTRE_ **
+# **_CHASSE AU MONSTRE_**
 
 Développés par HOCINE CHEBOUT, ILLIES DOUHAB, MANEL DOUHAB & PAUL-LOUIS GOMIS
 
@@ -10,7 +10,7 @@ Contacts :
 
 ## Présentation de la "Chasse au Monstre"
 > [!NOTE]
-> Vous trouverez le sujet en pdf expliquant l'intégralité du projet (description, attendu, date de rendu, etc.) [ici](./doc/Sujet%20SAE.pdf)
+> Vous trouverez le sujet en pdf expliquant l'intégralité du projet [ici](doc/Sujet%20SAE.pdf)
 
 ## Attendus
 
