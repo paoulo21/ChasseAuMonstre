@@ -14,14 +14,14 @@ Contacts :
 
 ## Attendus
 
-* Travaille d'équipe
-* Autonomie
-
 ### Criteres projets
 
 - [] Une ergonomie qui dépend des joueurs (IA, humains)
 - [] Une IHM pour contrôler les différents personnages (chasseur, monstre)
 - [] De multiples versions des règles (déplacements, plateau de jeu, retour d’information)
+
+### 1er rapport
+* [UE1] Architecture logicielle : MVC !
 
 ### Calendrier
 
@@ -66,7 +66,7 @@ S49 (4 décembre) :
 S51 (18 décembre) :
 * [] TP qualité de dev 3h
 
-**S52-S1 : Interruption pédagogique**
+*S52-S1 : Interruption pédagogique*
 
 S2 (8 janvier) : 
 * [] Qualité de dev :
@@ -77,3 +77,6 @@ S3 (15 janvier) :
 * [] 2ème séance TD Communication
 
 [] __Soutenance (~25 min / groupe) : Qualité de dev__
+
+
+<!-- README.md rédigé par HOCINE CHEBOUT -->
