@@ -12,10 +12,11 @@ public class Coordinate {
     public int getX(){
         return this.x;
     }
-    
+
     public int getY(){
         return this.y;
     }
+    
     public String getCoordinate(){
         return this +"";
     }
