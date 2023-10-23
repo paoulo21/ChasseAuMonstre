@@ -1,6 +1,8 @@
 package main.java;
 
-public class CellEvent{
+import fr.univlille.iutinfo.cam.player.perception.ICellEvent;
+
+public class CellEvent implements ICellEvent{
     private Coordinate coordinate;
     Cellinfo cellinfo;
 
