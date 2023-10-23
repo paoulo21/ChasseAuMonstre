@@ -1,9 +1,9 @@
 package main.java;
 
-public class HunterStrategy implements IHunterStrategy {
+public class HunterStrategy {
 
     public void initialize(int nbRows,int nbCols) {
-        
+
     }
     
 }

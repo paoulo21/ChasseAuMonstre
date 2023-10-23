@@ -1,11 +1,11 @@
 package main.java;
 
-public class CellEvent implements ICellEvent{
+public class CellEvent{
     private Coordinate coordinate;
     Cellinfo cellinfo;
 
 
- Cellinfo getState(){
+    public Cellinfo getState(){
         return this.cellinfo;
     }
 
