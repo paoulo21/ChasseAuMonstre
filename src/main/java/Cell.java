@@ -4,10 +4,10 @@ import fr.univlille.iutinfo.cam.player.perception.ICellEvent;
 import fr.univlille.iutinfo.cam.player.perception.ICoordinate;
 
 public class Cell implements ICellEvent  {
-    String name;
-    Coordinate coordinate;
-    CellInfo infoCell;
-    boolean isHere;
+    private String name;
+    private Coordinate coordinate;
+    private CellInfo infoCell;
+    private boolean isHere;
 
     @Override
     public ICoordinate getCoord() {
