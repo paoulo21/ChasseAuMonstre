@@ -8,7 +8,7 @@ public class Cell implements ICellEvent  {
     Coordinate coordinate;
     CellInfo infoCell;
     boolean isHere;
-    
+
     @Override
     public ICoordinate getCoord() {
         // TODO Auto-generated method stub
