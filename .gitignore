@@ -1,20 +1,23 @@
-# vs code directory
+# vs code directory #
 .vscode/launch.json
 .vscode/settings.json
 
-# doc directory 
+# doc directory #
 doc/javadoc
 doc/cam-player-api-base-doc
 
 ### Java ###
-# Compiled class file
+
+# Libraries #
+src/main/resources/junit-platform-console-standalone-1.10.0.jar
+
+# Compiled class file #
 *.class
 
-# Log file
+# Log file #
 *.log
 
 # Package Files #
-
 *.war
 *.nar
 *.ear
@@ -22,9 +25,12 @@ doc/cam-player-api-base-doc
 *.tar.gz
 *.rar
 *.
-# bin directory
+
+# bin directory #
 bin
 *.docx
-# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
+
+# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml #
 hs_err_pid*
 replay_pid*
+
