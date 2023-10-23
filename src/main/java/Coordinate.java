@@ -18,7 +18,7 @@ public class Coordinate {
     }
     
     public String getCoordinate(){
-        return this +"";
+        return this.x +"/"+ this.y;
     }
 
     @Override
