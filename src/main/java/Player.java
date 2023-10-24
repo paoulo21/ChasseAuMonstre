@@ -1,59 +1,79 @@
 package main.java;
 
 /**
- * The Player class represents a player in a game.
+ * <p>La classe qui initialise un joueur.</p>
+ * La classe Player permet de créer un joueur avec un nom.
+ * @author Hocine CHEBOUT
+ * @author Manel BOUMANSOUR
+ * @author Illies DOUHAB
+ * @author Paul-Louis GOMIS
  */
 public class Player {
     /**
-     * String name : The name of the player.
+     * String name : Le nom du joueur.
+     * @see String
      */
     private String name;
 
     /**
-     * Constructs a new player with the given name.
-     * @param name The name of the player.
+     * Le constructeur de la classe Player. Il permet de créer un joueur avec un nom donnée.
+     * @param name Le nom du joueur.
+     * @see String
      */
     public Player(String name) {
         this.name = name;
     }
 
     /**
-     * Constructs a new player with the default name "Invité".
+     * Le constructeur par défaut de la classe Player. Il permet de créer un joueur avec un nom par défaut "Invité".
+     * @see Player#name
      */
     public Player() {
         this.name = "Invité";
     }
 
     /**
-     * Returns the name of the player.
-     * @return The name of the player.
+     * Accesseur du nom du joueur.
+     * @return Le nom du joueur.
+     * @see Player#name
      */
     public String getName() {
         return this.name;
     }
 
     /**
-     * Sets the name of the player.
-     * @param name The new name of the player.
+     * Mutateur du nom du joueur.
+     * @param name Le nouveau nom du joueur.
+     * @see Player#name
+     * @return Le nouveau nom du joueur.
      */
-    public void setName(String name) {
-        this.name = name;
+    public String setName(String name) {
+        return this.name = name;
     }
 
     /**
-     * Checks if the player has already taken a turn.
-     * @param name The name of the player to check.
-     * @return true if the player has already taken a turn, false otherwise.
+     * Vérifie et modifie si le nom du joueur est le même que celui passé en paramètre.
+     * @param name Le nom du joueur à vérifier.
+     * @see Player#name
+     * @see Player#setName(String)
+     * @return true si le nom du joueur est le même que celui passé en paramètre, il le renomme en ajoutant un 2 à la fin du nom. False si le nom du joueur est différent de celui passé en paramètre.
      */
-    public boolean alreadyTake(String name) {
-        return this.name.equals(name);
+    public boolean rename(String name) {
+        if(this.name.equals(name)){
+            this.setName(name +'2');
+            System.out.println("Le nom est déja pris, il a été changé en "+ this.name);
+            return true;
+        }
+        System.out.println("Le nom n'existe pas, il reste "+ this.name);
+        return false;
     }
 
     /**
-     * Returns a string representation of the player.
-     * @return Le nom du joueur.
+     * Retourne le nom du joueur.
+     * @return Le nom du joueur. {@link #getName()}
+     * 
      */
     public String toString(){
-        return this.name;
+        return this.getName();
     }
 }
