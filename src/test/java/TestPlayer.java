@@ -4,6 +4,8 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -47,22 +49,32 @@ public class TestPlayer {
     }
 
     @Test
-    public void testAlreadyTake(){
-        assertTrue(p1.alreadyTake(p1bis.getName()));
-        assertTrue(p1bis.alreadyTake(p1.getName()));
-        assertFalse(p1.alreadyTake(p2.getName()));
-        assertFalse(p1bis.alreadyTake(p2.getName()));
-        assertFalse(p1.alreadyTake(p3.getName()));
-        assertFalse(p1bis.alreadyTake(p3.getName()));
-        assertFalse(p1.alreadyTake(p4.getName()));
-        assertFalse(p1bis.alreadyTake(p4.getName()));
-        assertFalse(p1.alreadyTake(p5.getName()));
-        assertFalse(p1bis.alreadyTake(p5.getName()));
-        assertFalse(p2.alreadyTake(p1.getName()));
-        assertFalse(p2.alreadyTake(p1bis.getName()));
-        assertFalse(p2.alreadyTake(p3.getName()));
-        assertFalse(p2.alreadyTake(p4.getName()));
-        assertFalse(p2.alreadyTake(p5.getName()));
+    public void rename(){
+        assertFalse(p1.rename(p2.getName()));
+        assertTrue(p1.rename(p1bis.getName()));
+    }
+
+
+    @Test
+    public void testSetName(){
+        p1.setName("Player1");
+        p2.setName("Player2");
+        p3.setName("Player3");
+        p4.setName("Player4");
+        p5.setName("Player5");
+        p1bis.setName("Player6");
+        assertEquals("Player1", p1.getName());
+        assertEquals("Player2", p2.getName());
+        assertEquals("Player3", p3.getName());
+        assertEquals("Player4", p4.getName());
+        assertEquals("Player5", p5.getName());
+        assertEquals("Player6", p1bis.getName());
+        assertNotEquals("Hocine",p1.getName());
+        assertNotEquals("Manel",p2.getName());
+        assertNotEquals("Ilies",p3.getName());
+        assertNotEquals("Paul-Louis",p4.getName());
+        assertNotEquals("Invité",p5.getName());
+        assertNotEquals("Hocine",p1bis.getName());
     }
 
     @Test
@@ -80,6 +92,11 @@ public class TestPlayer {
         assertNotEquals("Ilies",p2.toString());
         assertNotEquals("Paul-Louis",p3.toString());
         assertNotEquals("Hocine",p4.toString());
+    }
+
+    @AfterAll
+    public static void tearDown() {
+        System.out.println("TestPlayer terminé");
     }
     
 }
