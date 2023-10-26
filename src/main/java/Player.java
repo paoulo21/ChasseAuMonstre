@@ -21,7 +21,7 @@ public class Player {
      * Constructs a new player with the default name "Invité".
      */
     public Player() {
-        this.name = "Invité";
+        this("Invité");
     }
 
     /**
@@ -45,13 +45,28 @@ public class Player {
      * @param name The name of the player to check.
      * @return true if the player has already taken a turn, false otherwise.
      */
+    public boolean rename(String name) {
+        if(this.name.equals(name)){
+            this.setName(name +'2');
+            System.out.println("Le nom est déja pris, il a été changé en "+ this.name);
+            return true;
+        }
+        System.out.println("Le nom n'existe pas, il reste "+ this.name);
+        return false;
+    }
+
+    /**
+     * @param name le nom à comparer
+     * @return si le nom est déja pris
+     */
     public boolean alreadyTake(String name) {
         return this.name.equals(name);
     }
 
     /**
-     * Returns a string representation of the player.
-     * @return Le nom du joueur.
+     * Retourne le nom du joueur.
+     * @return Le nom du joueur. {@link #getName()}
+     * 
      */
     public String toString(){
         return this.name;
