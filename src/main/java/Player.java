@@ -29,7 +29,7 @@ public class Player {
      * @see Player#name
      */
     public Player() {
-        this.name = "Invité";
+        this("Invité");
     }
 
     /**
@@ -69,11 +69,19 @@ public class Player {
     }
 
     /**
+     * @param name le nom à comparer
+     * @return si le nom est déja pris
+     */
+    public boolean alreadyTake(String name) {
+        return this.name.equals(name);
+    }
+
+    /**
      * Retourne le nom du joueur.
      * @return Le nom du joueur. {@link #getName()}
      * 
      */
     public String toString(){
-        return this.getName();
+        return this.name;
     }
 }
