@@ -3,24 +3,35 @@ package main.java;
 import java.util.ArrayList;
 import java.util.List;
 
+
+/**
+ * <p>La classe qui initialise un chasseur.</p>
+ * La classe Player permet de créer un chasseur avec un nom (celui du joueur) et une liste de coordonnées des cases tirées par le chasseur.
+ * @author Hocine CHEBOUT
+ * @author Manel BOUMANSOUR
+ * @author Illies DOUHAB
+ * @author Paul-Louis GOMIS
+ */
 public class Hunter extends Player {
     /**
      * La liste des coordonnées sauvegarder des cases tirées par le chasseur
+     * @see Coordinate
+     * @see List
+     * @see ArrayList
      */
-    private List<Coordinate> listCoord = new ArrayList<Coordinate>();
+    protected List<Coordinate> listCoord ;
+    private HunterStrategy hunterStrategy ;
 
-    public Hunter(String name, List<Coordinate> listCoord) {
-        super(name);
-        this.listCoord = listCoord;
-    }
-
-    public Hunter(List<Coordinate> listCoord) {
-        this.listCoord = listCoord;
-    }
-    
+    /**
+     * Constructeur de la classe Hunter
+     * @see Coordinate
+     * @see List
+     * @see ArrayList
+     */
     public Hunter() {
-        super("Invité");
+        super();
         this.listCoord = new ArrayList<Coordinate>();
+        this.hunterStrategy = new HunterStrategy();
     }
 
     /**
@@ -43,6 +54,7 @@ public class Hunter extends Player {
             return this.listCoord.get(listCoord.size() - 1);
         }
     }
+
     
     /**
      * @return une chaine de caractère contenant le nom du chasseur et le nom de sa classe
