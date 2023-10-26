@@ -60,7 +60,7 @@ public class Player {
      */
     public boolean rename(String name) {
         if(this.name.equals(name)){
-            this.setName(name +'2');
+            this.setName(name +"(2)");
             System.out.println("Le nom est déja pris, il a été changé en "+ this.name);
             return true;
         }
@@ -79,7 +79,6 @@ public class Player {
     /**
      * Retourne le nom du joueur.
      * @return Le nom du joueur. {@link #getName()}
-     * 
      */
     public String toString(){
         return this.name;
