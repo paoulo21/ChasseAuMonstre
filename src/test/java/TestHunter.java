@@ -19,7 +19,7 @@ public class TestHunter {
     Hunter h1;
     Hunter h2;
     Hunter h3;
-    Hunter h4;
+
 
     @BeforeEach
     public void setUp() {
