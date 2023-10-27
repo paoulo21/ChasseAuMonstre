@@ -18,14 +18,14 @@ public class Coordinate {
      * Constructeur par défaut de la classe Coordinate (pas utilisé)
      */
     private Coordinate(){
-        this.x = -1;
-        this.y = -1;
+        this(-1, -1);
     }
 
     /**
+     * Constructeur de la classe Coordinate (pas utilisé)
      * @param xOrY
      */
-    private Coordinate(int xOrY){
+    public Coordinate(int xOrY){
         this();
     }
     
