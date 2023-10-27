@@ -46,7 +46,7 @@ public class Coordinate {
     /**
      * @return
      */
-    public String getCoordinate(){
+    public String getXY(){
         return this.x +"/"+ this.y;
     }
 
@@ -59,6 +59,6 @@ public class Coordinate {
 
     @Override
     public String toString() {
-        return "Coordinate : " + this.getCoordinate() + "\n" +"X = " + this.getX() + "\n" + "Y = " + this.getY();
+        return "Coordinate : " + this.getXY() + "\n" +"X = " + this.getX() + "\n" + "Y = " + this.getY();
     }
 }
