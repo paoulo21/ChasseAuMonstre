@@ -1,6 +1,8 @@
 package test.java;
 
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -9,6 +11,7 @@ import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import main.java.Coordinate;
 import main.java.Hunter;
 
 public class TestHunter {
@@ -23,13 +26,47 @@ public class TestHunter {
         h1 = new Hunter("Hocine");
         h2 = new Hunter("Manel");
         h3 = new Hunter();
-        h4 = new Hunter("Hocine");
     }
 
+    @Test
+    public void testAddCoordinate(){
+        h1.addCoordinate(new Coordinate(1,1));
+        h1.addCoordinate(new Coordinate(1,2));
+        h2.addCoordinate(new Coordinate(2,2));
+        h3.addCoordinate(new Coordinate(3,3));
+        assertEquals("1/1", h1.getCoordinate(0).getXY());
+        assertEquals("1/2", h1.getCoordinate(1).getXY());
+        assertEquals("2/2", h2.getCoordinate(0).getXY());
+        assertEquals("3/3", h3.getCoordinate(0).getXY());
+    }
 
+    @Test
+    public void testToString() {
+        assertEquals("Hocine the Hunter", h1.toString());
+        assertEquals("Manel the Hunter", h2.toString());
+        assertEquals("Invité the Hunter", h3.toString());
+        assertNotEquals("Hocine the Monster", h1.toString());
+        assertNotEquals("Manel the Monster", h2.toString());
+        assertNotEquals("Invité the Monster", h3.toString());
+        assertNotEquals("Hocine", h2.toString());
+        assertNotEquals("Invité", h3.toString());
+    }
 
-
-
+    @Test
+    public void testResetHunter(){
+        h1.addCoordinate(new Coordinate(1,1));
+        h1.addCoordinate(new Coordinate(1,2));
+        h2.addCoordinate(new Coordinate(2,2));
+        h3.addCoordinate(new Coordinate(3,3));
+        h1.resetHunter();
+        h2.resetHunter();
+        assertEquals(0, h1.gethunter().size());
+        assertEquals(0, h2.gethunter().size());
+        assertEquals(1, h3.gethunter().size());
+        assertNotEquals(1, h1);
+        assertNotEquals(-1, h2);
+        assertNotEquals(0, h3);
+    }
 
     @AfterAll
     public static void testFin() {
