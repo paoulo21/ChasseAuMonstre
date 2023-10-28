@@ -13,7 +13,6 @@ import fr.univlille.iutinfo.cam.player.perception.ICoordinate;
  * @see ICellEvent
  */
 public class CellEvent implements ICellEvent{
-
     /**
      * La coordonnée de la case
      * @see Coordinate
@@ -31,9 +30,9 @@ public class CellEvent implements ICellEvent{
 
     /**
      * Constructeur de la classe CellEvent (completement défini)
-     * @param coordinate
-     * @param cellinfo
-     * @param turn
+     * @param coordinate la coordonnée de la case
+     * @param cellinfo l'information de la case
+     * @param turn 
      */
     public CellEvent(ICoordinate coordinate, CellInfo cellinfo, int turn){
         this.coordinate = coordinate;
