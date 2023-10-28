@@ -1,116 +1,90 @@
 package main.javafx;
-
 import java.util.Scanner;
-
 import javafx.application.Application;
 import javafx.scene.Scene;
-import javafx.scene.canvas.Canvas;
 import javafx.scene.layout.GridPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
-import javafx.scene.text.Text;
-import javafx.scene.text.TextAlignment;
 import javafx.stage.Stage;
-import main.java.Cell;
 
-public class Plateau extends Application{
-    int sizeTab;
-    Cell[][] tableauCell;
+public class Plateau extends Application {
+    int tailleX;
+    int tailleY;
+    public static final int TAILLE_DEFAUT = 10;
+    public static final int TAILLE_MIN = 5;
+    public static final int TAILLE_MAX = 25;
 
-public void start(Stage stage) {
-  GridPane grid = new GridPane();
-    Scanner sc = new Scanner(System.in);
-    System.out.println("Saisissez la taille du plateau : ");
-    sizeTab = sc.nextInt();
-    tableauCell = new Cell[sizeTab + 1][sizeTab + 1];
- 
-    for (int row = 0; row < (sizeTab + 1); row++) {
-        for (int col = 0; col < (sizeTab + 1); col++) {
-            tableauCell[row][col] = new Cell();
-            if (col == 0 && row != sizeTab) {
-                
-                textDisplay(grid, Integer.toString(row+1), row , col);
-            } else if (row != sizeTab) {
-                
-                Rectangle rec = new Rectangle();
+    public Plateau(int tailleX, int tailleY) {
+        this.tailleX = tailleX;
+        this.tailleY = tailleY;
+    }
 
-                rec.setOnMouseEntered( e -> {rec.setFill(Color.RED);});
-                rec.setOnMouseExited( e -> {rec.setFill(Color.WHITE);});
+    public Plateau(int taille) {
+        this(taille, taille);
+    }
 
-                rec.setWidth(50);
-                rec.setHeight(50);
-                
-                rec.setStroke(Color.BLACK);
-                rec.setFill(Color.WHITE);
+    public Plateau() {
+        this(TAILLE_DEFAUT, TAILLE_DEFAUT);
+    }
 
-                GridPane.setRowIndex(rec, row);
-                GridPane.setColumnIndex(rec, col);
-                grid.getChildren().addAll(rec);
+    private void initializePlateau() {
+        Scanner sc = new Scanner(System.in);
+        int taille = sc.nextInt();
+        taille = taille(taille);
+        GridPane grid = new GridPane();
+        sc.close();
+
+        double cellSize = 500.0 / taille; // Taille initiale de 200, ajustez selon vos besoins
+
+        for (int ligne = 0; ligne < taille; ligne++) {
+            for (int colonne = 0; colonne < taille; colonne++) {
+                Rectangle rectangle = new Rectangle(cellSize, cellSize);
+                rectangle.setStroke(Color.BLACK);
+                rectangle.setFill(Color.WHITE);
+
+                rectangle.setOnMouseEntered(e -> {
+                    changeColorToBlue(rectangle);
+                });
+
+                rectangle.setOnMouseExited(e -> {
+                    changeColorToWhite(rectangle);
+                });
+
+                grid.add(rectangle, colonne, ligne);
             }
         }
-        System.out.println("-----------------------------------");
-        if (row == sizeTab) {
-            
-            for (int col = 1; col < (sizeTab + 1); col++) {
-                if (col == 0) {
-                    textDisplay(grid, "", row, col);
-                } else {
-                    textDisplay(grid, Integer.toString(col), row, col);
-                }
-            }
-        }  
-}
- 
-    Scene scene = new Scene(grid, (sizeTab+1)*70, (sizeTab+1)*60);
- 
-    stage.setTitle("Grid");
-    stage.setScene(scene);
- 
-    stage.show();
- 
-}
- 
-private void textDisplay(GridPane grid, String theText, int row, int col) {
-    Text text = new Text();
-    text.setWrappingWidth(50);
-    text.setText(theText);
-    text.setTextAlignment(TextAlignment.CENTER);
-    GridPane.setRowIndex(text, row);
-    GridPane.setColumnIndex(text, col);
-    grid.getChildren().addAll(text);
-}
+
+        Scene scene = new Scene(grid);
+        Stage primaryStage = new Stage();
+        primaryStage.setScene(scene);
+        primaryStage.setTitle("Plateau de jeu");
+        primaryStage.show();
+    }
+
+    @Override
+    public void start(Stage primaryStage) {
+        initializePlateau();
+    }
+
     public static void main(String[] args) {
-        Application.launch(args);
+        launch(args);
     }
 
+    // Fonction de vérification
+    private static int taille(int taille) {
+        if (taille < TAILLE_MIN)
+            return TAILLE_MIN;
+        if (taille > TAILLE_MAX)
+            return TAILLE_MAX;
+        return taille;
+    }
 
+    // Fonction live
+    private void changeColorToBlue(Rectangle rectangle) {
+        rectangle.setFill(Color.RED);
+    }
 
+    private void changeColorToWhite(Rectangle rectangle) {
+        rectangle.setFill(Color.WHITE);
+    }
 }
-
-
-
-
-
-/*private Cell[][] grille;
-    private static final int DEFAUT_X = 10;
-    private static final int DEFAUT_Y = 10;
-
-
-    public Plateau(int x, int y){
-        this.grille = new Cell[x][y];
-    }
-    public Plateau(){
-        this(DEFAUT_X,DEFAUT_Y);
-    }
-
-    public void creationPlateau(){
-        for (int i = 0; i < this.grille[0].length; i++) {
-            for (int j = 0; j < this.grille[1].length; j++) {
-                this.grille[i][j] = new Cell();
-            }
-        }
-    }
-
-    public void dessin(Graphics gc){
-        
-    }*/
