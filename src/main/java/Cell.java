@@ -48,6 +48,9 @@ public class Cell {
         put('H', CellInfo.HUNTER);
         }
     };
+    /**
+     * <p>Le tour par défaut (quand la case n'est pas découverte)</p>
+     */
     private static final int DEFAULT_TURN = 0;
 
 
@@ -75,7 +78,6 @@ public class Cell {
     }
 
     /**
-
      * <p>Constructeur de la classe Cell partiellement défini</p>
      * avec le tour à 1 et le caractère à convertir en CellInfo
      * @param coordinate
@@ -94,6 +96,7 @@ public class Cell {
     }
 
     /**
+     * Permet de connaitre la coordonnée de colonne
      * @return La coordonnée de colonne
      */
     public int getColumn() {
@@ -101,6 +104,7 @@ public class Cell {
     }
 
     /**
+     * Permet de connaitre la coordonnée de ligne
      * @return La coordonnée de ligne
      */
     public int getRow() {
@@ -108,6 +112,7 @@ public class Cell {
     }
 
     /**
+     * Permet de connaitre le type de la cellule
      * @return l'information de la cellule
      */
     public CellInfo getInfoCell() {
@@ -115,6 +120,7 @@ public class Cell {
     }
 
     /**
+     * Permet de connaitre le tour oû la cellule à été decouverte
      * @return le tour oû la cellule à été decouverte
      */
     public int getTurn() {
@@ -122,14 +128,17 @@ public class Cell {
     }
 
     /**
-     * @param infoCell
+     * Permet de modifier la coordonnée de la cellule
+     * @param infoCell l'information de la cellule a modier par celle actuelle
      */
     public void setInfo(CellInfo infoCell) {
         this.infoCell = infoCell;
     }
 
     /**
-     * @param turn
+     * permet de modifier le tour oû la cellule à été decouverte
+     * @param turn le tour a modifier par celui actuel
+     * @throws IllegalArgumentException si le tour donné est pas valide
      */
     public void setTurn(int turn) {
         if(this.turn < 0){

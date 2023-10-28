@@ -20,6 +20,9 @@ public class Hunter extends Player {
      * @see ArrayList
      */
     private List<Coordinate> hunter = new ArrayList<Coordinate>();
+    /**
+     * La stratégie du chasseur
+     */
     private HunterStrategy hunterStrategy = new HunterStrategy() ;
 
     /**

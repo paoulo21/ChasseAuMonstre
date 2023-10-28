@@ -1,13 +1,27 @@
 package main.java;
 
+/**
+ * <p>La classe qui initialise des coordonées</p>
+ * La classe Coordinate permet de créer des coordonnées.
+ * @author Hocine CHEBOUT
+ * @author Manel BOUMANSOUR
+ * @author Illies DOUHAB
+ * @author Paul-Louis GOMIS
+ */
 public class Coordinate {
+    /**
+     * La coordonnée X
+     */
     private int x;
+    /**
+     * La coordonnée Y
+     */
     private int y;
     
     /**
      * Constructeur de la classe Coordinate
-     * @param x
-     * @param y
+     * @param x la coordonnée X
+     * @param y la coordonnée Y
      */
     public Coordinate(int x, int y){
         this.x = x;
@@ -23,35 +37,35 @@ public class Coordinate {
 
     /**
      * Constructeur de la classe Coordinate (pas utilisé)
-     * @param xOrY
+     * @param xOrY la coordonnée X ou Y
      */
     public Coordinate(int xOrY){
         this();
     }
     
     /**
-     * @return
+     * @return la coordonnée X sous forme de String
      */
     public int getX(){
         return this.x;
     }
 
     /**
-     * @return
+     * @return la coordonnée Y sous forme de String
      */
     public int getY(){
         return this.y;
     }
     
     /**
-     * @return
+     * @return les coordonnées sous forme de String
      */
     public String getXY(){
         return this.x +"/"+ this.y;
     }
 
     /**
-     * @return
+     * @return true si les coordonnées sont valides, false sinon
      */
     public boolean isValid(){
         return this.x >= 0 && this.y >= 0;
