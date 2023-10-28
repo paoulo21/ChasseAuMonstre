@@ -41,7 +41,14 @@ public class CellEvent implements ICellEvent{
     }
 
     /**
-     * @return le type de l'information de la case
+     * @return Permet de save a quelle tour la case a été tirée
+     */
+    public int getTurn() {
+        return this.turn;
+    }
+    
+    /**
+     * @return le statut de la case
      */
     public CellInfo getState(){
         return this.cellinfo;
@@ -52,12 +59,5 @@ public class CellEvent implements ICellEvent{
      */
     public ICoordinate getCoord(){
         return this.coordinate;
-    }
-
-    /**
-     * @return le tour ou la case à été decouverte
-     */
-    public int getTurn() {
-        return this.turn;
     }
 }
