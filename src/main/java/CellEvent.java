@@ -3,18 +3,42 @@ package main.java;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent;
 import fr.univlille.iutinfo.cam.player.perception.ICoordinate;
 
+/**
+ * <p>La classe qui initialise une evenement de cellule.</p>
+ * La classe Cell permet de créer un evenement sur la cellule.
+ * @author Hocine CHEBOUT
+ * @author Manel BOUMANSOUR
+ * @author Illies DOUHAB
+ * @author Paul-Louis GOMIS
+ */
 public class CellEvent implements ICellEvent{
 
     /**
      * La coordonnée de la case
      * @see Coordinate
      */
-    private Coordinate coordinate;
+    private ICoordinate coordinate;
     /**
      * L'information de la case
      * @see CellInfo
      */
     private CellInfo cellinfo;
+    /**
+     * Le tour ou la case à été decouverte
+     */
+    private int turn;
+
+    /**
+     * Constructeur de la classe CellEvent (completement défini)
+     * @param coordinate
+     * @param cellinfo
+     * @param turn
+     */
+    public CellEvent(ICoordinate coordinate, CellInfo cellinfo, int turn){
+        this.coordinate = coordinate;
+        this.cellinfo = cellinfo;
+        this.turn = turn;
+    }
 
     /**
      * @return le type de l'information de la case
@@ -23,14 +47,17 @@ public class CellEvent implements ICellEvent{
         return this.cellinfo;
     }
 
-    public int getTurn(){
-        return 0;
-        //this.cellinfo.getTurn();
-    }
-
+    /**
+     * @return la coordonnée de la case
+     */
     public ICoordinate getCoord(){
-        return null;
+        return this.coordinate;
     }
 
-    
+    /**
+     * @return le tour ou la case à été decouverte
+     */
+    public int getTurn() {
+        return this.turn;
+    }
 }
