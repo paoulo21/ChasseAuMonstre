@@ -10,6 +10,7 @@ import fr.univlille.iutinfo.cam.player.perception.ICoordinate;
  * @author Manel BOUMANSOUR
  * @author Illies DOUHAB
  * @author Paul-Louis GOMIS
+ * @see ICellEvent
  */
 public class CellEvent implements ICellEvent{
 
