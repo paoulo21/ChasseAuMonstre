@@ -1,3 +1,5 @@
+package main.javafx;
+
 import java.util.Scanner;
 
 import javafx.application.Application;
@@ -46,7 +48,7 @@ public void start(Stage stage) {
                 grid.getChildren().addAll(rec);
             }
         }
-
+        System.out.println("-----------------------------------");
         if (row == sizeTab) {
             
             for (int col = 1; col < (sizeTab + 1); col++) {
