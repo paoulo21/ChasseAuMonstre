@@ -19,8 +19,11 @@ public class Hunter extends Player {
      * @see List
      * @see ArrayList
      */
-    protected List<Coordinate> listCoord ;
-    private HunterStrategy hunterStrategy ;
+    private List<Coordinate> hunter = new ArrayList<Coordinate>();
+    /**
+     * La stratégie du chasseur
+     */
+    private HunterStrategy hunterStrategy = new HunterStrategy() ;
 
     /**
      * Constructeur de la classe Hunter
@@ -28,17 +31,27 @@ public class Hunter extends Player {
      * @see List
      * @see ArrayList
      */
+    public Hunter(String name) {
+        super(name);
+    }
+
+    /**
+     * Constructeur par défaut de la classe Hunter
+     * 
+     */
     public Hunter() {
         super();
-        this.listCoord = new ArrayList<Coordinate>();
-        this.hunterStrategy = new HunterStrategy();
     }
 
     /**
      * @return La liste des coordonnées des cases tirées par le chasseur
      */
-    public List<Coordinate> getListCoord() {
-        return this.listCoord;
+    public List<Coordinate> gethunter() {
+        return this.hunter;
+    }
+
+    public HunterStrategy getHunterStrategy() {
+        return this.hunterStrategy;
     }
 
     /**
@@ -48,20 +61,57 @@ public class Hunter extends Player {
      */
     public Coordinate getCoordinate(int index) {
         try {
-            return this.listCoord.get(index);
+            return this.hunter.get(index);
         } catch (IndexOutOfBoundsException e) {
-            System.out.println("L'index donné est en dehors de la liste des coordonnées tirées par le chasseur, voici la derniere coordonnée tirée :");
-            return this.listCoord.get(listCoord.size() - 1);
+            System.out.print(e.getMessage() +" : L'index donné est en dehors de la liste des coordonnées tirées par le chasseur, voici la derniere coordonnée tirée : ");
+            return this.hunter.get(hunter.size() - 1);
         }
     }
 
-    
     /**
-     * @return une chaine de caractère contenant le nom du chasseur et le nom de sa classe
+     * @param coordinate
+     * @return
+     * @see Coordinate
+     * @see Coordinate#isValid()
      */
-
-    public String toString(){
-        return super.getName() + " the  " + this.getClass().getName();
+    public boolean addCoordinate(Coordinate coordinate) {
+        if(!coordinate.isValid()){
+            throw new IllegalArgumentException("La coordonnée donnée n'est pas valide");
+        }
+        this.hunter.add(coordinate);
+        return true;
     }
 
+    /**
+     * Permet de vide la liste des coordonnées tirées par le chasseur
+     * @see List
+     * @see ArrayList
+     * @see List#clear()
+     * @see List#isEmpty()
+     * 
+     */
+    public void resetHunter(){
+        if(!this.hunter.isEmpty()){
+            System.out.println("La liste était déja vide");
+        }
+        this.hunter.clear();
+        System.out.println("La liste est maintenant vide");
+    }
+
+    /**
+     * @return Le nombre de cases tirées par le chasseur
+     */
+    public int getNbCoordinate() {
+        return this.hunter.size();
+    }
+
+    /**
+     * @return une chaine de caractère contenant le nom du chasseur et le nom de sa classe
+     * @see Player#getName()
+     * @see Class#getName()
+     */
+    @Override
+    public String toString(){
+        return super.toString() + " the " + this.getClass().getSimpleName();
+    }
 }

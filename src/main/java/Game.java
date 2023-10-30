@@ -8,7 +8,7 @@ public class Game {
     private final static int MAX_Y = 10;
 
     public Game(Coordinate x, Coordinate y, Monster monster, Hunter hunter) {
-        this.cells = new Cell[x.getX()][y.getY()];
+        this.cells = new Cell[x.getRow()][y.getCol()];
         this.monster = monster;
         this.hunter = hunter;
     }
