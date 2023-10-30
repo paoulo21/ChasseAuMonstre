@@ -1,5 +1,7 @@
 package main.java;
 
+import fr.univlille.iutinfo.cam.player.perception.ICoordinate;
+
 /**
  * <p>La classe qui initialise des coordonées</p>
  * La classe Coordinate permet de créer des coordonnées.
@@ -8,7 +10,7 @@ package main.java;
  * @author Illies DOUHAB
  * @author Paul-Louis GOMIS
  */
-public class Coordinate {
+public class Coordinate implements ICoordinate{
     /**
      * La coordonnée X
      */
@@ -46,14 +48,14 @@ public class Coordinate {
     /**
      * @return la coordonnée X sous forme de String
      */
-    public int getX(){
+    public int getRow(){
         return this.x;
     }
 
     /**
      * @return la coordonnée Y sous forme de String
      */
-    public int getY(){
+    public int getCol(){
         return this.y;
     }
     
@@ -73,6 +75,6 @@ public class Coordinate {
 
     @Override
     public String toString() {
-        return "Coordinate : " + this.getXY() + "\n" +"X = " + this.getX() + "\n" + "Y = " + this.getY();
+        return "Coordinate : " + this.getXY() + "\n" +"X = " + this.getRow() + "\n" + "Y = " + this.getCol();
     }
 }

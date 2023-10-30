@@ -1,7 +1,6 @@
 package main.java;
 
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent;
-import fr.univlille.iutinfo.cam.player.perception.ICoordinate;
 
 /**
  * <p>La classe qui initialise une evenement de cellule.</p>
@@ -17,7 +16,7 @@ public class CellEvent implements ICellEvent{
      * La coordonnée de la case
      * @see Coordinate
      */
-    private ICoordinate coordinate;
+    private Coordinate coordinate;
     /**
      * L'information de la case
      * @see CellInfo
@@ -28,16 +27,22 @@ public class CellEvent implements ICellEvent{
      */
     private int turn;
 
+    private static final int DEFAULT_TURN = 0;
+
     /**
      * Constructeur de la classe CellEvent (completement défini)
      * @param coordinate la coordonnée de la case
      * @param cellinfo l'information de la case
-     * @param turn 
+     * @param turn le tour où la case a été tiré
      */
-    public CellEvent(ICoordinate coordinate, CellInfo cellinfo, int turn){
+    public CellEvent(Coordinate coordinate, CellInfo cellinfo, int turn){
         this.coordinate = coordinate;
         this.cellinfo = cellinfo;
         this.turn = turn;
+    }
+
+    public CellEvent(Coordinate coordinate, CellInfo cellinfo){
+        this(coordinate, cellinfo, DEFAULT_TURN);
     }
 
     /**
@@ -57,7 +62,59 @@ public class CellEvent implements ICellEvent{
     /**
      * @return la coordonnée de la case
      */
-    public ICoordinate getCoord(){
+    public Coordinate getCoord(){
         return this.coordinate;
+    }
+
+    /**
+     * Permet de modifier le type de la cellule
+     * @param infoCell l'information de la cellule a modifier par celle actuelle
+     */
+    public void setInfo(CellInfo infoCell) {
+        this.cellinfo = infoCell;
+    }
+
+    /**
+     * permet de modifier le tour oû la cellule à été decouverte
+     * @param turn le tour a modifier par celui actuel
+     * @throws IllegalArgumentException si le tour donné est pas valide
+     */
+    public void setTurn(int turn) {
+        if(this.turn < 0){
+            throw new IllegalArgumentException("Le tour donné est négatif est n'est donc pas valide");
+        }
+        this.turn = turn;
+    }
+
+    /**
+     * permet de savoir si c'est la case où se trouve le monstre
+     * @return True si la monstre est présent, false sinon
+     */
+    public boolean isMonster(){
+        return this.cellinfo.equals(CellInfo.MONSTER);
+    }
+
+    /**
+     * permet de savoir si cette case est un mur
+     * @return True si c'est un mur, false sinon
+     */
+    public boolean isWall(){
+        return this.cellinfo.equals(CellInfo.WALL);
+    }
+
+    /**
+     * permet de savoir si cette case est vide
+     * @return True si elle est vide, false sinon
+     */
+    public boolean isEmpty(){
+        return this.cellinfo.equals(CellInfo.EMPTY);
+    }
+
+    /**
+     * permet de savoir si cette case est la sortie
+     * @return True si c'est la sortie, false sinon
+     */
+    public boolean isExit(){
+        return this.cellinfo.equals(CellInfo.EXIT);
     }
 }
