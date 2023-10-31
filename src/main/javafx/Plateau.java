@@ -5,13 +5,18 @@ import javafx.application.Application;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
+import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import main.java.Cell;
 import main.java.CellEvent;
 import main.java.Coordinate;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
 import java.util.TreeMap;
 
 public class Plateau extends Application {
@@ -22,6 +27,7 @@ public class Plateau extends Application {
     public static final int TAILLE_MAX = 20;
 
     protected TreeMap<Coordinate, Cell> jeuTreeMap = new TreeMap<>();
+    List<Character> typeCell = new ArrayList<Character>(Cell.TOCELLINFO.keySet());
 
     public Plateau(int taille) {
         this.taille = taille;
@@ -67,8 +73,8 @@ public class Plateau extends Application {
         Cell cell = jeuTreeMap.get(coordinate);
 
         Rectangle rectangle = new Rectangle(tailleRec, tailleRec);
-
-        jeuTreeMap.put(coordinate, new Cell('0', new CellEvent(coordinate, CellInfo.EMPTY)));
+        Random r = new Random();
+        jeuTreeMap.put(coordinate, new Cell( coordinate,typeCell.get(r.nextInt(typeCell.size()))));
 
         if (cell != null && cell.getInfoCell() == CellInfo.MONSTER) {
             rectangle.setFill(Color.RED);
@@ -76,11 +82,12 @@ public class Plateau extends Application {
             rectangle.setStroke(Color.BLACK);
             rectangle.setFill(Color.WHITE);
         }
-
-        grid.add(rectangle, col, row);
+        StackPane sp = new StackPane();
+        sp.getChildren().addAll(rectangle,new Text());
+        grid.add(sp, col, row);
 
         // Gestionnaire d'événements pour les cases
-        rectangle.setOnMouseClicked(e -> {
+        sp.setOnMouseClicked(e -> {
             handleCellClick(row, col);
         });
     }
@@ -100,18 +107,26 @@ public class Plateau extends Application {
     protected void setRecColor(int row, int col, Color newColor) {
         for (int i = 0; i < grid.getChildren().size(); i++) {
             if (GridPane.getRowIndex(grid.getChildren().get(i)) == row && GridPane.getColumnIndex(grid.getChildren().get(i)) == col) {
-                if (grid.getChildren().get(i) instanceof Rectangle) {
-                    ((Rectangle) grid.getChildren().get(i)).setFill(newColor);
+                if (grid.getChildren().get(i) instanceof StackPane stackPane) {
+                    ((Rectangle) stackPane.getChildren().get(0)).setFill(newColor);
                 }
             }
         }
     }
 
-
+    protected void afficheCase(int row, int col){
+        for (int i = 0; i < grid.getChildren().size(); i++) {
+            if (GridPane.getRowIndex(grid.getChildren().get(i)) == row && GridPane.getColumnIndex(grid.getChildren().get(i)) == col) {
+                if (grid.getChildren().get(i) instanceof StackPane stackPane) {
+                    ((Text)stackPane.getChildren().get(1)).setText(jeuTreeMap.get(new Coordinate(row,col)).toString());
+                }
+            }
+        }
+    }
     public Color getColor(int row, int col) {
         for (Node node : grid.getChildren()) {
-            if (GridPane.getRowIndex(node) == row && GridPane.getColumnIndex(node) == col && node instanceof Rectangle) {
-                return (Color) ((Rectangle) node).getFill();
+            if (GridPane.getRowIndex(node) == row && GridPane.getColumnIndex(node) == col && node instanceof StackPane stackPane) {
+                return (Color) ((Rectangle) stackPane.getChildren().get(0)).getFill();
             }
         }
         return null; // Retourne null si la case n'est pas trouvée

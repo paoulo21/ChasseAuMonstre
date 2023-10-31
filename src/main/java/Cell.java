@@ -1,32 +1,100 @@
 package main.java;
 
+import java.util.HashMap;
+import java.util.Map;
+import fr.univlille.iutinfo.cam.player.perception.ICoordinate;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
 
 /**
  * <p>La classe qui initialise une cellule.</p>
  * La classe Cell permet de créer une cellule.
- * @see CellEvent
+ * @see ICoordinate
+ * @see CellInfo
+ * @see Coordinate
  * @author Hocine CHEBOUT
  * @author Manel BOUMANSOUR
  * @author Illies DOUHAB
  * @author Paul-Louis GOMIS
  */
 public class Cell {
-    
-    private char nom;
-    private CellEvent ce;
+    /**
+     * L'emplacement de la cellule dans la grille
+     * @see ICoordinate
+     */
+    private ICoordinate coordinate;
+    /**
+     * <p>Le type de la cellule</p>
+     * Permet de connaitre type de la cellule : mur, vide, monstre, chasseur, sortie représenté par les caractères suivants : W, E, M, H, X
+     * @see CellInfo
+     */
+    private CellInfo infoCell;
+    /**
+     * Le tour ou la cellule à été decouverte
+     */
+    private int turn;
+    private char affichage;
+    /**
+     * <p>Map qui permet de convertir un caractère en CellInfo</p>
+     * Cette map permet de convertir un caractère en un CellInfo
+     * @see Map
+     * @see CellInfo
+     * @see Character (Type primitif de Java pour les caractères)
+     */
+    public static final Map<Character, CellInfo> TOCELLINFO = new HashMap<>() {
+        {
+            put('X', CellInfo.EXIT);
+            put('W', CellInfo.WALL);
+            put('M', CellInfo.MONSTER);
+            put('E', CellInfo.EMPTY);
+            put('H', CellInfo.HUNTER);
+        }
+    };
+    /**
+     * <p>Le tour par défaut (quand la case n'est pas découverte)</p>
+     */
+    private static final int DEFAULT_TURN = 0;
 
-    public Cell(char nom, CellEvent ce){
-        this.nom = nom;
-        this.ce = ce;
+
+    /**
+     * Constructeur de la classe Cell (completement défini)
+     * @param coordinate
+     * @param infoCell
+     * @param turn
+     */
+    public Cell(ICoordinate coordinate, CellInfo infoCell, int turn) {
+        this.coordinate = coordinate;
+        this.infoCell = infoCell;
+        this.turn = turn;
+    }
+
+    /**
+     * Constructeur de la classe Cell (partiellement défini avec le tour à 1)
+     * @see ICoordinate
+     * @see CellInfo
+     * @param coordinate
+     * @param infoCell
+     */
+    public Cell(ICoordinate coordinate, CellInfo infoCell) {
+        this(coordinate, infoCell, DEFAULT_TURN);
+    }
+
+    /**
+     * <p>Constructeur de la classe Cell partiellement défini</p>
+     * avec le tour à 1 et le caractère à convertir en CellInfo
+     * @param coordinate
+     * @param c
+     */
+    public Cell(ICoordinate coordinate,char c){
+        this(coordinate, TOCELLINFO.get(c));
+        affichage = c;
     }
 
     /**
      * @return la coordonnée de la cellule
-     * @see Coordinate
+     * @see ICoordinate
      */
-    public Coordinate getCoordinate() {
-        return this.ce.getCoord();
+    public ICoordinate getCoordinate() {
+        return this.coordinate;
     }
 
     /**
@@ -34,7 +102,7 @@ public class Cell {
      * @return La coordonnée de colonne
      */
     public int getColumn() {
-        return getCoordinate().getCol();
+        return this.coordinate.getCol();
     }
 
     /**
@@ -42,16 +110,15 @@ public class Cell {
      * @return La coordonnée de ligne
      */
     public int getRow() {
-        return getCoordinate().getRow();
+        return this.coordinate.getRow();
     }
 
     /**
      * Permet de connaitre le type de la cellule
      * @return l'information de la cellule
-     * @see CellInfo
      */
     public CellInfo getInfoCell() {
-        return this.ce.getState();
+        return this.infoCell;
     }
 
     /**
@@ -59,15 +126,15 @@ public class Cell {
      * @return le tour oû la cellule à été decouverte
      */
     public int getTurn() {
-        return this.ce.getTurn();
+        return this.turn;
     }
 
     /**
-     * Permet de modifier le type de la cellule
-     * @param infoCell l'information de la cellule a modifier par celle actuelle
+     * Permet de modifier la coordonnée de la cellule
+     * @param infoCell l'information de la cellule a modier par celle actuelle
      */
     public void setInfo(CellInfo infoCell) {
-        this.ce.setInfo(infoCell);;
+        this.infoCell = infoCell;
     }
 
     /**
@@ -76,54 +143,14 @@ public class Cell {
      * @throws IllegalArgumentException si le tour donné est pas valide
      */
     public void setTurn(int turn) {
-        this.ce.setTurn(turn);
-    }
-
-    public String toString(){
-        return "" + this.nom + " : " + this.ce.toString();
-    }
-
-    /**
-     * permet de savoir si la case a été découverte ou non
-     * @return True si la cellule a été tiré, false sinon
-     */
-    public boolean estTire(){
-        if(this.ce.getTurn() != 0){
-            return true;
+        if(this.turn < 0){
+            throw new IllegalArgumentException("Le tour donné est négatif est n'est donc pas valide");
         }
-        return false;
+        this.turn = turn;
     }
 
-    /**
-     * permet de savoir si c'est la case où se trouve le monstre
-     * @return True si la monstre est présent, false sinon
-     */
-    public boolean isMonster(){
-        return this.ce.isMonster();
+    @Override
+    public String toString() {
+        return affichage+"";
     }
-
-    /**
-     * permet de savoir si cette case est un mur
-     * @return True si c'est un mur, false sinon
-     */
-    public boolean isWall(){
-        return this.ce.isWall();
-    }
-
-    /**
-     * permet de savoir si cette case est vide
-     * @return True si elle est vide, false sinon
-     */
-    public boolean isEmpty(){
-        return this.ce.isEmpty();
-    }
-
-    /**
-     * permet de savoir si cette case est la sortie
-     * @return True si c'est la sortie, false sinon
-     */
-    public boolean isExit(){
-        return this.ce.isExit();
-    }
-
 }

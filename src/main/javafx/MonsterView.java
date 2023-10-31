@@ -93,7 +93,7 @@ public class MonsterView extends Plateau {
         Coordinate clickedCoordinate = new Coordinate(row + 1, col + 1);
         Cell clickedCell = jeuTreeMap.get(clickedCoordinate);
 
-        if (clickedCell != null && clickedCell.getInfoCell() == CellInfo.EMPTY && super.getColor(row, col) == Color.GREEN) {
+        if (clickedCell != null && super.getColor(row, col) == Color.GREEN) {
             moveMonster(row, col);
         } else {
             System.out.println("Déplacement impossible : la case n'est pas vide.");
