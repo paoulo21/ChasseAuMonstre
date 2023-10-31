@@ -118,7 +118,7 @@ public class Plateau extends Application {
         for (int i = 0; i < grid.getChildren().size(); i++) {
             if (GridPane.getRowIndex(grid.getChildren().get(i)) == row && GridPane.getColumnIndex(grid.getChildren().get(i)) == col) {
                 if (grid.getChildren().get(i) instanceof StackPane stackPane) {
-                    ((Text)stackPane.getChildren().get(1)).setText(jeuTreeMap.get(new Coordinate(row,col)).toString());
+                    ((Text)stackPane.getChildren().get(1)).setText(jeuTreeMap.get(new Coordinate(row+1,col+1)).toString());
                 }
             }
         }
