@@ -3,11 +3,10 @@ package main.javafx;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
-import main.java.Cell;
-import main.java.Coordinate;
+import main.java.*;
 
 public class MonsterView extends Plateau {
-
+    Monster monstre = new Monster("monstre");
     private int monsterRow;
     private int monsterCol;
     private boolean hasMoved = false;
@@ -21,12 +20,12 @@ public class MonsterView extends Plateau {
     public void initializeMonster() {
         super.setRecValue(monsterRow, monsterCol, CellInfo.MONSTER);
         super.setRecColor(monsterRow, monsterCol, Color.RED);
+        monstre.addCoordinate(new Coordinate(monsterRow, monsterCol));
         recalculateGreenCells();
     }
 
     public void moveMonster(int toRow, int toCol) {
         if (isGreenCell(toRow, toCol)) {
-            // Réinitialise toutes les cases à une distance supérieure à 1 de la nouvelle position du monstre
             resetDistantGreenCells(toRow, toCol, 1);
     
             if (hasMoved) {
@@ -43,6 +42,7 @@ public class MonsterView extends Plateau {
             monsterCol = toCol;
     
             recalculateGreenCells();
+            monstre.addCoordinate(new Coordinate(monsterRow,monsterCol));
         } else {
             System.out.println("Déplacement impossible : la case n'est pas verte.");
         }
@@ -51,7 +51,7 @@ public class MonsterView extends Plateau {
     private void resetDistantGreenCells(int toRow, int toCol, int maxDistance) {
         for (int row = 0; row < taille; row++) {
             for (int col = 0; col < taille; col++) {
-                int distance = Math.abs(toRow - row) + Math.abs(toCol - col); // Calcul de la distance Manhattan
+                int distance = Math.abs(toRow - row) + Math.abs(toCol - col); 
                 if (distance > maxDistance) {
                     super.setRecValue(row, col, CellInfo.EMPTY);
                     super.setRecColor(row, col, Color.WHITE);
