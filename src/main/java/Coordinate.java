@@ -10,7 +10,7 @@ import fr.univlille.iutinfo.cam.player.perception.ICoordinate;
  * @author Illies DOUHAB
  * @author Paul-Louis GOMIS
  */
-public class Coordinate implements ICoordinate{
+public class Coordinate implements ICoordinate,Comparable<Coordinate> {
     /**
      * La coordonnée X
      */
@@ -77,4 +77,23 @@ public class Coordinate implements ICoordinate{
     public String toString() {
         return "Coordinate : " + this.getXY() + "\n" +"X = " + this.getRow() + "\n" + "Y = " + this.getCol();
     }
+
+    public int compareTo(Coordinate other) {
+        // Compare this Coordinate with the other Coordinate
+        if (this.x < other.x) {
+            return -1;
+        } else if (this.x > other.x) {
+            return 1;
+        } else {
+            // If x values are equal, compare y values
+            if (this.y < other.y) {
+                return -1;
+            } else if (this.y > other.y) {
+                return 1;
+            } else {
+                return 0; // Both x and y are equal
+            }
+        }
+    }
+
 }
