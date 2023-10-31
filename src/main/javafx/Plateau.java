@@ -1,25 +1,28 @@
 package main.javafx;
 
+import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
 import javafx.application.Application;
-import javafx.geometry.Insets;
+import javafx.scene.Node;
 import javafx.scene.Scene;
-import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
-import javafx.scene.text.Text;
-import javafx.scene.text.TextAlignment;
 import javafx.stage.Stage;
+import main.java.Cell;
+import main.java.CellEvent;
+import main.java.Coordinate;
+
+import java.util.TreeMap;
 
 public class Plateau extends Application {
     int taille;
+    protected GridPane grid;
     public static final int TAILLE_DEFAUT = 10;
     public static final int TAILLE_MIN = 5;
     public static final int TAILLE_MAX = 20;
 
-    
+    protected TreeMap<Coordinate, Cell> jeuTreeMap = new TreeMap<>();
+
     public Plateau(int taille) {
         this.taille = taille;
     }
@@ -28,16 +31,10 @@ public class Plateau extends Application {
         this(TAILLE_DEFAUT);
     }
 
-    private void initializePlateau() {
-        GridPane grid = createGrid(taille);
-        addRowNumbers(grid, taille);
-        addColumnNumbers(grid, taille);
-        VBox vbox = new VBox(grid);
-        vbox.setStyle("-fx-alignment: center;");
-        HBox hbox = new HBox(vbox);
-        hbox.setStyle("-fx-alignment: center;");
-
-        Scene scene = new Scene(hbox);
+    public void initializePlateau() {
+        grid = createGrid(taille);
+        // Crée la scène
+        Scene scene = new Scene(grid);
         Stage primaryStage = new Stage();
         primaryStage.setScene(scene);
         primaryStage.setTitle("Plateau de jeu");
@@ -52,85 +49,88 @@ public class Plateau extends Application {
     }
 
     private GridPane createGrid(int taille) {
-        GridPane grid = new GridPane();
+        grid = new GridPane();
         grid.setHgap(0);
         grid.setVgap(0);
         double tailleRec = 700.0 / taille;
 
         for (int ligne = 0; ligne < taille; ligne++) {
-            Text textRow = createText(Integer.toString(ligne + 1));
-            grid.add(textRow, 0, ligne);
-
             for (int colonne = 0; colonne < taille; colonne++) {
-                Rectangle rectangle = createRectangle(tailleRec, ligne, colonne);
-                grid.add(rectangle, colonne + 1, ligne);
+                createRectangle(grid, tailleRec, ligne, colonne);
             }
         }
         return grid;
     }
 
-    private Text createText(String text) {
-        Text textNode = new Text(text);
-        textNode.setTextAlignment(TextAlignment.CENTER);
-        return textNode;
-    }
+    private void createRectangle(GridPane grid, double tailleRec, int row, int col) {
+        Coordinate coordinate = new Coordinate(row + 1, col + 1);
+        Cell cell = jeuTreeMap.get(coordinate);
 
-    private Rectangle createRectangle(double tailleRec, int row, int col) {
         Rectangle rectangle = new Rectangle(tailleRec, tailleRec);
-        rectangle.setStroke(Color.BLACK);
-        rectangle.setFill(Color.WHITE);
 
-        rectangle.setOnMouseEntered(e -> {
-            changeColorToBlue(rectangle);
-            displayPosition(row + 1, col + 1);
+        jeuTreeMap.put(coordinate, new Cell('0', new CellEvent(coordinate, CellInfo.EMPTY)));
+
+        if (cell != null && cell.getInfoCell() == CellInfo.MONSTER) {
+            rectangle.setFill(Color.RED);
+        } else {
+            rectangle.setStroke(Color.BLACK);
+            rectangle.setFill(Color.WHITE);
+        }
+
+        grid.add(rectangle, col, row);
+
+        // Gestionnaire d'événements pour les cases
+        rectangle.setOnMouseClicked(e -> {
+            handleCellClick(row, col);
         });
-
-        rectangle.setOnMouseExited(e -> {
-            changeColorToWhite(rectangle);
-            clearPosition();
-        });
-
-        return rectangle;
     }
 
-    private void displayPosition(int row, int col) {
-        // Affiche la position dans la grille lorsque la souris est sur un rectangle
-        System.out.println("Position : Ligne " + row + ", Colonne " + col);
+    protected void handleCellClick(int row, int col) {
+        System.out.println("Clicked at row " + row + ", col " + col);
     }
 
-    private void clearPosition() {
-        // Efface la position lorsque la souris quitte le rectangle
-        System.out.println("Position : ");
-    }
-
-    private void addRowNumbers(GridPane grid, int taille) {
-        for (int i = 0; i < taille; i++) {
-            Text textColumn = createText(Integer.toString(i + 1));
-            grid.add(textColumn, i + 1, taille);
+    protected void setRecValue(int row, int col, CellInfo ci) {
+        Coordinate coordinate = new Coordinate(row + 1, col + 1);
+        if (coordinate != null && jeuTreeMap.get(coordinate) != null) {
+            jeuTreeMap.get(coordinate).setInfo(ci);
+            setRecColor(row, col, ci == CellInfo.EMPTY ? Color.WHITE : Color.RED);
         }
     }
 
-    private void addColumnNumbers(GridPane grid, int taille) {
-        for (int i = 0; i < taille; i++) {
-            Text textRow = createText(Integer.toString(i + 1));
-            grid.add(textRow, 0, i);
+    protected void setRecColor(int row, int col, Color newColor) {
+        for (int i = 0; i < grid.getChildren().size(); i++) {
+            if (GridPane.getRowIndex(grid.getChildren().get(i)) == row && GridPane.getColumnIndex(grid.getChildren().get(i)) == col) {
+                if (grid.getChildren().get(i) instanceof Rectangle) {
+                    ((Rectangle) grid.getChildren().get(i)).setFill(newColor);
+                }
+            }
         }
     }
 
-    @Override
-    public void start(Stage primaryStage) {
-        initializePlateau();
+
+    public Color getColor(int row, int col) {
+        for (Node node : grid.getChildren()) {
+            if (GridPane.getRowIndex(node) == row && GridPane.getColumnIndex(node) == col && node instanceof Rectangle) {
+                return (Color) ((Rectangle) node).getFill();
+            }
+        }
+        return null; // Retourne null si la case n'est pas trouvée
+    }
+
+    protected boolean isGreenCell(int row, int col) {
+        Coordinate coordinate = new Coordinate(row + 1, col + 1);
+        Cell cell = jeuTreeMap.get(coordinate);
+        return cell != null && cell.getInfoCell() == CellInfo.EMPTY;
     }
 
     public static void main(String[] args) {
         launch(args);
     }
 
-    private void changeColorToBlue(Rectangle rectangle) {
-        rectangle.setFill(Color.RED);
-    }
-
-    private void changeColorToWhite(Rectangle rectangle) {
-        rectangle.setFill(Color.WHITE);
+    @Override
+    public void start(Stage arg0) throws Exception {
+        initializePlateau();
     }
 }
+
+
