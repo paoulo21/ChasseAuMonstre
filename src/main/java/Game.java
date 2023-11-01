@@ -1,5 +1,7 @@
 package main.java;
 
+import java.util.Scanner;
+
 public class Game {
     private Cell[][] cells;
     private Monster monster;
@@ -37,5 +39,9 @@ public class Game {
 
     public static int getMaxY() {
         return MAX_Y;
+    }
+
+    public void play(){
+        //Scanner sc = new Scanner();
     }
 }
