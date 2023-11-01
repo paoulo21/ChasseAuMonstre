@@ -3,25 +3,57 @@ package main.java;
 import java.util.ArrayList;
 import java.util.List;
 
+
+/**
+ * <p>La classe qui initialise un chasseur.</p>
+ * La classe Player permet de créer un chasseur avec un nom (celui du joueur) et une liste de coordonnées des cases tirées par le chasseur.
+ * @author Hocine CHEBOUT
+ * @author Manel BOUMANSOUR
+ * @author Illies DOUHAB
+ * @author Paul-Louis GOMIS
+ */
 public class Monster extends Player{
 
-    //Liste des coordonées listant les déplacement du monstre
-    private List<Coordinate> monster = new ArrayList<>();
-    //private MonsterStrategy monsterStrategy = new MonsterStrategy();
+    /**
+     * La liste des coordonnées listant les déplacements du monstre
+     * @see Coordinate
+     * @see List
+     * @see ArrayList
+     */
 
-    //Créer un Monstre avec un nom
+    private List<Coordinate> monster = new ArrayList<>();
+    /**
+     * La stratégie du chasseur
+     */
+    private MonsterStrategy monsterStrategy = new MonsterStrategy() ;
+
+    /**
+     * Constructeur de la classe Monster avec un argument
+     * @see Coordinate
+     * @see List
+     * @see ArrayList
+     */
     public Monster(String name) {
         super(name);
     }
 
-    //Créer un Monstre sans un nom (par défaut invité)
+    /**
+     * Constructeur de la classe Monster sans argument (par défaut invité)
+     * 
+     */
     public Monster() {
         super();
     }
 
-    //Permet de retouner la liste des coordonnées
+    /**
+     * @return La liste des coordonnées des déplacements du monstre
+     */
     public List<Coordinate> getMonsterList(){
         return this.monster;
+    }
+
+    public MonsterStrategy getMonsterStrategy(){
+        return this.monsterStrategy;
     }
 
     //Permet de retourner la taille de la liste de coordonées
@@ -29,7 +61,11 @@ public class Monster extends Player{
         return this.monster.size();
     }
 
-    //Permet de retourner un élement de la liste de coordonées à l'indice index
+    /**
+     * @param index L'index de la case où s'est déplacé le monstre
+     * @return La coordonnée de la case où s'est déplacé le monstre à l'index donné en paramètre
+     * @throws IndexOutOfBoundsException Si l'index donné est en dehors de la liste des coordonnées de déplacement du monstre, on retourne la dernière coordonnée de déplacement
+     */
     public Coordinate getCoordinate(int index){
         try {
             return this.monster.get(index);
@@ -60,7 +96,15 @@ public class Monster extends Player{
     }
 
     public String toString(){
-        return this.getName() + ":  le monstre ";
+        return this.getName() + " :  the monster ";
+    }
+
+    public void resetMonster(){
+        if(!this.monster.isEmpty()){
+            System.out.println("La liste était déja vide");
+        }
+        this.monster.clear();
+        System.out.println("La liste est maintenant vide");
     }
     
 }
