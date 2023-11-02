@@ -29,11 +29,11 @@ public class TestMonster {
         m2.addCoordinate(new Coordinate(4,2));
         m3.addCoordinate(new Coordinate(0,3));
         m3.addCoordinate(new Coordinate(4,3));
-        assertEquals("6/1", m1.getCoordinate(0).getXY());
-        assertEquals("1/2", m2.getCoordinate(0).getXY());
-        assertEquals("4/2", m2.getCoordinate(0).getXY());
-        assertEquals("0/3", m3.getCoordinate(0).getXY());
-        assertEquals("4/3", m3.getCoordinate(0).getXY());
+        assertEquals(6, m1.getCoordinate(0).getRow());
+        assertEquals(1, m2.getCoordinate(0).getRow());
+        assertEquals(2, m2.getCoordinate(0).getCol());
+        assertEquals(3, m3.getCoordinate(0).getCol());
+        assertEquals(4, m3.getCoordinate(1).getRow());
     }
 
     @Test
