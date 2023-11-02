@@ -3,6 +3,8 @@ package main.java;
 import java.util.ArrayList;
 import java.util.List;
 
+import fr.univlille.iutinfo.cam.player.perception.ICoordinate;
+
 
 /**
  * <p>La classe qui initialise un chasseur.</p>
@@ -16,12 +18,12 @@ public class Monster extends Player{
 
     /**
      * La liste des coordonnées listant les déplacements du monstre
-     * @see Coordinate
+     * @see ICoordinate
      * @see List
      * @see ArrayList
      */
 
-    private List<Coordinate> monster = new ArrayList<>();
+    private List<ICoordinate> monster = new ArrayList<>();
     /**
      * La stratégie du chasseur
      */
@@ -29,7 +31,7 @@ public class Monster extends Player{
 
     /**
      * Constructeur de la classe Monster avec un argument
-     * @see Coordinate
+     * @see ICoordinate
      * @see List
      * @see ArrayList
      */
@@ -48,7 +50,7 @@ public class Monster extends Player{
     /**
      * @return La liste des coordonnées des déplacements du monstre
      */
-    public List<Coordinate> getMonsterList(){
+    public List<ICoordinate> getMonsterList(){
         return this.monster;
     }
 
@@ -66,7 +68,7 @@ public class Monster extends Player{
      * @return La coordonnée de la case où s'est déplacé le monstre à l'index donné en paramètre
      * @throws IndexOutOfBoundsException Si l'index donné est en dehors de la liste des coordonnées de déplacement du monstre, on retourne la dernière coordonnée de déplacement
      */
-    public Coordinate getCoordinate(int index){
+    public ICoordinate getCoordinate(int index){
         try {
             return this.monster.get(index);
         }catch (IndexOutOfBoundsException oe){
@@ -76,8 +78,8 @@ public class Monster extends Player{
     }
 
     //Permet d'ajouter une coordonnée à la liste à partir d'une coordonée
-    public void addCoordinate(Coordinate coordinate){
-        this.monster.add(coordinate);
+    public void addCoordinate(ICoordinate c){
+        this.monster.add(c);
     }
 
     //Permet d'ajouter une coordonées à la liste à partir du nb de ligne et de colonne
@@ -96,7 +98,7 @@ public class Monster extends Player{
     }
 
     public String toString(){
-        return this.getName() + " :  the monster ";
+        return this.getName() + " : the monster";
     }
 
     public void resetMonster(){

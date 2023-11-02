@@ -1,6 +1,7 @@
 package main.java;
 
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent;
+import fr.univlille.iutinfo.cam.player.perception.ICoordinate;
 
 /**
  * <p>La classe qui initialise une evenement de cellule.</p>
@@ -14,9 +15,9 @@ import fr.univlille.iutinfo.cam.player.perception.ICellEvent;
 public class CellEvent implements ICellEvent{
     /**
      * La coordonnée de la case
-     * @see Coordinate
+     * @see ICoordinate
      */
-    private Coordinate coordinate;
+    private ICoordinate coordinate;
     /**
      * L'information de la case
      * @see CellInfo
@@ -62,7 +63,7 @@ public class CellEvent implements ICellEvent{
     /**
      * @return la coordonnée de la case
      */
-    public Coordinate getCoord(){
+    public ICoordinate getCoord(){
         return this.coordinate;
     }
 
@@ -116,5 +117,9 @@ public class CellEvent implements ICellEvent{
      */
     public boolean isExit(){
         return this.cellinfo.equals(CellInfo.EXIT);
+    }
+
+    public String toString(){
+        return "" + this.cellinfo;
     }
 }

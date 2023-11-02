@@ -1,5 +1,6 @@
 package main.java;
 
+import fr.univlille.iutinfo.cam.player.perception.ICoordinate;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
 
 /**
@@ -23,9 +24,9 @@ public class Cell {
 
     /**
      * @return la coordonnée de la cellule
-     * @see Coordinate
+     * @see ICoordinate
      */
-    public Coordinate getCoordinate() {
+    public ICoordinate getCoordinate() {
         return this.ce.getCoord();
     }
 
@@ -66,8 +67,9 @@ public class Cell {
      * Permet de modifier le type de la cellule
      * @param infoCell l'information de la cellule a modifier par celle actuelle
      */
-    public void setInfo(CellInfo infoCell) {
+    public void set(char c, CellInfo infoCell) {
         this.ce.setInfo(infoCell);
+        this.nom = c;
     }
 
     public void setNom(char car) {

@@ -3,6 +3,7 @@ package main.java;
 import java.util.Random;
 import java.util.TreeMap;
 
+import fr.univlille.iutinfo.cam.player.perception.ICoordinate;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
 
 public class Game {
@@ -58,18 +59,62 @@ public class Game {
                 this.jeuTreeMap.put(c, new Cell('E', new CellEvent(c, CellInfo.EMPTY)));
             }
         }
+        Random r = new Random();
+        int xx = r.nextInt(3);
+        int yy = r.nextInt(3);
+        int i = 0;
+        this.jeuTreeMap.get(new Coordinate(xx, yy)).set('X', CellInfo.EXIT);
+        xx = r.nextInt(3);
+        yy = r.nextInt(3);
+        while(i==0){
+            if(this.jeuTreeMap.get(new Coordinate(xx, yy)).getInfoCell() != CellInfo.EXIT){
+                this.jeuTreeMap.get(new Coordinate(xx, yy)).set('M', CellInfo.MONSTER);
+                i++;
+            }
+        }
+        i = 0;
+        while(i<3){
+            xx = r.nextInt(3);
+            yy = r.nextInt(3);
+            Coordinate c1 = new Coordinate(xx, yy);
+            if(this.jeuTreeMap.get(c1).getInfoCell() != CellInfo.WALL && this.jeuTreeMap.get(c1).getInfoCell() != CellInfo.EXIT && this.jeuTreeMap.get(c1).getInfoCell() != CellInfo.MONSTER){
+                this.jeuTreeMap.get(c1).set('W', CellInfo.WALL);
+                i++;
+            }
+        }  
+    }
+
+    public Coordinate isMonster(){
+        int x=0;
+        int y=0;
+        while(true){
+            Coordinate c = new Coordinate(x, y);
+            if(this.jeuTreeMap.get(c).isMonster()){
+                return c;
+            }
+            y++;
+            if(y>3){
+                y = 0;
+                x++;
+            }
+        }
+    }
+
+    public void playMonster(){
+        boolean bouge = false;
+        while(!bouge){
+            ICoordinate c = this.monster.getMonsterStrategy().play();
+            if(this.jeuTreeMap.get(c) != null && this.jeuTreeMap.get(c).getInfoCell() != CellInfo.WALL){
+                this.jeuTreeMap.get(this.isMonster()).set('E', CellInfo.EMPTY);
+                this.jeuTreeMap.get(c).set('M', CellInfo.MONSTER);
+                this.monster.addCoordinate(c);
+                bouge = true;
+            }
+        }
     }
 
     public void play(){
-        Monster j1 = new Monster("Illies");
-        Hunter j2 = new Hunter("Hocine");
-        Game g1 = new Game(j1, j2);
-        g1.initializeBoard();
-        
-    }
-
-    public static void main(String[] args) {
-        Game g1 = new Game();
-        g1.initializeBoard();
+        this.initializeBoard();
+        playMonster();
     }
 }
