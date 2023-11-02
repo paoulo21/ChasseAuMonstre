@@ -76,28 +76,31 @@ public class Plateau extends Application {
     }
 
     private void createRectangle(GridPane grid, double tailleRec, int row, int col) {
-        Coordinate coordinate = new Coordinate(row, col);
+        Coordinate coordinate = new Coordinate(row , col);
         Cell cell = jeuTreeMap.get(coordinate);
-
+    
         Rectangle rectangle = new Rectangle(tailleRec, tailleRec);
         Random r = new Random();
-        jeuTreeMap.put(coordinate, new Cell( coordinate,typeCell.get(0)));
-
-        if (cell != null && cell.getInfoCell() == CellInfo.MONSTER) {
-            rectangle.setFill(Color.RED);
+        
+        int randomValue = r.nextInt(100);
+    
+        if (randomValue < 10) { 
+            jeuTreeMap.put(coordinate, new Cell(coordinate, typeCell.get(1)));
         } else {
-            rectangle.setStroke(Color.BLACK);
-            rectangle.setFill(Color.WHITE);
+            jeuTreeMap.put(coordinate, new Cell(coordinate, typeCell.get(0)));
         }
+        rectangle.setStroke(Color.BLACK);
+        rectangle.setFill(Color.WHITE);
+        
         StackPane sp = new StackPane();
-        sp.getChildren().addAll(rectangle,new Text());
+        sp.getChildren().addAll(rectangle, new Text());
         grid.add(sp, col, row);
-
-        // Gestionnaire d'événements pour les cases
+    
         sp.setOnMouseClicked(e -> {
             handleCellClick(row, col);
         });
     }
+    
 
     protected void handleCellClick(int row, int col) {
         System.out.println("Clicked at row " + row + ", col " + col);
