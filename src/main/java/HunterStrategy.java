@@ -82,7 +82,7 @@ public class HunterStrategy {
     public void initialize(int nbRows,int nbCols) {
         for(int x =0; x < nbRows; x++){
             for(int y =0; y < nbCols; y++){
-                this.grid[x][y] = new Cell(new Coordinate(x,y),ICellEvent.CellInfo.EMPTY);
+                //this.grid[x][y] = new Cell(new Coordinate(x,y),ICellEvent.CellInfo.EMPTY);
             }
         }
     }

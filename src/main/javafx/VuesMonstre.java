@@ -1,4 +1,5 @@
-public class VuesMonstre extends Plateau {
+package main.javafx;
+public class VuesMonstre {
     
     public void deplacementPossible(){
 
