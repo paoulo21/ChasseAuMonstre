@@ -1,27 +1,37 @@
 package main.javafx;
 
+import java.util.TreeMap;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
-import main.java.*;
+import main.java.Cell;
+import main.java.Coordinate;
 
 public class MonsterView extends Plateau {
-    Monster monstre = new Monster("monstre");
     private int monsterRow;
     private int monsterCol;
     private boolean hasMoved = false;
 
+    public MonsterView(TreeMap<Coordinate, Cell> jeuTreeMap) {
+        super(jeuTreeMap);
+    }
+
+    public MonsterView(int monsterRow, int monsterCol) {
+        this.monsterCol = monsterCol;
+        this.monsterRow = monsterRow;
+    }
+
     public MonsterView() {
         super();
-        this.monsterRow = 5;
-        this.monsterCol = 5;
+        this.monsterRow = 0;
+        this.monsterCol = 1;
     }
 
     public void initializeMonster() {
         super.setRecValue(monsterRow, monsterCol, CellInfo.MONSTER);
         super.setRecColor(monsterRow, monsterCol, Color.RED);
-        monstre.addCoordinate(new Coordinate(monsterRow, monsterCol));
         recalculateGreenCells();
+        afficherWallsEnGris();
     }
 
     public void moveMonster(int toRow, int toCol) {
@@ -38,95 +48,81 @@ public class MonsterView extends Plateau {
             super.setRecValue(toRow, toCol, CellInfo.MONSTER);
             super.setRecColor(toRow, toCol, Color.RED);
     
+            
             monsterRow = toRow;
             monsterCol = toCol;
     
-            recalculateGreenCells();
-            monstre.addCoordinate(new Coordinate(monsterRow,monsterCol));
+            recalculateGreenCells();  // Mettez à jour les cellules vertes autour du monstre
+            afficherWallsEnGris();   // Affichez les murs en gris
+    
         } else {
             System.out.println("Déplacement impossible : la case n'est pas verte.");
         }
     }
-    
-    private void resetDistantGreenCells(int toRow, int toCol, int maxDistance) {
+
+    private void recalculateGreenCells() {
+        Coordinate[] adjacentCoordinates = {
+            new Coordinate(monsterRow - 1, monsterCol),
+            new Coordinate(monsterRow, monsterCol - 1),
+            new Coordinate(monsterRow, monsterCol + 1),
+            new Coordinate(monsterRow + 1, monsterCol)
+        };
+
+        for (Coordinate coordinate : adjacentCoordinates) {
+            int adjRow = coordinate.getRow();
+            int adjCol = coordinate.getCol();
+            
+            Cell cell = jeuTreeMap.get(coordinate);
+            if (cell != null && cell.getInfoCell() != CellInfo.WALL) {
+                super.setRecColor(adjRow, adjCol, Color.GREEN);
+            }
+        }
+    }
+
+    public void afficherWallsEnGris() {
         for (int row = 0; row < taille; row++) {
             for (int col = 0; col < taille; col++) {
-                int distance = Math.abs(toRow - row) + Math.abs(toCol - col); 
-                if (distance > maxDistance) {
+                Coordinate coordinate = new Coordinate(row, col);
+                Cell cell = jeuTreeMap.get(coordinate);
+
+                if (cell != null && cell.getInfoCell() == CellInfo.WALL) {
+                    super.setRecColor(row, col, Color.GRAY);
+                }
+            }
+        }
+    }
+
+    private void resetDistantGreenCells(int centerX, int centerY, int maxDistance) {
+        for (int row = 0; row < taille; row++) {
+            for (int col = 0; col < taille; col++) {
+                int distance = Math.abs(centerX - row) + Math.abs(centerY - col);
+
+                if (distance > maxDistance && super.getColor(row, col) == Color.GREEN) {
                     super.setRecValue(row, col, CellInfo.EMPTY);
                     super.setRecColor(row, col, Color.WHITE);
                 }
             }
         }
     }
-    
-    
-    private void resetAdjacentGreenCells(int row, int col) {
-        Coordinate[] adjacentCoordinates = {
-            new Coordinate(row - 1, col - 1),
-            new Coordinate(row - 1, col),
-            new Coordinate(row - 1, col + 1),
-            new Coordinate(row, col - 1),
-            new Coordinate(row, col + 1),
-            new Coordinate(row + 1, col - 1),
-            new Coordinate(row + 1, col),
-            new Coordinate(row + 1, col + 1)
-        };
-    
-        for (Coordinate coordinate : adjacentCoordinates) {
-            int adjRow = coordinate.getRow();
-            int adjCol = coordinate.getCol();
-            if (isInsideBounds(adjRow, adjCol)) {
-                super.setRecValue(adjRow, adjCol, CellInfo.EMPTY);
-                super.setRecColor(adjRow, adjCol, Color.GREEN);
-            }
-        }
-    }
-    
-    private boolean isInsideBounds(int row, int col) {
-        return row >= 0 && row < taille && col >= 0 && col < taille;
-    }
-    
-    
 
+    @Override
     protected void handleCellClick(int row, int col) {
-        Coordinate clickedCoordinate = new Coordinate(row + 1, col + 1);
+        Coordinate clickedCoordinate = new Coordinate(row, col); 
         Cell clickedCell = jeuTreeMap.get(clickedCoordinate);
 
-        if (clickedCell != null && super.getColor(row, col) == Color.GREEN) {
+        if (super.getColor(row, col) == Color.GREEN) {
             moveMonster(row, col);
+        } else if (clickedCell == null ) {
+            System.out.println("C'est null");
         } else {
             System.out.println("Déplacement impossible : la case n'est pas vide.");
         }
     }
 
-    private void recalculateGreenCells() {
-        Coordinate[] adjacentCoordinates = {
-            new Coordinate(monsterRow - 1, monsterCol - 1),
-            new Coordinate(monsterRow - 1, monsterCol),
-            new Coordinate(monsterRow - 1, monsterCol + 1),
-            new Coordinate(monsterRow, monsterCol - 1),
-            new Coordinate(monsterRow, monsterCol + 1),
-            new Coordinate(monsterRow + 1, monsterCol - 1),
-            new Coordinate(monsterRow + 1, monsterCol),
-            new Coordinate(monsterRow + 1, monsterCol + 1)
-        };
-
-        for (Coordinate coordinate : adjacentCoordinates) {
-            int adjRow = coordinate.getRow();
-            int adjCol = coordinate.getCol();
-            super.setRecValue(adjRow, adjCol, CellInfo.EMPTY);
-            super.setRecColor(adjRow, adjCol, Color.GREEN);
-        }
-    }
-
-
-    
-
     @Override
     public void start(Stage primaryStage) {
         initializePlateau();
-        initializeMonster(); // Ajoute un monstre par défaut lors du lancement
+        initializeMonster();
     }
 
     public static void main(String[] args) {

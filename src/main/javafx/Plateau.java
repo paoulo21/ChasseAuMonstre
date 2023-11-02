@@ -27,14 +27,21 @@ public class Plateau extends Application {
     public static final int TAILLE_MAX = 20;
 
     protected TreeMap<Coordinate, Cell> jeuTreeMap = new TreeMap<>();
+
     List<Character> typeCell = new ArrayList<Character>(Cell.TOCELLINFO.keySet());
 
+    public Plateau(TreeMap<Coordinate, Cell> jeuTreeMap){
+        this.jeuTreeMap = jeuTreeMap;
+        this.taille = jeuTreeMap.size();
+        
+    }
     public Plateau(int taille) {
         this.taille = taille;
     }
 
     public Plateau() {
         this(TAILLE_DEFAUT);
+        this.jeuTreeMap = new TreeMap<>();
     }
 
     public void initializePlateau() {
@@ -60,8 +67,8 @@ public class Plateau extends Application {
         grid.setVgap(0);
         double tailleRec = 700.0 / taille;
 
-        for (int ligne = 0; ligne < taille; ligne++) {
-            for (int colonne = 0; colonne < taille; colonne++) {
+        for (int ligne = 0; ligne < taille ; ligne++) {
+            for (int colonne = 0; colonne < taille ; colonne++) {
                 createRectangle(grid, tailleRec, ligne, colonne);
             }
         }
@@ -69,12 +76,12 @@ public class Plateau extends Application {
     }
 
     private void createRectangle(GridPane grid, double tailleRec, int row, int col) {
-        Coordinate coordinate = new Coordinate(row + 1, col + 1);
+        Coordinate coordinate = new Coordinate(row, col);
         Cell cell = jeuTreeMap.get(coordinate);
 
         Rectangle rectangle = new Rectangle(tailleRec, tailleRec);
         Random r = new Random();
-        jeuTreeMap.put(coordinate, new Cell( coordinate,typeCell.get(r.nextInt(typeCell.size()))));
+        jeuTreeMap.put(coordinate, new Cell( coordinate,typeCell.get(0)));
 
         if (cell != null && cell.getInfoCell() == CellInfo.MONSTER) {
             rectangle.setFill(Color.RED);
@@ -97,7 +104,7 @@ public class Plateau extends Application {
     }
 
     protected void setRecValue(int row, int col, CellInfo ci) {
-        Coordinate coordinate = new Coordinate(row + 1, col + 1);
+        Coordinate coordinate = new Coordinate(row, col);
         if (coordinate != null && jeuTreeMap.get(coordinate) != null) {
             jeuTreeMap.get(coordinate).setInfo(ci);
             setRecColor(row, col, ci == CellInfo.EMPTY ? Color.WHITE : Color.RED);
@@ -118,7 +125,7 @@ public class Plateau extends Application {
         for (int i = 0; i < grid.getChildren().size(); i++) {
             if (GridPane.getRowIndex(grid.getChildren().get(i)) == row && GridPane.getColumnIndex(grid.getChildren().get(i)) == col) {
                 if (grid.getChildren().get(i) instanceof StackPane stackPane) {
-                    ((Text)stackPane.getChildren().get(1)).setText(jeuTreeMap.get(new Coordinate(row+1,col+1)).toString());
+                    ((Text)stackPane.getChildren().get(1)).setText(jeuTreeMap.get(new Coordinate(row,col)).toString());
                 }
             }
         }
@@ -129,11 +136,11 @@ public class Plateau extends Application {
                 return (Color) ((Rectangle) stackPane.getChildren().get(0)).getFill();
             }
         }
-        return null; // Retourne null si la case n'est pas trouvée
+        return null; 
     }
 
     protected boolean isGreenCell(int row, int col) {
-        Coordinate coordinate = new Coordinate(row + 1, col + 1);
+        Coordinate coordinate = new Coordinate(row, col);
         Cell cell = jeuTreeMap.get(coordinate);
         return cell != null && cell.getInfoCell() == CellInfo.EMPTY;
     }
@@ -147,5 +154,3 @@ public class Plateau extends Application {
         initializePlateau();
     }
 }
-
-
