@@ -24,7 +24,7 @@ public class HunterView extends Plateau {
     }
 
     protected void handleCellClick(int row, int col) {
-        Coordinate clickedCoordinate = new Coordinate(row + 1, col + 1);
+        Coordinate clickedCoordinate = new Coordinate(row , col);
         Cell clickedCell = jeuTreeMap.get(clickedCoordinate);
 
         if (clickedCell != null ) {
