@@ -67,7 +67,11 @@ public class Cell {
      * @param infoCell l'information de la cellule a modifier par celle actuelle
      */
     public void setInfo(CellInfo infoCell) {
-        this.ce.setInfo(infoCell);;
+        this.ce.setInfo(infoCell);
+    }
+
+    public void setNom(char car) {
+        this.nom = car;
     }
 
     /**

@@ -1,28 +1,38 @@
 package main.java;
 
-import java.util.Scanner;
+import java.util.Random;
+import java.util.TreeMap;
+
+import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
 
 public class Game {
-    private Cell[][] cells;
+    protected TreeMap<Coordinate, Cell> jeuTreeMap = new TreeMap<>();
     private Monster monster;
     private Hunter hunter;
-    private final static int MAX_X = 10;
-    private final static int MAX_Y = 10;
+    private final static int MAX_X = 3;
+    private final static int MAX_Y = 3;
 
     public Game(Coordinate x, Coordinate y, Monster monster, Hunter hunter) {
-        this.cells = new Cell[x.getRow()][y.getCol()];
+        this.monster = monster;
+        this.hunter = hunter;
+    }
+
+    public Game(Monster monster, Hunter hunter) {
         this.monster = monster;
         this.hunter = hunter;
     }
 
     public Game() {
-        this.cells = new Cell[MAX_X][MAX_Y];
         this.monster = new Monster();
         this.hunter = new Hunter();
     }
 
-    public Cell[][] getCells() {
-        return this.cells;
+    public TreeMap<Coordinate, Cell> getjeuTreeMap() {
+        return this.jeuTreeMap;
+    }
+
+    public Cell getCell(int x, int y){
+        return this.jeuTreeMap.get(new Coordinate(x, y));
     }
 
     public Monster getMonster() {
@@ -41,7 +51,25 @@ public class Game {
         return MAX_Y;
     }
 
+    public void initializeBoard(){
+        for(int x=0;x<3;x++){
+            for(int y=0;y<3;y++){
+                Coordinate c = new Coordinate(x, y);
+                this.jeuTreeMap.put(c, new Cell('E', new CellEvent(c, CellInfo.EMPTY)));
+            }
+        }
+    }
+
     public void play(){
-        //Scanner sc = new Scanner();
+        Monster j1 = new Monster("Illies");
+        Hunter j2 = new Hunter("Hocine");
+        Game g1 = new Game(j1, j2);
+        g1.initializeBoard();
+        
+    }
+
+    public static void main(String[] args) {
+        Game g1 = new Game();
+        g1.initializeBoard();
     }
 }
