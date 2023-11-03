@@ -1,7 +1,5 @@
 package main.javafx;
 
-import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
-import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 import main.java.*;
 
@@ -19,19 +17,17 @@ public class HunterView extends Plateau {
         decouvert = new ArrayList<>();
     }
 
-    private boolean isInsideBounds(int row, int col) {
-        return row >= 0 && row < taille && col >= 0 && col < taille;
-    }
-
+    @Override
     protected void handleCellClick(int row, int col) {
         Coordinate clickedCoordinate = new Coordinate(row , col);
         Cell clickedCell = jeuTreeMap.get(clickedCoordinate);
 
         if (clickedCell != null ) {
             afficheCase(row,col);
+            decouvert.add(new Coordinate(row,col));
             hasshot = true;
         } else {
-            System.out.println("Déplacement impossible : la case n'est pas vide.");
+            System.out.println("Déplacement impossible : la case est null");
         }
     }
 

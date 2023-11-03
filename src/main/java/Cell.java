@@ -54,6 +54,9 @@ public class Cell {
     public CellInfo getInfoCell() {
         return this.ce.getState();
     }
+    public void setInfoCell(CellInfo ci) {
+        this.ce.setInfo(ci);
+    }
 
     /**
      * Permet de connaitre le tour oû la cellule à été decouverte

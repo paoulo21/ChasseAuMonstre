@@ -5,6 +5,9 @@ import java.util.TreeMap;
 
 import fr.univlille.iutinfo.cam.player.perception.ICoordinate;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
+import javafx.application.Application;
+import main.javafx.HunterView;
+import main.javafx.Plateau;
 
 public class Game {
     protected TreeMap<Coordinate, Cell> jeuTreeMap = new TreeMap<>();
@@ -12,6 +15,7 @@ public class Game {
     private Hunter hunter;
     private final static int MAX_X = 3;
     private final static int MAX_Y = 3;
+    private int size;
 
     public Game(Coordinate x, Coordinate y, Monster monster, Hunter hunter) {
         this.monster = monster;
@@ -26,6 +30,8 @@ public class Game {
     public Game() {
         this.monster = new Monster();
         this.hunter = new Hunter();
+        initializeBoard();
+        this.size = 3;
     }
 
     public TreeMap<Coordinate, Cell> getjeuTreeMap() {
@@ -50,6 +56,10 @@ public class Game {
 
     public static int getMaxY() {
         return MAX_Y;
+    }
+
+    public int getSize() {
+        return size;
     }
 
     public void initializeBoard(){
