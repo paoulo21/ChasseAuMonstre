@@ -7,13 +7,15 @@ import java.util.TreeMap;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
 import fr.univlille.iutinfo.cam.player.perception.ICoordinate;
 
-public class Game {
+public class Game extends Subject{
     protected TreeMap<Coordinate, Cell> jeuTreeMap = new TreeMap<>();
     private Monster monster;
     private Hunter hunter;
     private final static int MAX_X = 3;
     private final static int MAX_Y = 3;
-    private int size;
+    private int sizeX;
+    private int sizeY;
+
 
     public Game(Coordinate x, Coordinate y, Monster monster, Hunter hunter) {
         this.monster = monster;
@@ -29,7 +31,6 @@ public class Game {
         this.monster = new Monster();
         this.hunter = new Hunter();
         initializeBoard();
-        this.size = 3;
     }
 
     public TreeMap<Coordinate, Cell> getjeuTreeMap() {
@@ -56,8 +57,11 @@ public class Game {
         return MAX_Y;
     }
 
-    public int getSize() {
-        return size;
+    public int getSizeX() {
+        return sizeX;
+    }
+    public int getSizeY() {
+        return sizeY;
     }
 
     public void initializeBoard(int rows, int cols){
@@ -129,8 +133,10 @@ public class Game {
         Scanner sc = new Scanner(System.in);
         System.out.println("Saisissez le nombre de ligne : ");
         int xP = sc.nextInt();
+        sizeX = xP;
         System.out.println("Saisissez le nombre de colonne : ");
         int yP = sc.nextInt();
+        sizeY = yP;
         this.initializeBoard(xP,yP);
         for(int x=0;x<xP;x++){
             for(int y = 0; y<yP;y++){

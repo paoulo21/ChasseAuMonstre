@@ -18,7 +18,8 @@ import java.util.Random;
 import java.util.TreeMap;
 
 public class Plateau extends Application implements Observer {
-    int taille;
+    private int tailleX;
+    private int tailleY;
     protected GridPane grid;
     public static final int TAILLE_DEFAUT = 10;
     public static final int TAILLE_MIN = 5;
@@ -30,21 +31,23 @@ public class Plateau extends Application implements Observer {
 
     public Plateau(Game game){
         this.jeuTreeMap = game.getjeuTreeMap();
-        this.taille = game.getSize();
+        this.tailleX = game.getSizeX();
+        this.tailleY = game.getSizeY();
     }
-    public Plateau(int taille) {
-        this.taille = taille;
+    public Plateau(int x,int y) {
+        this.tailleX = x;
+        this.tailleY = y;
     }
 
     public Plateau() {
-        this(3);
+        this(TAILLE_DEFAUT,TAILLE_DEFAUT);
         Game g = new Game();
-        g.initializeBoard();
+        g.initializeBoard(tailleX,tailleY);
         this.jeuTreeMap = g.getjeuTreeMap();
     }
 
     public void initializePlateau() {
-        grid = createGrid(taille);
+        grid = createGrid(tailleX,tailleY);
         // Crée la scène
         Scene scene = new Scene(grid);
         Stage primaryStage = new Stage();
@@ -60,14 +63,14 @@ public class Plateau extends Application implements Observer {
         primaryStage.show();
     }
 
-    private GridPane createGrid(int taille) {
+    private GridPane createGrid(int x,int y) {
         grid = new GridPane();
         grid.setHgap(0);
         grid.setVgap(0);
-        double tailleRec = 700.0 / taille;
+        double tailleRec = 700.0 / x;
 
-        for (int ligne = 0; ligne < taille ; ligne++) {
-            for (int colonne = 0; colonne < taille ; colonne++) {
+        for (int ligne = 0; ligne < x ; ligne++) {
+            for (int colonne = 0; colonne < y ; colonne++) {
 
                 createRectangle(grid, tailleRec, ligne, colonne);
             }
@@ -137,6 +140,14 @@ public class Plateau extends Application implements Observer {
         Coordinate coordinate = new Coordinate(row, col);
         Cell cell = jeuTreeMap.get(coordinate);
         return cell != null && cell.getInfoCell() == CellInfo.EMPTY;
+    }
+
+    public int getTailleX() {
+        return tailleX;
+    }
+
+    public int getTailleY() {
+        return tailleY;
     }
 
     public static void main(String[] args) {
