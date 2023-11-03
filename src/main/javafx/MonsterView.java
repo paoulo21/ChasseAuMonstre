@@ -6,14 +6,15 @@ import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 import main.java.Cell;
 import main.java.Coordinate;
+import main.java.Game;
 
 public class MonsterView extends Plateau {
     private int monsterRow;
     private int monsterCol;
     private boolean hasMoved = false;
 
-    public MonsterView(TreeMap<Coordinate, Cell> jeuTreeMap) {
-        super(jeuTreeMap);
+    public MonsterView(Game game) {
+        super(game);
     }
 
     public MonsterView(int monsterRow, int monsterCol) {
@@ -115,7 +116,7 @@ public class MonsterView extends Plateau {
         } else if (clickedCell == null ) {
             System.out.println("C'est null");
         } else {
-            System.out.println("Déplacement impossible : la case n'est pas vide.");
+            System.out.println("Déplacement impossible : la case n'est pas disponible.");
         }
     }
 

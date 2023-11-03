@@ -10,16 +10,14 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
-import main.java.Cell;
-import main.java.CellEvent;
-import main.java.Coordinate;
+import main.java.*;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 import java.util.TreeMap;
 
-public class Plateau extends Application {
+public class Plateau extends Application implements Observer {
     int taille;
     protected GridPane grid;
     public static final int TAILLE_DEFAUT = 10;
@@ -28,20 +26,21 @@ public class Plateau extends Application {
 
     protected TreeMap<Coordinate, Cell> jeuTreeMap = new TreeMap<>();
 
-    List<Character> typeCell = new ArrayList<Character>(Cell.TOCELLINFO.keySet());
+    //List<Character> typeCell = new ArrayList<Character>(Cell.TOCELLINFO.keySet());
 
-    public Plateau(TreeMap<Coordinate, Cell> jeuTreeMap){
-        this.jeuTreeMap = jeuTreeMap;
-        this.taille = jeuTreeMap.size();
-        
+    public Plateau(Game game){
+        this.jeuTreeMap = game.getjeuTreeMap();
+        this.taille = game.getSize();
     }
     public Plateau(int taille) {
         this.taille = taille;
     }
 
     public Plateau() {
-        this(TAILLE_DEFAUT);
-        this.jeuTreeMap = new TreeMap<>();
+        this(3);
+        Game g = new Game();
+        g.initializeBoard();
+        this.jeuTreeMap = g.getjeuTreeMap();
     }
 
     public void initializePlateau() {
@@ -69,6 +68,7 @@ public class Plateau extends Application {
 
         for (int ligne = 0; ligne < taille ; ligne++) {
             for (int colonne = 0; colonne < taille ; colonne++) {
+
                 createRectangle(grid, tailleRec, ligne, colonne);
             }
         }
@@ -77,18 +77,9 @@ public class Plateau extends Application {
 
     private void createRectangle(GridPane grid, double tailleRec, int row, int col) {
         Coordinate coordinate = new Coordinate(row , col);
-        Cell cell = jeuTreeMap.get(coordinate);
+        //Cell cell = jeuTreeMap.get(coordinate);
     
         Rectangle rectangle = new Rectangle(tailleRec, tailleRec);
-        Random r = new Random();
-        
-        int randomValue = r.nextInt(100);
-    
-        if (randomValue < 10) { 
-            jeuTreeMap.put(coordinate, new Cell(coordinate, typeCell.get(1)));
-        } else {
-            jeuTreeMap.put(coordinate, new Cell(coordinate, typeCell.get(0)));
-        }
         rectangle.setStroke(Color.BLACK);
         rectangle.setFill(Color.WHITE);
         
@@ -108,8 +99,8 @@ public class Plateau extends Application {
 
     protected void setRecValue(int row, int col, CellInfo ci) {
         Coordinate coordinate = new Coordinate(row, col);
-        if (coordinate != null && jeuTreeMap.get(coordinate) != null) {
-            jeuTreeMap.get(coordinate).setInfo(ci);
+        if (jeuTreeMap.get(coordinate) != null) {
+            jeuTreeMap.get(coordinate).setInfoCell(ci);
             setRecColor(row, col, ci == CellInfo.EMPTY ? Color.WHITE : Color.RED);
         }
     }
@@ -155,5 +146,15 @@ public class Plateau extends Application {
     @Override
     public void start(Stage arg0) throws Exception {
         initializePlateau();
+    }
+
+    @Override
+    public void update(Subject subj) {
+
+    }
+
+    @Override
+    public void update(Subject subj, Object data) {
+
     }
 }
