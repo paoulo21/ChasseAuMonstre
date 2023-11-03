@@ -125,6 +125,22 @@ public class Game {
 
     public void play(){
         this.initializeBoard();
+        for(int x=0;x<3;x++){
+            for(int y = 0; y<3;y++){
+                System.out.println(this.jeuTreeMap.get(new Coordinate(x, y)).toString());
+            }
+        }
         playMonster();
+        for(int x=0;x<3;x++){
+            for(int y = 0; y<3;y++){
+                System.out.println(this.jeuTreeMap.get(new Coordinate(x, y)).toString());
+            }
+        }
+    }
+    public static void main(String[] args) {
+        Monster j1 = new Monster("Illies");
+        Hunter j2 = new Hunter("Hocine");
+        Game g1 = new Game(j1, j2);
+        g1.play();
     }
 }
