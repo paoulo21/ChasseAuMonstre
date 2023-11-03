@@ -7,6 +7,7 @@ import javafx.stage.Stage;
 import main.java.Cell;
 import main.java.Coordinate;
 import main.java.Game;
+import main.java.Subject;
 
 public class MonsterView extends Plateau {
     private int monsterRow;
@@ -81,8 +82,8 @@ public class MonsterView extends Plateau {
     }
 
     public void afficherWallsEnGris() {
-        for (int row = 0; row < taille; row++) {
-            for (int col = 0; col < taille; col++) {
+        for (int row = 0; row < getTailleX(); row++) {
+            for (int col = 0; col < getTailleY(); col++) {
                 Coordinate coordinate = new Coordinate(row, col);
                 Cell cell = jeuTreeMap.get(coordinate);
 
@@ -94,8 +95,8 @@ public class MonsterView extends Plateau {
     }
 
     private void resetDistantGreenCells(int centerX, int centerY, int maxDistance) {
-        for (int row = 0; row < taille; row++) {
-            for (int col = 0; col < taille; col++) {
+        for (int row = 0; row < getTailleX(); row++) {
+            for (int col = 0; col < getTailleY(); col++) {
                 int distance = Math.abs(centerX - row) + Math.abs(centerY - col);
 
                 if (distance > maxDistance && super.getColor(row, col) == Color.GREEN) {
@@ -124,6 +125,11 @@ public class MonsterView extends Plateau {
     public void start(Stage primaryStage) {
         initializePlateau();
         initializeMonster();
+    }
+
+    @Override
+    public void update(Subject subj) {
+
     }
 
     public static void main(String[] args) {
