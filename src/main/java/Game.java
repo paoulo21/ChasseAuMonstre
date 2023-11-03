@@ -1,13 +1,11 @@
 package main.java;
 
 import java.util.Random;
+import java.util.Scanner;
 import java.util.TreeMap;
 
-import fr.univlille.iutinfo.cam.player.perception.ICoordinate;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
-import javafx.application.Application;
-import main.javafx.HunterView;
-import main.javafx.Plateau;
+import fr.univlille.iutinfo.cam.player.perception.ICoordinate;
 
 public class Game {
     protected TreeMap<Coordinate, Cell> jeuTreeMap = new TreeMap<>();
@@ -62,20 +60,20 @@ public class Game {
         return size;
     }
 
-    public void initializeBoard(){
-        for(int x=0;x<3;x++){
-            for(int y=0;y<3;y++){
+    public void initializeBoard(int rows, int cols){
+        for(int x=0;x<rows;x++){
+            for(int y=0;y<cols;y++){
                 Coordinate c = new Coordinate(x, y);
                 this.jeuTreeMap.put(c, new Cell('E', new CellEvent(c, CellInfo.EMPTY)));
             }
         }
         Random r = new Random();
-        int xx = r.nextInt(3);
-        int yy = r.nextInt(3);
+        int xx = r.nextInt(rows);
+        int yy = r.nextInt(rows);
         int i = 0;
         this.jeuTreeMap.get(new Coordinate(xx, yy)).set('X', CellInfo.EXIT);
-        xx = r.nextInt(3);
-        yy = r.nextInt(3);
+        xx = r.nextInt(rows);
+        yy = r.nextInt(rows);
         while(i==0){
             if(this.jeuTreeMap.get(new Coordinate(xx, yy)).getInfoCell() != CellInfo.EXIT){
                 this.jeuTreeMap.get(new Coordinate(xx, yy)).set('M', CellInfo.MONSTER);
@@ -83,15 +81,19 @@ public class Game {
             }
         }
         i = 0;
-        while(i<3){
-            xx = r.nextInt(3);
-            yy = r.nextInt(3);
+        while(i<rows){
+            xx = r.nextInt(rows);
+            yy = r.nextInt(rows);
             Coordinate c1 = new Coordinate(xx, yy);
             if(this.jeuTreeMap.get(c1).getInfoCell() != CellInfo.WALL && this.jeuTreeMap.get(c1).getInfoCell() != CellInfo.EXIT && this.jeuTreeMap.get(c1).getInfoCell() != CellInfo.MONSTER){
                 this.jeuTreeMap.get(c1).set('W', CellInfo.WALL);
                 i++;
             }
-        }  
+        } 
+    }
+
+    public void initializeBoard(){
+        this.initializeBoard(MAX_X, MAX_Y);
     }
 
     public Coordinate isMonster(){
@@ -124,19 +126,25 @@ public class Game {
     }
 
     public void play(){
-        this.initializeBoard();
-        for(int x=0;x<3;x++){
-            for(int y = 0; y<3;y++){
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Saisissez le nombre de ligne : ");
+        int xP = sc.nextInt();
+        System.out.println("Saisissez le nombre de colonne : ");
+        int yP = sc.nextInt();
+        this.initializeBoard(xP,yP);
+        for(int x=0;x<xP;x++){
+            for(int y = 0; y<yP;y++){
                 System.out.println(this.jeuTreeMap.get(new Coordinate(x, y)).toString());
             }
         }
         playMonster();
-        for(int x=0;x<3;x++){
-            for(int y = 0; y<3;y++){
+        for(int x=0;x<xP;x++){
+            for(int y = 0; y<yP;y++){
                 System.out.println(this.jeuTreeMap.get(new Coordinate(x, y)).toString());
             }
         }
     }
+
     public static void main(String[] args) {
         Monster j1 = new Monster("Illies");
         Hunter j2 = new Hunter("Hocine");
