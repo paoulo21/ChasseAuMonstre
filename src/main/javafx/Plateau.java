@@ -24,15 +24,17 @@ public class Plateau extends Application implements Observer {
     public static final int TAILLE_DEFAUT = 10;
     public static final int TAILLE_MIN = 5;
     public static final int TAILLE_MAX = 20;
-
+    protected Game game;
     protected TreeMap<Coordinate, Cell> jeuTreeMap = new TreeMap<>();
 
     //List<Character> typeCell = new ArrayList<Character>(Cell.TOCELLINFO.keySet());
 
     public Plateau(Game game){
-        this.jeuTreeMap = game.getjeuTreeMap();
         this.tailleX = game.getSizeX();
         this.tailleY = game.getSizeY();
+        this.jeuTreeMap = game.getjeuTreeMap();
+        game.initializeBoard(tailleX,tailleY);
+        this.game = game;
     }
     public Plateau(int x,int y) {
         this.tailleX = x;
@@ -166,6 +168,6 @@ public class Plateau extends Application implements Observer {
 
     @Override
     public void update(Subject subj, Object data) {
-
+        this.jeuTreeMap = (TreeMap<Coordinate, Cell>) data;
     }
 }
