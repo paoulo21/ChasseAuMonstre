@@ -31,8 +31,8 @@ public class MonsterView extends Plateau {
     }
 
     public Coordinate affciherMonster(){
-        for (int row = 0; row < taille; row++) {
-            for (int col = 0; col < taille; col++) {
+        for (int row = 0; row < getTailleX(); row++) {
+            for (int col = 0; col < getTailleY(); col++) {
                 Coordinate coordinate = new Coordinate(row, col);
                 Cell cell = jeuTreeMap.get(coordinate);
 
@@ -112,8 +112,8 @@ public class MonsterView extends Plateau {
     }
 
     public void affciherSortie(){
-        for (int row = 0; row < taille; row++) {
-            for (int col = 0; col < taille; col++) {
+        for (int row = 0; row < getTailleX(); row++) {
+            for (int col = 0; col < getTailleY(); col++) {
                 Coordinate coordinate = new Coordinate(row, col);
                 Cell cell = jeuTreeMap.get(coordinate);
 
