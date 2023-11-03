@@ -11,7 +11,7 @@ import main.java.Game;
 public class MonsterView extends Plateau {
     private int monsterRow;
     private int monsterCol;
-    private boolean hasMoved = false;
+    private boolean hasMoved = true;
 
     public MonsterView(Game game) {
         super(game);
@@ -20,12 +20,27 @@ public class MonsterView extends Plateau {
     public MonsterView(int monsterRow, int monsterCol) {
         this.monsterCol = monsterCol;
         this.monsterRow = monsterRow;
+        
     }
 
     public MonsterView() {
         super();
-        this.monsterRow = 0;
-        this.monsterCol = 0;
+        this.monsterRow = this.affciherMonster().getRow();
+        this.monsterCol = this.affciherMonster().getCol();
+    }
+
+    public Coordinate affciherMonster(){
+        for (int row = 0; row < taille; row++) {
+            for (int col = 0; col < taille; col++) {
+                Coordinate coordinate = new Coordinate(row, col);
+                Cell cell = jeuTreeMap.get(coordinate);
+
+                if (cell != null && cell.getInfoCell() == CellInfo.MONSTER) {
+                    return new Coordinate(row,col);
+                }
+            }
+        }
+        return null;
     }
 
     public void initializeMonster() {
@@ -33,6 +48,7 @@ public class MonsterView extends Plateau {
         super.setRecColor(monsterRow, monsterCol, Color.RED);
         recalculateGreenCells();
         afficherWallsEnGris();
+        affciherSortie();
     }
 
     public void moveMonster(int toRow, int toCol) {
@@ -43,21 +59,22 @@ public class MonsterView extends Plateau {
                 super.setRecValue(monsterRow, monsterCol, CellInfo.EMPTY);
                 super.setRecColor(monsterRow, monsterCol, Color.WHITE);
             } else {
-                hasMoved = true;
+                hasMoved = false;
             }
-    
+
             super.setRecValue(toRow, toCol, CellInfo.MONSTER);
             super.setRecColor(toRow, toCol, Color.RED);
-    
             
             monsterRow = toRow;
             monsterCol = toCol;
     
-            recalculateGreenCells();  // Mettez à jour les cellules vertes autour du monstre
-            afficherWallsEnGris();   // Affichez les murs en gris
-    
+            recalculateGreenCells(); 
+            afficherWallsEnGris(); 
+            affciherSortie();
+            System.out.println(getColor(toRow, toCol));
         } else {
             System.out.println("Déplacement impossible : la case n'est pas verte.");
+            System.out.println(super.jeuTreeMap.get(new Coordinate(toRow,toCol)));
         }
     }
 
@@ -93,6 +110,19 @@ public class MonsterView extends Plateau {
         }
     }
 
+    public void affciherSortie(){
+        for (int row = 0; row < taille; row++) {
+            for (int col = 0; col < taille; col++) {
+                Coordinate coordinate = new Coordinate(row, col);
+                Cell cell = jeuTreeMap.get(coordinate);
+
+                if (cell != null && cell.getInfoCell() == CellInfo.EXIT) {
+                    super.setRecColor(row, col, Color.BLUE);
+                }
+            }
+        }
+    }
+
     private void resetDistantGreenCells(int centerX, int centerY, int maxDistance) {
         for (int row = 0; row < taille; row++) {
             for (int col = 0; col < taille; col++) {
@@ -113,12 +143,17 @@ public class MonsterView extends Plateau {
 
         if (super.getColor(row, col) == Color.GREEN) {
             moveMonster(row, col);
+        }else if (super.getColor(row, col) == Color.BLUE){
+            System.out.println("Vous allez sortir");
         } else if (clickedCell == null ) {
             System.out.println("C'est null");
         } else {
             System.out.println("Déplacement impossible : la case n'est pas disponible.");
+            System.out.println(super.jeuTreeMap.get(new Coordinate(row,col)));
         }
     }
+
+    
 
     @Override
     public void start(Stage primaryStage) {
