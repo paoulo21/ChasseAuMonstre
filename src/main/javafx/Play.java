@@ -16,7 +16,7 @@ public class Play extends Application{
 
     @Override
     public void start(Stage arg0) throws Exception {
-        g = new Game(10);
+        g = new Game(5);
         hv = new HunterView(g);
         mv = new MonsterView(g);
         g.attach(hv);
