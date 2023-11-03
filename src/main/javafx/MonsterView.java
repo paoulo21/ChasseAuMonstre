@@ -28,6 +28,9 @@ public class MonsterView extends Plateau {
         super();
         this.monsterRow = this.affciherMonster().getRow();
         this.monsterCol = this.affciherMonster().getCol();
+
+        initializePlateau();
+        initializeMonster();
     }
 
     public Coordinate affciherMonster(){
