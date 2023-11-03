@@ -24,7 +24,7 @@ public class MonsterView extends Plateau {
     public MonsterView() {
         super();
         this.monsterRow = 0;
-        this.monsterCol = 1;
+        this.monsterCol = 0;
     }
 
     public void initializeMonster() {
