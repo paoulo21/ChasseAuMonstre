@@ -6,7 +6,7 @@ import main.java.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class HunterView extends Plateau {
+public class HunterView extends Plateau implements Observer {
 
     private boolean hasshot = false;
     List<Coordinate> decouvert;
@@ -18,6 +18,11 @@ public class HunterView extends Plateau {
         initializePlateau();
     }
 
+    public HunterView(Game game){
+        super(game);
+        initializePlateau();
+    }
+
     @Override
     protected void handleCellClick(int row, int col) {
         Coordinate clickedCoordinate = new Coordinate(row , col);
@@ -25,7 +30,7 @@ public class HunterView extends Plateau {
 
         if (clickedCell != null ) {
             afficheCase(row,col);
-            decouvert.add(new Coordinate(row,col));
+            //decouvert.add(new Coordinate(row,col));
             hasshot = true;
         } else {
             System.out.println("Déplacement impossible : la case est null");

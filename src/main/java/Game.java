@@ -33,6 +33,11 @@ public class Game extends Subject{
         initializeBoard();
     }
 
+    public Game(int taille){
+        this.sizeX = taille;
+        this.sizeY = taille;
+    }
+
     public TreeMap<Coordinate, Cell> getjeuTreeMap() {
         return this.jeuTreeMap;
     }
@@ -125,8 +130,13 @@ public class Game extends Subject{
                 this.jeuTreeMap.get(c).set('M', CellInfo.MONSTER);
                 this.monster.addCoordinate(c);
                 bouge = true;
+                
+
             }
         }
+    }
+    public void notifyMonsterMove(){
+        notifyObservers();
     }
 
     public void play(){

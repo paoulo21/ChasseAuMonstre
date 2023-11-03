@@ -1,6 +1,6 @@
 package main.javafx;
 
-import java.util.TreeMap;
+import main.java.*;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
@@ -16,12 +16,15 @@ public class MonsterView extends Plateau {
 
     public MonsterView(Game game) {
         super(game);
+        initializePlateau();
+        initializeMonster();
     }
 
     public MonsterView(int monsterRow, int monsterCol) {
         this.monsterCol = monsterCol;
         this.monsterRow = monsterRow;
-        
+        initializePlateau();
+        initializeMonster();
     }
 
     public MonsterView() {
@@ -76,6 +79,7 @@ public class MonsterView extends Plateau {
             afficherWallsEnGris(); 
             affciherSortie();
             System.out.println(getColor(toRow, toCol));
+            super.game.notifyMonsterMove();
         } else {
             System.out.println("Déplacement impossible : la case n'est pas verte.");
             System.out.println(super.jeuTreeMap.get(new Coordinate(toRow,toCol)));
