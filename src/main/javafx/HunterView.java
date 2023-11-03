@@ -15,6 +15,7 @@ public class HunterView extends Plateau {
     public HunterView() {
         super();
         decouvert = new ArrayList<>();
+        initializePlateau();
     }
 
     @Override
