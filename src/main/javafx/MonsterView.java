@@ -132,7 +132,8 @@ public class MonsterView extends Plateau {
         }
     }
 
-    public void afficherWallsEnGris() {
+
+    private void afficherWallsEnGris() {
         for (int row = 0; row < getTailleX(); row++) {
             for (int col = 0; col < getTailleY(); col++) {
                 Coordinate coordinate = new Coordinate(row, col);

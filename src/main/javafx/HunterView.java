@@ -58,12 +58,12 @@ public class HunterView extends Plateau implements Observer {
         }
     }
 
-    @Override
+    /*@Override
     public void start(Stage primaryStage) {
         initializePlateau();
     }
 
     public static void main(String[] args) {
         launch(args);
-    }
+    }*/
 }

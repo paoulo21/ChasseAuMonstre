@@ -37,7 +37,7 @@ public class Plateau extends Application implements Observer {
     protected Game game;
     protected TreeMap<Coordinate, Cell> jeuTreeMap = new TreeMap<>();
 
-    //List<Character> typeCell = new ArrayList<Character>(Cell.TOCELLINFO.keySet());
+    
     /**
      * Constructeur avec un parametre Game
      * @param game
@@ -203,14 +203,29 @@ public class Plateau extends Application implements Observer {
         return cell != null && cell.getInfoCell() == CellInfo.EMPTY;
     }
 
+    /**
+     * 
+     * @return taille taille X du Plateau
+     */
     public int getTailleX() {
         return tailleX;
     }
 
+    /**
+     * 
+     * @return taille taille Y du Plateau
+     */
     public int getTailleY() {
         return tailleY;
     }
-    public void afficherPopup(String message) {
+
+
+    /**
+     * 
+     * affiche une parge Pop up
+     * @param message les message qui va s'afficher sur la page
+     */
+    protected void afficherPopup(String message) {
         Alert alert = new Alert(AlertType.INFORMATION);
         alert.setTitle("Information");
         alert.setHeaderText(null);
@@ -222,9 +237,9 @@ public class Plateau extends Application implements Observer {
     
 
 
-    public static void main(String[] args) {
+    /*public static void main(String[] args) {
         launch(args);
-    }
+    }*/
 
     @Override
     public void start(Stage arg0) throws Exception {
