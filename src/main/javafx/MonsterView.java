@@ -4,29 +4,42 @@ import main.java.*;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
-import main.java.Cell;
-import main.java.Coordinate;
-import main.java.Game;
-import main.java.Subject;
 
+/**
+ * <p>La class qui gère la vue du Monstre</p>
+ * @author Hocine CHEBOUT
+ * @author Manel BOUMANSOUR
+ * @author Illies DOUHAB
+ * @author Paul-Louis GOMIS
+ */
 public class MonsterView extends Plateau {
     private int monsterRow;
     private int monsterCol;
     private boolean hasMoved = true;
 
+    /**
+     * Constructeur avec un parametre Game
+     * @param game
+     */
     public MonsterView(Game game) {
         super(game);
         initializePlateau();
         initializeMonster();
     }
-
+    /**
+     * Constructeur avec deux parametres qui sont les Coordonnées
+     * @param monsterRow
+     * @param monsterCol
+     */
     public MonsterView(int monsterRow, int monsterCol) {
         this.monsterCol = monsterCol;
         this.monsterRow = monsterRow;
         initializePlateau();
         initializeMonster();
     }
-
+    /**
+     * Constructeur sans paramtre
+     */
     public MonsterView() {
         super();
         this.monsterRow = this.affciherMonster().getRow();
@@ -36,7 +49,7 @@ public class MonsterView extends Plateau {
         initializeMonster();
     }
 
-    public Coordinate affciherMonster(){
+    private Coordinate affciherMonster(){
         for (int row = 0; row < getTailleX(); row++) {
             for (int col = 0; col < getTailleY(); col++) {
                 Coordinate coordinate = new Coordinate(row, col);
@@ -50,7 +63,7 @@ public class MonsterView extends Plateau {
         return null;
     }
 
-    public void initializeMonster() {
+    private void initializeMonster() {
         super.setRecValue(monsterRow, monsterCol, CellInfo.MONSTER);
         super.setRecColor(monsterRow, monsterCol, Color.RED);
         recalculateGreenCells();
@@ -58,7 +71,7 @@ public class MonsterView extends Plateau {
         affciherSortie();
     }
 
-    public void moveMonster(int toRow, int toCol) {
+    private void moveMonster(int toRow, int toCol) {
         if (isGreenCell(toRow, toCol)) {
             resetDistantGreenCells(toRow, toCol, 1);
     
@@ -118,7 +131,7 @@ public class MonsterView extends Plateau {
         }
     }
 
-    public void affciherSortie(){
+    private void affciherSortie(){
         for (int row = 0; row < getTailleX(); row++) {
             for (int col = 0; col < getTailleY(); col++) {
                 Coordinate coordinate = new Coordinate(row, col);
@@ -163,7 +176,7 @@ public class MonsterView extends Plateau {
 
     
 
-    @Override
+    /*@Override
     public void start(Stage primaryStage) {
         initializePlateau();
         initializeMonster();
@@ -176,5 +189,5 @@ public class MonsterView extends Plateau {
 
     public static void main(String[] args) {
         launch(args);
-    }
+    }*/
 }
