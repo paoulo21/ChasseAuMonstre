@@ -16,7 +16,13 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 import java.util.TreeMap;
-
+/**
+ * <p>Classe créant le plateau de jeu</p>
+ * @author Hocine CHEBOUT
+ * @author Manel BOUMANSOUR
+ * @author Illies DOUHAB
+ * @author Paul-Louis GOMIS
+ */
 public class Plateau extends Application implements Observer {
     private int tailleX;
     private int tailleY;
@@ -28,7 +34,10 @@ public class Plateau extends Application implements Observer {
     protected TreeMap<Coordinate, Cell> jeuTreeMap = new TreeMap<>();
 
     //List<Character> typeCell = new ArrayList<Character>(Cell.TOCELLINFO.keySet());
-
+    /**
+     * Constructeur avec un parametre Game
+     * @param game
+     */
     public Plateau(Game game){
         this.tailleX = game.getSizeX();
         this.tailleY = game.getSizeY();
@@ -36,18 +45,28 @@ public class Plateau extends Application implements Observer {
         game.initializeBoard(tailleX,tailleY);
         this.game = game;
     }
+    /**
+     * Constructeur avec des parametres de taille du plateau
+     * @param x
+     * @param y
+     */
     public Plateau(int x,int y) {
         this.tailleX = x;
         this.tailleY = y;
     }
 
+    /**
+     * Constructeur par défaut
+     */
     public Plateau() {
         this(TAILLE_DEFAUT,TAILLE_DEFAUT);
         Game g = new Game();
         g.initializeBoard(tailleX,tailleY);
         this.jeuTreeMap = g.getjeuTreeMap();
     }
-
+    /**
+     * Fonction instanciant la grille de jeu affichant la fenetre
+     */
     public void initializePlateau() {
         grid = createGrid(tailleX,tailleY);
         // Crée la scène
@@ -64,7 +83,11 @@ public class Plateau extends Application implements Observer {
 
         primaryStage.show();
     }
-
+    /**
+     * Fonction créant la grille de jeu a la taille demandé
+     * @param x
+     * @param  y
+     */
     private GridPane createGrid(int x,int y) {
         grid = new GridPane();
         grid.setHgap(0);
@@ -79,7 +102,13 @@ public class Plateau extends Application implements Observer {
         }
         return grid;
     }
-
+    /**
+     * Fonction créant un rectangle a la taille et l'emplacement demandé
+     * @param grid
+     * @param tailleRec
+     * @param col
+     * @param row
+     */
     private void createRectangle(GridPane grid, double tailleRec, int row, int col) {
         Coordinate coordinate = new Coordinate(row , col);
         //Cell cell = jeuTreeMap.get(coordinate);
@@ -96,12 +125,21 @@ public class Plateau extends Application implements Observer {
             handleCellClick(row, col);
         });
     }
-    
 
+    /**
+     * Fonction gérant le clic sur une case de la grille
+     * @param row
+     * @param  col
+     */
     protected void handleCellClick(int row, int col) {
         System.out.println("Clicked at row " + row + ", col " + col);
     }
-
+    /**
+     * Fonction modifiant le type d'une cell
+     * @param row
+     * @param col
+     * @param ci
+     */
     protected void setRecValue(int row, int col, CellInfo ci) {
         Coordinate coordinate = new Coordinate(row, col);
         if (jeuTreeMap.get(coordinate) != null) {
@@ -109,17 +147,25 @@ public class Plateau extends Application implements Observer {
             setRecColor(row, col, ci == CellInfo.EMPTY ? Color.WHITE : Color.RED);
         }
     }
-
+    /**
+     * Fonction modifiant la couleur d'une cell selon son type
+     * @param row
+     * @param col
+     * @param newColor
+     */
     protected void setRecColor(int row, int col, Color newColor) {
         for (int i = 0; i < grid.getChildren().size(); i++) {
-            if (GridPane.getRowIndex(grid.getChildren().get(i)) == row && GridPane.getColumnIndex(grid.getChildren().get(i)) == col) {
-                if (grid.getChildren().get(i) instanceof StackPane stackPane) {
-                    ((Rectangle) stackPane.getChildren().get(0)).setFill(newColor);
-                }
+            if (GridPane.getRowIndex(grid.getChildren().get(i)) == row && GridPane.getColumnIndex(grid.getChildren().get(i)) == col
+                    && grid.getChildren().get(i) instanceof StackPane stackPane) {
+                ((Rectangle) stackPane.getChildren().get(0)).setFill(newColor);
             }
         }
     }
-
+    /**
+     * Fonction révelant le type d'une cell
+     * @param row
+     * @param  col
+     */
     protected void afficheCase(int row, int col){
         for (int i = 0; i < grid.getChildren().size(); i++) {
             if (GridPane.getRowIndex(grid.getChildren().get(i)) == row && GridPane.getColumnIndex(grid.getChildren().get(i)) == col) {
@@ -129,6 +175,11 @@ public class Plateau extends Application implements Observer {
             }
         }
     }
+    /**
+     * Fonction récupérant la couleur d'une cell
+     * @param row
+     * @param  col
+     */
     public Color getColor(int row, int col) {
         for (Node node : grid.getChildren()) {
             if (GridPane.getRowIndex(node) == row && GridPane.getColumnIndex(node) == col && node instanceof StackPane stackPane) {
@@ -137,7 +188,11 @@ public class Plateau extends Application implements Observer {
         }
         return null; 
     }
-
+    /**
+     * Fonction vérifiant si une cell est disponible (couleur verte)
+     * @param row
+     * @param  col
+     */
     protected boolean isGreenCell(int row, int col) {
         Coordinate coordinate = new Coordinate(row, col);
         Cell cell = jeuTreeMap.get(coordinate);
