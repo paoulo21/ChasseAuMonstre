@@ -41,15 +41,20 @@ public class HunterView extends Plateau implements Observer {
      */
     @Override
     protected void handleCellClick(int row, int col) {
-        Coordinate clickedCoordinate = new Coordinate(row , col);
-        Cell clickedCell = jeuTreeMap.get(clickedCoordinate);
+        if (super.game.isTurnHunter) {
+            Coordinate clickedCoordinate = new Coordinate(row , col);
+            Cell clickedCell = jeuTreeMap.get(clickedCoordinate);
 
-        if (clickedCell != null ) {
-            afficheCase(row,col);
-            //decouvert.add(new Coordinate(row,col));
-            hasshot = true;
-        } else {
-            System.out.println("Déplacement impossible : la case est null");
+            if (clickedCell != null ) {
+                afficheCase(row,col);
+                //decouvert.add(new Coordinate(row,col));
+                hasshot = true;
+                super.game.notifyMonsterMove();
+            } else {
+                System.out.println("Déplacement impossible : la case est null");
+            }
+        }else{
+            afficherPopup("Ce n'est pas ton tour");
         }
     }
 

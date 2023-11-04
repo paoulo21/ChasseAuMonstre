@@ -15,6 +15,7 @@ public class Game extends Subject{
     private final static int MAX_Y = 3;
     private int sizeX;
     private int sizeY;
+    public static boolean isTurnHunter = true;
 
 
     public Game(Coordinate x, Coordinate y, Monster monster, Hunter hunter) {
@@ -148,6 +149,11 @@ public class Game extends Subject{
     }
     public void notifyMonsterMove(){
         notifyObservers();
+        if (isTurnHunter) {
+            isTurnHunter = false;
+        }else{
+            isTurnHunter = true;
+        }
     }
 
     public void play(){

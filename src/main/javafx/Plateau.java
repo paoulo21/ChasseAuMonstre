@@ -4,11 +4,15 @@ import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
 import javafx.application.Application;
 import javafx.scene.Node;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.DialogPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Text;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 import main.java.*;
 
@@ -206,6 +210,17 @@ public class Plateau extends Application implements Observer {
     public int getTailleY() {
         return tailleY;
     }
+    public void afficherPopup(String message) {
+        Alert alert = new Alert(AlertType.INFORMATION);
+        alert.setTitle("Information");
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.initOwner(grid.getScene().getWindow()); // Assure que la fenêtre pop-up est liée à la scène principale
+        Stage popupStage = (Stage) alert.getDialogPane().getScene().getWindow();
+        alert.showAndWait();
+    }
+    
+
 
     public static void main(String[] args) {
         launch(args);
