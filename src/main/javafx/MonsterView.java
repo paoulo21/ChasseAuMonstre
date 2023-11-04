@@ -23,6 +23,8 @@ public class MonsterView extends Plateau {
      */
     public MonsterView(Game game) {
         super(game);
+        this.monsterCol = game.getMonsterCoordinate().getCol();
+        this.monsterRow = game.getMonsterCoordinate().getRow();
         initializePlateau();
         initializeMonster();
     }

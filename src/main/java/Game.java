@@ -121,6 +121,17 @@ public class Game extends Subject{
         }
     }
 
+    public Coordinate getMonsterCoordinate(){
+        for (int i = 0; i < this.sizeX; i++) {
+            for (int j = 0; j < this.sizeY; j++) {
+                if (this.getCell(i, j).getInfoCell() == CellInfo.MONSTER) {
+                    return new Coordinate(i,j);
+                }
+            }
+        }
+        return null;
+    }
+
     public void playMonster(){
         boolean bouge = false;
         while(!bouge){
