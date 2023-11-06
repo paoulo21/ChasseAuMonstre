@@ -43,7 +43,7 @@ public class Server {
         }
     }
 
-    
+
     public TreeMap<Coordinate, Cell> receiveTreeMap() {
         try {
             return (TreeMap<Coordinate, Cell>) in.readObject();
@@ -53,6 +53,7 @@ public class Server {
         return null;
     }
 
+    
     public void close() {
         try {
             in.close();
