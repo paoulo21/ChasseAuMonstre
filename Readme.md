@@ -11,13 +11,14 @@ Contacts :
 ## Présentation de la "Chasse au Monstre"
 > [!NOTE]
 > Vous trouverez le sujet en pdf expliquant l'intégralité du projet [ici](doc/Sujet%20SAE.pdf)
+> Pour générér la documentation du projet, la commande (à faire a la racine du projet) est `javadoc -author -d doc/javadoc -classpath src/main/resources/cam-player-api-base.jar src/main/java/*.java`
 
 ## Attendus
 
 ### Criteres projets
 
 - [] Une ergonomie qui dépend des joueurs (IA, humains)
-- [] Une IHM pour contrôler les différents personnages (chasseur, monstre)
+- [x] Une IHM pour contrôler les différents personnages (chasseur, monstre)
 - [] De multiples versions des règles (déplacements, plateau de jeu, retour d’information)
 
 ### 1er rapport
@@ -33,14 +34,14 @@ S40 (2 octobre) :
 * [x] Partage du dépôt avec le squelette du projet et les interfaces imposées
 
 S41 (9 octobre) :
-* [] Analyse TPE 2h
-* [] Qualité de dév TPL 3H
+* [x] Analyse TPE 2h
+* [x] Qualité de dév TPL 3H
 
 S43 (23 octobre) : 
 * Qualité de dév TPL 3H
 
 S44 (30 octobre): Interruption pédagogique
-* [] Rendu Jalon 1 (Samedi 04 novembre 23h)
+* [x] Rendu Jalon 1 (Samedi 04 novembre 23h)
 
 S45 (6 novembre) :
 * [] Dev efficace TD 2H
