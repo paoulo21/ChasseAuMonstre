@@ -25,7 +25,7 @@ public abstract class Subject {
 
 	/**
 	 * attach
-	 * @param obs
+	 * @param obs l'observer a attacher
 	 */
 	public void attach(Observer obs) {
 		if (! attached.contains(obs)) {
@@ -35,7 +35,7 @@ public abstract class Subject {
 
 	/**
 	 * detach
-	 * @param obs
+	 * @param obs l'observer a détacher
 	 */
 	public void detach(Observer obs) {
 		if (attached.contains(obs)) {
@@ -54,7 +54,7 @@ public abstract class Subject {
 
 	/**
 	 * notify
-	 * @param data
+	 * @param data la donnée a notifier
 	 * @see Object
 	 */
 	protected void notifyObservers(Object data) {

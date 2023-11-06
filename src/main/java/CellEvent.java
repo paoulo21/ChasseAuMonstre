@@ -44,6 +44,11 @@ public class CellEvent implements ICellEvent, Serializable{
         this.turn = turn;
     }
 
+    /**
+     * Constructeur de la classe CellEvent (partiellement défini)
+     * @param coordinate la coordonnée de la case
+     * @param cellinfo l'information de la case
+     */
     public CellEvent(Coordinate coordinate, CellInfo cellinfo){
         this(coordinate, cellinfo, DEFAULT_TURN);
     }
