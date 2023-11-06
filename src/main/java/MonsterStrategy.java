@@ -6,8 +6,19 @@ import fr.univlille.iutinfo.cam.player.monster.IMonsterStrategy;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent;
 import fr.univlille.iutinfo.cam.player.perception.ICoordinate;
 
+/**
+ * <p>La classe qui gere la startégie du monstre.</p>
+ * @see IMonsterStrategy
+ * @author Hocine CHEBOUT
+ * @author Manel BOUMANSOUR
+ * @author Illies DOUHAB
+ * @author Paul-Louis GOMIS
+ */
 public class MonsterStrategy implements IMonsterStrategy{
 
+    /**
+     * la vue du monstre
+     */
     private boolean[][] view;
 
     @Override

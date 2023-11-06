@@ -27,6 +27,7 @@ public class Hunter extends Player {
 
     /**
      * Constructeur de la classe Hunter
+     * @param name le nom du joueur monstre
      * @see Coordinate
      * @see List
      * @see ArrayList
@@ -37,19 +38,23 @@ public class Hunter extends Player {
 
     /**
      * Constructeur par défaut de la classe Hunter
-     * 
      */
     public Hunter() {
         super();
     }
 
     /**
+     * Permet de récupéré la liste de coordonée du chasseur
      * @return La liste des coordonnées des cases tirées par le chasseur
      */
     public List<Coordinate> gethunter() {
         return this.hunter;
     }
 
+    /**
+     * Permet de récupérer la statégie du chasseur
+     * @return la stratégie du chasseur
+     */
     public HunterStrategy getHunterStrategy() {
         return this.hunterStrategy;
     }
@@ -69,8 +74,8 @@ public class Hunter extends Player {
     }
 
     /**
-     * @param coordinate
-     * @return
+     * @param coordinate la coordonnée à ajouter
+     * @return si la coordonnée a bien été ajouter
      * @see Coordinate
      * @see Coordinate#isValid()
      */

@@ -7,9 +7,27 @@ import java.util.TreeMap;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
 import fr.univlille.iutinfo.cam.player.perception.ICoordinate;
 
+/**
+ * <p>La classe qui initialise une partie</p>
+ * La classe Game permet de gérer une partie
+ * @see Subject
+ * @author Hocine CHEBOUT
+ * @author Manel BOUMANSOUR
+ * @author Illies DOUHAB
+ * @author Paul-Louis GOMIS
+ */
 public class Game extends Subject{
+    /**
+     *
+     */
     protected TreeMap<Coordinate, Cell> jeuTreeMap = new TreeMap<>();
+    /**
+     * Le monstre
+     */
     private Monster monster;
+    /**
+     * Le chasseur
+     */
     private Hunter hunter;
     private final static int MAX_X = 3;
     private final static int MAX_Y = 3;
@@ -134,14 +152,14 @@ public class Game extends Subject{
     }
 
     public void playMonster(){
-        boolean bouge = false;
-        while(!bouge){
+        boolean move = false;
+        while(!move){
             ICoordinate c = this.monster.getMonsterStrategy().play();
             if(this.jeuTreeMap.get(c) != null && this.jeuTreeMap.get(c).getInfoCell() != CellInfo.WALL){
                 this.jeuTreeMap.get(this.isMonster()).set('E', CellInfo.EMPTY);
                 this.jeuTreeMap.get(c).set('M', CellInfo.MONSTER);
                 this.monster.addCoordinate(c);
-                bouge = true;
+                move = true;
                 
 
             }

@@ -14,9 +14,20 @@ import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
  */
 public class Cell {
     
+    /**
+     * Le caractere liée au contenue de la cellule
+     */
     private char nom;
+    /**
+     * L'événement de la cellule
+     */
     private CellEvent ce;
 
+    /**
+     * Constructeur de la classe Cell
+     * @param nom
+     * @param ce
+     */
     public Cell(char nom, CellEvent ce){
         this.nom = nom;
         this.ce = ce;
@@ -75,6 +86,10 @@ public class Cell {
         this.nom = c;
     }
 
+    /**
+     * Permet de changer le nom
+     * @param car
+     */
     public void setNom(char car) {
         this.nom = car;
     }
@@ -97,10 +112,7 @@ public class Cell {
      * @return True si la cellule a été tiré, false sinon
      */
     public boolean estTire(){
-        if(this.ce.getTurn() != 0){
-            return true;
-        }
-        return false;
+        return this.ce.getTurn() != 0;
     }
 
     /**

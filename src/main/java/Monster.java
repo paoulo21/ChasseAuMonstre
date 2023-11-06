@@ -7,8 +7,8 @@ import fr.univlille.iutinfo.cam.player.perception.ICoordinate;
 
 
 /**
- * <p>La classe qui initialise un chasseur.</p>
- * La classe Player permet de créer un chasseur avec un nom (celui du joueur) et une liste de coordonnées des cases tirées par le chasseur.
+ * <p>La classe qui initialise un monstre.</p>
+ * La classe Monstre permet de créer un monstre avec un nom (celui du joueur) et une liste de coordonnées des cases tirées par le chasseur.
  * @author Hocine CHEBOUT
  * @author Manel BOUMANSOUR
  * @author Illies DOUHAB
@@ -22,7 +22,6 @@ public class Monster extends Player{
      * @see List
      * @see ArrayList
      */
-
     private List<ICoordinate> monster = new ArrayList<>();
     /**
      * La stratégie du chasseur
@@ -31,6 +30,7 @@ public class Monster extends Player{
 
     /**
      * Constructeur de la classe Monster avec un argument
+     * @param name le nom du joueur monstre
      * @see ICoordinate
      * @see List
      * @see ArrayList
@@ -41,7 +41,6 @@ public class Monster extends Player{
 
     /**
      * Constructeur de la classe Monster sans argument (par défaut invité)
-     * 
      */
     public Monster() {
         super();
@@ -54,11 +53,16 @@ public class Monster extends Player{
         return this.monster;
     }
 
+    /**
+     * @return la stratégie du monstre
+     */
     public MonsterStrategy getMonsterStrategy(){
         return this.monsterStrategy;
     }
 
-    //Permet de retourner la taille de la liste de coordonées
+    /**
+     * @return la taille de la liste des coordonées
+     */
     public int size(){
         return this.monster.size();
     }
@@ -77,32 +81,53 @@ public class Monster extends Player{
         }
     }
 
-    //Permet d'ajouter une coordonnée à la liste à partir d'une coordonée
+    /**
+     * Permet d'ajouter une coordonnée à la liste à partir d'une coordonée
+     * @param c la coordonée à ajouter
+     */
     public void addCoordinate(ICoordinate c){
         this.monster.add(c);
     }
 
-    //Permet d'ajouter une coordonées à la liste à partir du nb de ligne et de colonne
+    /**
+     * Permet d'ajouter une coordonées à la liste à partir du nb de ligne et de colonne
+     * @param nbCols coordonée Y
+     * @param nbRows coordonée X
+     */
     public void addCoordinate(int nbCols, int nbRows){
         this.monster.add(new Coordinate(nbRows, nbCols));
     }
 
-    //Permet de vérifier si le monstre est déjà passé par la coordinate
+    /**
+     * Permet de vérifier si le monstre est déjà passé par la coordinate
+     * @param coordinate la coordonée a vétifié
+     * @return si la case est deja dans la liste
+     */
     public boolean estPasse(Coordinate coordinate){
         return this.monster.contains(coordinate);
     }
 
-    //Permet de vérifier si le monstre est déjà passé par la coordinate, à partir du nb de ligne et de colonne
+    /**
+     * Permet de vérifier si le monstre est déjà passé par la coordinate, à partir du nb de ligne et de colonne
+     * (surcharge)
+     * @see Monster#estPasse(Coordinate)
+     * @param nbCols la coordonée y
+     * @param nbRows la coordonée x
+     * @return si la case est deja dans la liste
+     */
     public boolean estPasse(int nbCols, int nbRows){
-        return this.monster.contains(new Coordinate(nbRows, nbCols));
+        return this.estPasse(new Coordinate(nbRows, nbCols));
     }
 
     public String toString(){
         return this.getName() + " : the monster";
     }
 
+    /**
+     * Permet de reinitialisé la liste du monstre en la vidant si elle contiens des valeurs
+     */
     public void resetMonster(){
-        if(!this.monster.isEmpty()){
+        if(this.monster.isEmpty()){
             System.out.println("La liste était déja vide");
         }
         this.monster.clear();

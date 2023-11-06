@@ -3,6 +3,13 @@ package main.java;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
 
+/**
+ * <p>La classe qui initialise la stratégie du chasseur.</p>
+ * @author Hocine CHEBOUT
+ * @author Manel BOUMANSOUR
+ * @author Illies DOUHAB
+ * @author Paul-Louis GOMIS
+ */
 public class HunterStrategy {
 
     /**
@@ -30,8 +37,8 @@ public class HunterStrategy {
     /**
      * <p>Constructeur de la classe HunterStrategy</p>
      * Permet de créer la grille de Cell, avec les dimensions données en paramètre (en vérifiant que les dimensions sont correctes)
-     * @param rows
-     * @param cols
+     * @param rows coordonnées X
+     * @param cols coordonnées Y
      */
     public HunterStrategy(int rows, int cols) {
         this.rows = rows;
@@ -76,8 +83,8 @@ public class HunterStrategy {
     /**
      * Permet de créer une grille de Cell vide (toutes les cases sont vides)
      * PAS FONCTIONNEL
-     * @param nbRows
-     * @param nbCols
+     * @param nbRows nombre de lignes
+     * @param nbCols nombre de colonnes
      */
     public void initialize(int nbRows,int nbCols) {
         for(int x =0; x < nbRows; x++){
