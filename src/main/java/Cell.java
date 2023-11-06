@@ -1,5 +1,7 @@
 package main.java;
 
+import java.io.Serializable;
+
 import fr.univlille.iutinfo.cam.player.perception.ICoordinate;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
 
@@ -12,7 +14,7 @@ import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
  * @author Illies DOUHAB
  * @author Paul-Louis GOMIS
  */
-public class Cell {
+public class Cell implements Serializable {
     
     /**
      * Le caractere liée au contenue de la cellule

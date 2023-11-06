@@ -1,5 +1,7 @@
 package main.java;
 
+import java.io.Serializable;
+
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent;
 import fr.univlille.iutinfo.cam.player.perception.ICoordinate;
 
@@ -12,7 +14,7 @@ import fr.univlille.iutinfo.cam.player.perception.ICoordinate;
  * @author Paul-Louis GOMIS
  * @see ICellEvent
  */
-public class CellEvent implements ICellEvent{
+public class CellEvent implements ICellEvent, Serializable{
     /**
      * La coordonnée de la case
      * @see ICoordinate

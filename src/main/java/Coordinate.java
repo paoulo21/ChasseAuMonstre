@@ -1,5 +1,7 @@
 package main.java;
 
+import java.io.Serializable;
+
 import fr.univlille.iutinfo.cam.player.perception.ICoordinate;
 
 /**
@@ -10,7 +12,7 @@ import fr.univlille.iutinfo.cam.player.perception.ICoordinate;
  * @author Illies DOUHAB
  * @author Paul-Louis GOMIS
  */
-public class Coordinate implements ICoordinate,Comparable<Coordinate> {
+public class Coordinate implements ICoordinate,Comparable<Coordinate>,Serializable {
     /**
      * La coordonnée X
      */
