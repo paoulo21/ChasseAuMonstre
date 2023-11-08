@@ -71,17 +71,18 @@ public class Coordinate implements ICoordinate,Comparable<Coordinate>,Serializab
     /**
      * @return true si les coordonnées sont valides, false sinon
      */
-    public boolean isValid(){
-        if(this.x < 0 || this.y < 0){
-            throw new IndexOutOfBoundsException();
-        }else{
-            return true;
-        }
+    public boolean isValid() throws IndexOutOfBoundsException{
+        return this.x <0 || this.y < 0;
     }
 
     @Override
     public String toString() {
-        return "Coordinate : " + this.getXY() + "\n" +"X = " + this.getRow() + "\n" + "Y = " + this.getCol();
+        String res ="";
+        if(!this.isValid()){
+            res = res + "INVALID ";
+        }
+        return res + "Coordinate : " + this.getXY() + " | X = " + this.getRow() + " | " + "Y = " + this.getCol();
+    
     }
 
     public int compareTo(Coordinate other) {

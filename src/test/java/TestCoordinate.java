@@ -72,5 +72,13 @@ public class TestCoordinate {
         assertTrue(c3.isValid());
         assertThrows(IndexOutOfBoundsException.class, c4::isValid);
     }
+
+    @Test
+    public void testToString(){
+        assertEquals("Coordinate : 1/1 | X = 1 | Y = 1", c1.toString());
+        assertEquals("Coordinate : 5/5 | X = 5 | Y = 5", c2.toString());
+        assertEquals("Coordinate : 3/4 | X = 3 | Y = 4", c3.toString());
+        assertEquals("INVALID Coordinate : -1/-1 | X = -1 | Y = -1", c4.toString());
+    }
     
 }
