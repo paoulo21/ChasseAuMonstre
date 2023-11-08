@@ -1,24 +1,17 @@
 package main.javafx;
 
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
-import javafx.application.Application;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
-import javafx.scene.control.DialogPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Text;
-import javafx.stage.Modality;
 import javafx.stage.Stage;
 import main.java.*;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Random;
 import java.util.TreeMap;
 /**
  * <p>Classe créant le plateau de jeu</p>
@@ -105,8 +98,6 @@ public class PlateauStage extends Stage implements Observer {
      * @param row
      */
     private void createRectangle(GridPane grid, double tailleRec, int row, int col) {
-        Coordinate coordinate = new Coordinate(row , col);
-        //Cell cell = jeuTreeMap.get(coordinate);
     
         Rectangle rectangle = new Rectangle(tailleRec, tailleRec);
         rectangle.setStroke(Color.BLACK);
@@ -222,7 +213,6 @@ public class PlateauStage extends Stage implements Observer {
         alert.setHeaderText(null);
         alert.setContentText(message);
         alert.initOwner(grid.getScene().getWindow()); // Assure que la fenêtre pop-up est liée à la scène principale
-        Stage popupStage = (Stage) alert.getDialogPane().getScene().getWindow();
         alert.showAndWait();
     }
 
