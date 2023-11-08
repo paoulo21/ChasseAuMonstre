@@ -1,0 +1,76 @@
+package test.java;
+
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import main.java.Coordinate;
+
+public class TestCoordinate {
+
+    Coordinate c1;
+    Coordinate c2;
+    Coordinate c3;
+    Coordinate c4;
+
+     @BeforeEach
+    public void setUp() {
+        c1 = new Coordinate(1,1);
+        c2 = new Coordinate(5,5);
+        c3 = new Coordinate(3,4);
+        c4 = new Coordinate(-1,-1);
+    }
+
+    @Test
+    public void testGetRow() {
+        assertEquals(1, c1.getRow());
+        assertEquals(5, c2.getRow());
+        assertEquals(3, c3.getRow());
+        assertEquals(-1, c4.getRow());
+        assertNotEquals(2, c1.getRow());
+        assertNotEquals(6, c2.getRow());
+        assertNotEquals(4, c3.getRow());
+        assertNotEquals(0, c4.getRow());
+    }
+
+    @Test
+    public void testGetCol() {
+        assertEquals(1, c1.getCol());
+        assertEquals(5, c2.getCol());
+        assertEquals(4, c3.getCol());
+        assertEquals(-1, c4.getCol());
+        assertNotEquals(2, c1.getCol());
+        assertNotEquals(6, c2.getCol());
+        assertNotEquals(3, c3.getCol());
+        assertNotEquals(0, c4.getCol());
+    }
+
+    @Test
+    public void testGetXY() {
+        assertEquals("1/1", c1.getXY());
+        assertEquals("5/5", c2.getXY());
+        assertEquals("3/4", c3.getXY());
+        assertEquals("-1/-1", c4.getXY());
+        assertNotEquals("2/1", c1.getXY());
+        assertNotEquals("5/6", c2.getXY());
+        assertNotEquals("4/3", c3.getXY());
+        assertNotEquals("0/0", c4.getXY());
+    }
+
+    @Test
+    public void testIsValid() {
+        assertTrue(c1.isValid());
+        assertTrue(c2.isValid());
+        assertTrue(c3.isValid());
+        assertThrows(IndexOutOfBoundsException.class, c4::isValid);
+    }
+    
+}
