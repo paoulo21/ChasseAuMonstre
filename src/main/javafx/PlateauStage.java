@@ -5,8 +5,10 @@ import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.Button;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Text;
@@ -29,6 +31,7 @@ public class PlateauStage extends Stage implements Observer {
     public static final int TAILLE_MAX = 20;
     protected Game game;
     protected TreeMap<Coordinate, Cell> jeuTreeMap = new TreeMap<>();
+    Button buttonChangeTurn;
 
     
     /**
@@ -67,8 +70,12 @@ public class PlateauStage extends Stage implements Observer {
      */
     public void initializePlateau() {
         grid = createGrid(tailleX,tailleY);
+        buttonChangeTurn = new Button("Finir son tour");
+        buttonChangeTurn.setOnAction(event -> game.notifyMonsterMove()); // Gestionnaire d'événements pour le bouton
+        buttonChangeTurn.setVisible(false); // Le bouton est initialement invisible
+        VBox buttonBox = new VBox(grid, buttonChangeTurn);
         // Crée la scène
-        Scene scene = new Scene(grid);
+        Scene scene = new Scene(buttonBox);
         this.setScene(scene);
     }
     /**
