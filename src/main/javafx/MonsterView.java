@@ -81,7 +81,7 @@ public class MonsterView extends Plateau {
     }
 
     private void moveMonster(int toRow, int toCol) {
-        if ( ! super.game.isTurnHunter) {
+        if ( ! super.game.getIsTurnHunter()) {
             if (isGreenCell(toRow, toCol)) {
                 resetDistantGreenCells(toRow, toCol, 1);
         
