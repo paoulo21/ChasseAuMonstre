@@ -91,6 +91,7 @@ public class Game extends Subject{
     }
 
     /**
+     * Permet de récupérer le plateau de jeu
      * @return le plateau de jeu
      */
     public TreeMap<Coordinate, Cell> getjeuTreeMap() {
@@ -124,6 +125,7 @@ public class Game extends Subject{
     }
 
     /**
+     * Permet de récupérer la taille X maximum du plateau
      * @return la taille X maximum du plateau
      */
     public static int getMaxX() {
@@ -131,6 +133,7 @@ public class Game extends Subject{
     }
 
     /**
+     * Permet de récupérer la taille Y maximum du plateau
      * @return la taille Y maximum du plateau
      */
     public static int getMaxY() {
@@ -138,12 +141,14 @@ public class Game extends Subject{
     }
 
     /**
+     * Permet de récupérer la taille X du plateau
      * @return la taille X du plateau
      */
     public int getSizeX() {
         return this.sizeX;
     }
     /**
+     * Permet de récupérer la taille Y du plateau
      * @return la taille Y du plateau
      */
     public int getSizeY() {
@@ -151,6 +156,7 @@ public class Game extends Subject{
     }
 
     /**
+     * Permet de récupérer si c'est le tour du chasseur
      * @return si c'est le tour du chasseur
      */
     public static boolean getIsTurnHunter() {
@@ -166,6 +172,7 @@ public class Game extends Subject{
     }
 
     /**
+     * Permet d'intialiser le plateau
      * @param rows le nombre de ligne
      * @param cols le nombre de colonne
      */
@@ -202,7 +209,7 @@ public class Game extends Subject{
     }
 
     /**
-     * <p>La méthode qui permet d'initialiser le plateau</p>
+     * <p>La méthode qui permet d'initialiser le plateau par défaut</p>
      */
     public void initializeBoard(){
         this.initializeBoard(MAX_X, MAX_Y);
@@ -229,6 +236,7 @@ public class Game extends Subject{
     }
 
     /**
+     * <p>La méthode qui permet de récupérer la coordonnée du monstre</p>
      * @return la coordonnée du monstre
      */
     public Coordinate getMonsterCoordinate(){
