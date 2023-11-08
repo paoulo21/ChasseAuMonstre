@@ -48,6 +48,7 @@ public class PlateauStage extends Stage implements Observer {
         this.jeuTreeMap = game.getjeuTreeMap();
         game.initializeBoard(tailleX,tailleY);
         this.game = game;
+        this.initializePlateau();
     }
     /**
      * Constructeur avec des parametres de taille du plateau
@@ -75,17 +76,7 @@ public class PlateauStage extends Stage implements Observer {
         grid = createGrid(tailleX,tailleY);
         // Crée la scène
         Scene scene = new Scene(grid);
-        Stage primaryStage = new Stage();
-        primaryStage.setScene(scene);
-        primaryStage.setTitle("Plateau de jeu");
-
-        // Agrandir la fenêtre en spécifiant une taille minimale
-        /*primaryStage.setMinWidth(400); // Changer la largeur minimale
-        primaryStage.setMinHeight(475); // Changer la hauteur minimale
-        primaryStage.setMaxWidth(900);
-        primaryStage.setMaxHeight(900);
-
-        primaryStage.show();*/
+        this.setScene(scene);
     }
     /**
      * Fonction créant la grille de jeu a la taille demandé
@@ -233,17 +224,6 @@ public class PlateauStage extends Stage implements Observer {
         alert.initOwner(grid.getScene().getWindow()); // Assure que la fenêtre pop-up est liée à la scène principale
         Stage popupStage = (Stage) alert.getDialogPane().getScene().getWindow();
         alert.showAndWait();
-    }
-    
-
-
-    /*public static void main(String[] args) {
-        launch(args);
-    }*/
-
-    @Override
-    public void start(Stage arg0) throws Exception {
-        initializePlateau();
     }
 
     @Override

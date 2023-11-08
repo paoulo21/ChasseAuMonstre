@@ -57,13 +57,4 @@ public class HunterView extends PlateauStage implements Observer {
             afficherPopup("Ce n'est pas ton tour");
         }
     }
-
-    /*@Override
-    public void start(Stage primaryStage) {
-        initializePlateau();
-    }
-
-    public static void main(String[] args) {
-        launch(args);
-    }*/
 }

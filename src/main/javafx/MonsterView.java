@@ -81,7 +81,7 @@ public class MonsterView extends PlateauStage {
     }
 
     private void moveMonster(int toRow, int toCol) {
-        if ( ! super.game.isTurnHunter) {
+        if ( ! super.game.getIsTurnHunter()) {
             if (isGreenCell(toRow, toCol)) {
                 resetDistantGreenCells(toRow, toCol, 1);
         
@@ -188,22 +188,4 @@ public class MonsterView extends PlateauStage {
             System.out.println(super.jeuTreeMap.get(new Coordinate(row,col)));
         }
     }
-
-
-    
-
-    /*@Override
-    public void start(Stage primaryStage) {
-        initializePlateau();
-        initializeMonster();
-    }
-
-    @Override
-    public void update(Subject subj) {
-
-    }
-
-    public static void main(String[] args) {
-        launch(args);
-    }*/
 }
