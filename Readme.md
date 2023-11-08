@@ -10,8 +10,8 @@ Contacts :
 
 ## Présentation de la "Chasse au Monstre"
 > [!NOTE]
-> Vous trouverez le sujet en pdf expliquant l'intégralité du projet [ici](doc/Sujet%20SAE.pdf)
-> Pour générér la documentation du projet, la commande (à faire a la racine du projet) est `javadoc -author -d doc/javadoc -classpath src/main/resources/cam-player-api-base.jar src/main/java/*.java`
+>  * Vous trouverez le sujet en pdf expliquant l'intégralité du projet [ici](doc/Sujet%20SAE.pdf)
+>  * Pour générér la documentation du projet, la commande (à faire a la racine du projet) est `javadoc -author -d doc/javadoc -classpath src/main/resources/cam-player-api-base.jar src/main/java/*.java`
 
 ## Attendus
 
