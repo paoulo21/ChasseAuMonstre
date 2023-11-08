@@ -14,7 +14,7 @@ import javafx.stage.Stage;
  * @author Illies DOUHAB
  * @author Paul-Louis GOMIS
  */
-public class MonsterView extends Plateau {
+public class MonsterView extends PlateauStage {
     private int monsterRow;
     private int monsterCol;
     private boolean hasMoved = true;

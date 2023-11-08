@@ -12,7 +12,7 @@ import java.util.List;
  * @author Illies DOUHAB
  * @author Paul-Louis GOMIS
  */
-public class HunterView extends Plateau implements Observer {
+public class HunterView extends PlateauStage implements Observer {
 
     private boolean hasshot = false;
     List<Coordinate> decouvert;
@@ -41,7 +41,7 @@ public class HunterView extends Plateau implements Observer {
      */
     @Override
     protected void handleCellClick(int row, int col) {
-        if (super.game.isTurnHunter) {
+        if (super.game.getIsTurnHunter()) {
             Coordinate clickedCoordinate = new Coordinate(row , col);
             Cell clickedCell = jeuTreeMap.get(clickedCoordinate);
 
