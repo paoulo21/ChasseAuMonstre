@@ -25,10 +25,10 @@ public class PlayTurn extends Application implements Observer{
 
     @Override
     public void start(Stage stage) {
-        menu = new Menu();
-        menu.initialize();
-        menu.setOnCloseRequest(e -> startGame());
-        menu.show();
+        //menu = new Menu();
+        //menu.setOnCloseRequest(e -> startGame());
+        //menu.initialize();
+        startGame();
     }
 
     public static void main(String[] args) {

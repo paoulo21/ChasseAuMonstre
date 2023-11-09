@@ -20,11 +20,15 @@ public class Menu extends Stage {
     @FXML TextField nomChasseur;
 
     public static void main(String[] args) {
-        Menu m = new Menu();
-        m.show();
     }
+    
 
-    public void initialize() {
+    public Menu() {
+    	initialize();
+	}
+
+
+	public void initialize() {
         URL url = getClass().getResource("Menu.fxml");
         FXMLLoader fxmlLoader = new FXMLLoader(url);
 
@@ -35,7 +39,7 @@ public class Menu extends Stage {
             setTitle("Test FXML");
             show();
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            e.printStackTrace();
         }
     }
 
