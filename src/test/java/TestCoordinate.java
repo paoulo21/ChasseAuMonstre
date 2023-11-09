@@ -21,7 +21,7 @@ public class TestCoordinate {
     Coordinate c3;
     Coordinate c4;
 
-     @BeforeEach
+    @BeforeEach
     public void setUp() {
         c1 = new Coordinate(1,1);
         c2 = new Coordinate(5,5);
@@ -70,7 +70,8 @@ public class TestCoordinate {
         assertTrue(c1.isValid());
         assertTrue(c2.isValid());
         assertTrue(c3.isValid());
-        assertThrows(IndexOutOfBoundsException.class, c4::isValid);
+        assertFalse(c4.isValid());
+        //assertThrows(IndexOutOfBoundsException.class, c4::isValid);
     }
 
     @Test

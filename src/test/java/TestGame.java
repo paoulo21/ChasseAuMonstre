@@ -1,0 +1,43 @@
+package test.java;
+
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+
+
+import main.java.Coordinate;
+import main.java.Game;
+import main.java.Hunter;
+import main.java.Monster;
+
+public class TestGame {
+    Game g1;
+    Game g2;
+    Game g3;
+    Game g4;
+    Monster m;
+    Hunter h;
+
+    @BeforeEach
+    public void setUp() {
+        m = new Monster("Monster");
+        h = new Hunter("Hunter");
+        g1 = new Game(5, 5, m, h);
+        g2 = new Game(m, h);
+        g3 = new Game(6);
+        g4 = new Game();
+    }
+
+    @Test
+    public void testisMonster(){
+    }
+}
