@@ -251,6 +251,38 @@ public class Game extends Subject{
     }
 
     /**
+     * <p>La méthode qui permet de récupérer la coordonnée du monstre</p>
+     * @param args le CellInfo
+     * @return la coordonnée du CellInfo
+     */
+    public Coordinate getCoordinateCellInfo(CellInfo c){
+        for (int i = 0; i < this.sizeX; i++) {
+            for (int j = 0; j < this.sizeY; j++) {
+                if (this.getCell(i, j).getInfoCell() == c) {
+                    return new Coordinate(i,j);
+                }
+            }
+        }
+        return null;
+    }
+
+
+    public boolean isWin(Monster m){
+        if (this.getCoordinateCellInfo(CellInfo.MONSTER).equals(CellInfo.EXIT)) {
+            return true;
+        }
+        return false;
+    }
+
+
+    /*public boolean isWin(Hunter h){
+        if (this.getCoordinateCellInfo(CellInfo.MONSTER).equals(CellInfo.EXIT)) {
+            return true;
+        }
+        return false;
+    }*/
+
+    /**
      * <p>La méthode qui permet de jouer le monstre</p>
      */
     public void playMonster(){
@@ -279,6 +311,8 @@ public class Game extends Subject{
         }
     }
 
+
+
     /**
      * <p>La méthode qui permet de jouer</p>
      * Cette méthode permet de jouer en demandant au joueur de saisir le nombre de ligne et de colonne pour initialiser le plateau
@@ -304,6 +338,9 @@ public class Game extends Subject{
             }
         }
     }
+
+
+
 
     /**
      * <p>Programme principal</p>
