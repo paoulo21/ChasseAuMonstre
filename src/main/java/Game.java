@@ -5,21 +5,18 @@ import java.util.Scanner;
 import java.util.TreeMap;
 
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
-import fr.univlille.iutinfo.cam.player.perception.ICoordinate;
-import javafx.scene.paint.Color;
 
 /**
  * <p>La classe qui initialise une partie</p>
  * La classe Game permet de gérer une partie
  * @see Subject
- * @author Hocine CHEBOUT
- * @author Manel BOUMANSOUR
- * @author Illies DOUHAB
- * @author Paul-Louis GOMIS
+ * @author <a href="mailto:hocine.chebout.etu@univ-lille.fr">Hocine CHEBOUT</a>
+ * @author <a href="mailto:manel.boumansour.etu@univ-lille.fr">Manel BOUMANSOUR</a>
+ * @author <a href="mailto:illies.douhab.etu@univ-lille.fr">Illies DOUHAB</a>
+ * @author <a href="mailto:paullouis.gomis.etu@univ-lille.fr">Paul-Louis GOMIS</a>
  */
 public class Game extends Subject{
 
-    private boolean monsterHasMoved = false;
     /**
      * Le plateau de jeu
      */
@@ -93,7 +90,7 @@ public class Game extends Subject{
 
     /** 
      * Constructeur avec un paramètre taille
-     * @param taille la taille du plateau
+     * @param size la taille du plateau
      */
     public Game(int size){
         this(size,size,new Monster(), new Hunter());
@@ -166,8 +163,6 @@ public class Game extends Subject{
 
     /**
      * Permet d'intialiser le plateau
-     * @param rows le nombre de ligne
-     * @param cols le nombre de colonne
      */
     public void initializeBoard(){
         for(int x=0;x<this.sizeX;x++){
@@ -233,7 +228,7 @@ public class Game extends Subject{
 
     /**
      * <p>La méthode qui permet de récupérer la coordonnée du monstre</p>
-     * @param args le CellInfo
+     * @param c le CellInfo
      * @return la coordonnée du CellInfo
      */
     public Coordinate getCoordinateCellInfo(CellInfo c){
@@ -248,16 +243,16 @@ public class Game extends Subject{
     }
 
 
-    public boolean isWin(Monster m){
+    /**
+     * @return si le monstre à gagné
+     */
+    public boolean isWinMonster(){
         return this.getCoordinateCellInfo(CellInfo.MONSTER).equals(CellInfo.EXIT);
     }
 
 
-    /*public boolean isWin(Hunter h){
-        if (this.getCoordinateCellInfo(CellInfo.MONSTER).equals(CellInfo.EXIT)) {
-            return true;
-        }
-        return false;
+    /*public boolean isWinHunter(){
+        return this.getCoordinateCellInfo(CellInfo.MONSTER).equals(CellInfo.EXIT);
     }*/
 
     /**
@@ -336,18 +331,24 @@ public class Game extends Subject{
         return false;
     }
 
+    /**
+     * <p>La méthode qui permet de déplacer le monstre</p>
+     * @param toRow la ligne de destination
+     * @param toCol la colonne de destination
+     * @return si le déplacement à été effectué
+     */
     public boolean moveMonster(int toRow, int toCol) {
         if(!getIsTurnHunter()){
             if(isMoveValid(toRow, toCol)){
                 this.monster.addCoordinate(toCol, toRow);
                 this.gameTreeMap.replace(this.monster.getCoordinate(this.monster.getMonsterList().size()), new Cell('M', new CellEvent(new Coordinate(toRow,toCol), CellInfo.MONSTER)));
                 this.gameTreeMap.replace(this.monster.getCoordinate(this.monster.getMonsterList().size()-1), new Cell('E', new CellEvent(new Coordinate(toRow,toCol), CellInfo.EMPTY)));
-                monsterHasMoved = true;
+                return true;
             }else{
                 System.out.println("Déplacement impossible !");
             }
         }
-        return monsterHasMoved;
+        return false;
     }
 
     /**
