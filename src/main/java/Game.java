@@ -30,13 +30,13 @@ public class Game extends Subject{
      */
     private Hunter hunter;
     /**
-     * La taille X maximum du plateau
+     * La taille X par défaut du plateau
      */
-    private static final int MAX_X = 3;
+    private static final int DEFAULT_X = 3;
     /**
-     * La taille Y maximum du plateau
+     * La taille Y par défaut du plateau
      */
-    private static final int MAX_Y = 3;
+    private static final int DEFAULT_Y= 3;
     /**
      * La taille X du plateau
      */
@@ -57,7 +57,17 @@ public class Game extends Subject{
      * @param monster le monstre
      * @param hunter le chasseur
      */
-    public Game(Coordinate x, Coordinate y, Monster monster, Hunter hunter) {
+    public Game(int x, int y, Monster monster, Hunter hunter) {
+        if(x < DEFAULT_X){
+            this.sizeX = DEFAULT_X;
+        }else{
+            this.sizeX = x;
+        }
+        if(x < DEFAULT_X){
+            this.sizeY = DEFAULT_Y;
+        }else{
+            this.sizeY = y;
+        }
         this.monster = monster;
         this.hunter = hunter;
     }
@@ -68,26 +78,22 @@ public class Game extends Subject{
      * @param hunter le chasseur
      */
     public Game(Monster monster, Hunter hunter) {
-        this.monster = monster;
-        this.hunter = hunter;
+        this(DEFAULT_X,DEFAULT_Y,monster,hunter);
     }
 
     /**
      * Constructeur par défaut
      */
     public Game() {
-        this.monster = new Monster();
-        this.hunter = new Hunter();
-        initializeBoard();
+        this(DEFAULT_X,DEFAULT_Y,new Monster(), new Hunter());
     }
 
     /** 
      * Constructeur avec un paramètre taille
      * @param taille la taille du plateau
      */
-    public Game(int taille){
-        this.sizeX = taille;
-        this.sizeY = taille;
+    public Game(int size){
+        this(size,size,new Monster(), new Hunter());
     }
 
     /**
@@ -122,22 +128,6 @@ public class Game extends Subject{
      */
     public Hunter getHunter() {
         return this.hunter;
-    }
-
-    /**
-     * Permet de récupérer la taille X maximum du plateau
-     * @return la taille X maximum du plateau
-     */
-    public static int getMaxX() {
-        return MAX_X;
-    }
-
-    /**
-     * Permet de récupérer la taille Y maximum du plateau
-     * @return la taille Y maximum du plateau
-     */
-    public static int getMaxY() {
-        return MAX_Y;
     }
 
     /**
@@ -176,20 +166,20 @@ public class Game extends Subject{
      * @param rows le nombre de ligne
      * @param cols le nombre de colonne
      */
-    public void initializeBoard(int rows, int cols){
-        for(int x=0;x<rows;x++){
-            for(int y=0;y<cols;y++){
+    public void initializeBoard(){
+        for(int x=0;x<this.sizeX;x++){
+            for(int y=0;y<this.sizeY;y++){
                 Coordinate coord = new Coordinate(x, y);
                 this.jeuTreeMap.put(coord, new Cell('E', new CellEvent(coord, CellInfo.EMPTY)));
             }
         }
         Random r = new Random();
-        int xx = r.nextInt(rows);
-        int yy = r.nextInt(rows);
+        int xx = r.nextInt(this.sizeX);
+        int yy = r.nextInt(this.sizeY);
         int i = 0;
         this.jeuTreeMap.get(new Coordinate(xx, yy)).set('X', CellInfo.EXIT);
-        xx = r.nextInt(rows);
-        yy = r.nextInt(rows);
+        xx = r.nextInt(this.sizeX);
+        yy = r.nextInt(this.sizeY);
         while(i==0){
             if(this.jeuTreeMap.get(new Coordinate(xx, yy)).getInfoCell() != CellInfo.EXIT){
                 this.jeuTreeMap.get(new Coordinate(xx, yy)).set('M', CellInfo.MONSTER);
@@ -197,22 +187,15 @@ public class Game extends Subject{
             }
         }
         i = 0;
-        while(i<rows){
-            xx = r.nextInt(rows);
-            yy = r.nextInt(rows);
+        while(i<this.sizeX){
+            xx = r.nextInt(this.sizeX);
+            yy = r.nextInt(this.sizeY);
             Coordinate c1 = new Coordinate(xx, yy);
             if(this.jeuTreeMap.get(c1).getInfoCell() != CellInfo.WALL && this.jeuTreeMap.get(c1).getInfoCell() != CellInfo.EXIT && this.jeuTreeMap.get(c1).getInfoCell() != CellInfo.MONSTER){
                 this.jeuTreeMap.get(c1).set('W', CellInfo.WALL);
                 i++;
             }
         } 
-    }
-
-    /**
-     * <p>La méthode qui permet d'initialiser le plateau par défaut</p>
-     */
-    public void initializeBoard(){
-        this.initializeBoard(MAX_X, MAX_Y);
     }
 
     /**
@@ -294,8 +277,6 @@ public class Game extends Subject{
                 this.jeuTreeMap.get(iCoord).set('M', CellInfo.MONSTER);
                 this.monster.addCoordinate(iCoord);
                 move = true;
-                
-
             }
         }
     }
@@ -311,8 +292,6 @@ public class Game extends Subject{
         }
     }
 
-
-
     /**
      * <p>La méthode qui permet de jouer</p>
      * Cette méthode permet de jouer en demandant au joueur de saisir le nombre de ligne et de colonne pour initialiser le plateau
@@ -325,7 +304,7 @@ public class Game extends Subject{
         System.out.println("Saisissez le nombre de colonne : ");
         int yP = sc.nextInt();
         sizeY = yP;
-        this.initializeBoard(xP,yP);
+        this.initializeBoard();
         for(int x=0;x<xP;x++){
             for(int y = 0; y<yP;y++){
                 System.out.println(this.jeuTreeMap.get(new Coordinate(x, y)).toString());
@@ -338,10 +317,6 @@ public class Game extends Subject{
             }
         }
     }
-
-
-
-
     /**
      * <p>Programme principal</p>
      * @param args les arguments
