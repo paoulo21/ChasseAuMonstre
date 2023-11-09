@@ -78,21 +78,42 @@ public class MonsterView extends PlateauStage {
     }
 
 
-    public void greenCell(){
-        
+
+    private void generateGreenCell(){
+        Coordinate[] listCoo  = super.game.generatePossibleToMove();
+        for (Coordinate coordinate : listCoo) {
+            int adjRow = coordinate.getRow();
+            int adjCol = coordinate.getCol();
+            if (super.game.getCell(adjRow, adjCol) !=null &&  super.game.getCell(adjRow, adjCol).getInfoCell() == CellInfo.EMPTY) {
+                super.setRecValue(adjRow, adjCol, CellInfo.EMPTY);
+                super.setRecColor(adjRow, adjCol, Color.GREEN);
+            }
+        }
+    }
+
+    private void removeGreenCell(){
+        Coordinate[] listCoo  = super.game.generatePossibleToMove();
+        for (Coordinate coordinate : listCoo) {
+            int adjRow = coordinate.getRow();
+            int adjCol = coordinate.getCol();
+            if (super.game.getCell(adjRow, adjCol) !=null &&  super.game.getCell(adjRow, adjCol).getInfoCell() == CellInfo.EMPTY) {
+                super.setRecColor(adjRow, adjCol, Color.WHITE);
+                System.out.println("je met en blanc !!!");
+            }
+        }
     }
 
     public void moveMonster(int toRow,int toCol){
         if (!super.game.getIsTurnHunter() && !hasMoved) {
             if (super.game.moveMonster(toRow, toCol)) {
+                removeGreenCell();
                 setRecColor(this.monsterRow, this.monsterCol, Color.WHITE);
                 this.hasMoved = true;
-                buttonChangeTurn.setVisible(true);
+                buttonChangeTurn.setVisible(true);  
                 this.monsterRow = toRow;
                 this.monsterCol = toCol;
                 initializeMonsterView();
             }
-            
 
         }else{
             showPopup("C'est pas ton tour !!! ");
@@ -107,12 +128,13 @@ public class MonsterView extends PlateauStage {
     }
 
 
-        public void initializeMonsterView(){
+    public void initializeMonsterView(){
+        
         this.monsterRow = super.game.getMonsterCoordinate().getRow();
         this.monsterCol = super.game.getMonsterCoordinate().getCol();
         afficherMonstre();
         afficherWallsEnGris();
-        //resetDistantGreenCells(this.monsterRow,this.monsterCol,0);
+        generateGreenCell();
         affciherSortie();
         
     }

@@ -42,8 +42,8 @@ public class PlateauStage extends Stage implements Observer {
         this.sizeX = game.getSizeX();
         this.sizeY = game.getSizeY();
         this.gameTreeMap = game.getGameTreeMap();
-        this.game.initializeBoard();
         this.game = game;
+        this.game.initializeBoard();
         this.initializePlateau();
     }
     /**

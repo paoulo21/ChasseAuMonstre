@@ -313,10 +313,9 @@ public class Game extends Subject{
         }
     }
 
-    private boolean isMoveValid(int rows, int cols){
+    public Coordinate[] generatePossibleToMove(){
         int monsterRow = this.monster.getMonsterList().get(this.monster.size() - 1).getRow();
         int monsterCol = this.monster.getMonsterList().get(this.monster.size() - 1).getCol();
-        Coordinate coo = new Coordinate(rows,cols);
 
         Coordinate[] listCoo = {
             new Coordinate(monsterRow - 1, monsterCol),
@@ -325,14 +324,18 @@ public class Game extends Subject{
             new Coordinate(monsterRow + 1, monsterCol)
         };
 
+        return listCoo;
+    }
+
+    private boolean isMoveValid(int rows, int cols){
+        Coordinate coo = new Coordinate(rows,cols);
+        Coordinate[] listCoo  = this.generatePossibleToMove();
 
         for (int i = 0; i < listCoo.length; i++) {
             if (listCoo[i].equals(coo) && this.gameTreeMap.get(listCoo[i]).getInfoCell() != CellInfo.WALL &&  this.gameTreeMap.get(listCoo[i]).getInfoCell() != CellInfo.EXIT) {
-                return true;
-                
+                return true;        
             }
         }
-
         return false;
     }
 
