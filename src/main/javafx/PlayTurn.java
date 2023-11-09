@@ -25,13 +25,10 @@ public class PlayTurn extends Application implements Observer{
 
     @Override
     public void start(Stage stage) {
-    	 g = new Game(5);
-         hv = new HunterView(g);
-         mv = new MonsterView(g);
-         g.attach(hv);
-         g.attach(mv);
-         g.attach(this);
-         hv.show();
+        menu = new Menu();
+        menu.initialize();
+        menu.setOnCloseRequest(e -> startGame());
+        menu.show();
     }
 
     public static void main(String[] args) {
@@ -73,6 +70,15 @@ public class PlayTurn extends Application implements Observer{
         modalLayout.getChildren().addAll(modalLabel, okButton);
         modalStage.setScene(modalScene);
         modalStage.showAndWait();
+    }
+    public void startGame(){
+        g = new Game(5);
+        hv = new HunterView(g);
+        mv = new MonsterView(g);
+        g.attach(hv);
+        g.attach(mv);
+        g.attach(this);
+        hv.show();
     }
 
 }
