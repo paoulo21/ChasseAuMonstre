@@ -72,7 +72,7 @@ public class Coordinate implements ICoordinate,Comparable<Coordinate>,Serializab
      * @return true si les coordonnées sont valides, false sinon
      */
     public boolean isValid() throws IndexOutOfBoundsException{
-        return this.x <0 || this.y < 0;
+        return this.x >=0 && this.y >= 0 ;
     }
 
     @Override

@@ -1,6 +1,7 @@
 package test.java;
 
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -30,14 +31,12 @@ public class TestHunter {
 
     @Test
     public void testAddCoordinate(){
-        h1.addCoordinate(new Coordinate(1,1));
-        h1.addCoordinate(new Coordinate(1,2));
-        h2.addCoordinate(new Coordinate(2,2));
-        h3.addCoordinate(new Coordinate(3,3));
-        assertEquals("1/1", h1.getCoordinate(0).getXY());
-        assertEquals("1/2", h1.getCoordinate(1).getXY());
-        assertEquals("2/2", h2.getCoordinate(0).getXY());
-        assertEquals("3/3", h3.getCoordinate(0).getXY());
+        assertTrue(h1.addCoordinate(new Coordinate(1,1)));
+        assertThrows(IllegalArgumentException.class, () -> h1.addCoordinate(new Coordinate(-1,-1)));
+        assertTrue(h2.addCoordinate(new Coordinate(1,2)));
+        assertThrows(IllegalArgumentException.class, () -> h2.addCoordinate(new Coordinate(-1,2)));
+        assertTrue(h3.addCoordinate(new Coordinate(3,1)));
+        assertThrows(IllegalArgumentException.class, () -> h3.addCoordinate(new Coordinate(3,-1)));
     }
 
     @Test
