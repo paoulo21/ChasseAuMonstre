@@ -233,7 +233,7 @@ public class Game extends Subject{
                 }
             }
         }
-        return null;
+        throw new IllegalArgumentException("Le monstre n'est pas sur le plateau");
     }
 
     /**
@@ -249,7 +249,7 @@ public class Game extends Subject{
                 }
             }
         }
-        return null;
+        throw new IllegalArgumentException("L'information de la case n'est pas sur le plateau");
     }
 
 
