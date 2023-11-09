@@ -225,7 +225,7 @@ public class Game extends Subject{
      * <p>La méthode qui permet de récupérer la coordonnée du monstre</p>
      * @return la coordonnée du monstre
      */
-    public Coordinate getMonsterCogetMonsterCoordinate(){
+    public Coordinate getMonsterCoordinate(){
         for (int i = 0; i < this.sizeX; i++) {
             for (int j = 0; j < this.sizeY; j++) {
                 if (this.getCell(i, j).getInfoCell() == CellInfo.MONSTER) {
