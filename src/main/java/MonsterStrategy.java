@@ -22,7 +22,7 @@ public class MonsterStrategy implements IMonsterStrategy{
     private boolean[][] view;
 
     @Override
-    public ICoordinate play() {
+    public Coordinate play() {
         Scanner sc = new Scanner(System.in);
         int x;
         int y;

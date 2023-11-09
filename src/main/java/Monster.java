@@ -22,7 +22,7 @@ public class Monster extends Player{
      * @see List
      * @see ArrayList
      */
-    private List<ICoordinate> monster = new ArrayList<>();
+    private List<Coordinate> monster = new ArrayList<>();
     /**
      * La stratégie du chasseur
      */
@@ -49,7 +49,7 @@ public class Monster extends Player{
     /**
      * @return La liste des coordonnées des déplacements du monstre
      */
-    public List<ICoordinate> getMonsterList(){
+    public List<Coordinate> getMonsterList(){
         return this.monster;
     }
 
@@ -72,7 +72,7 @@ public class Monster extends Player{
      * @return La coordonnée de la case où s'est déplacé le monstre à l'index donné en paramètre
      * @throws IndexOutOfBoundsException Si l'index donné est en dehors de la liste des coordonnées de déplacement du monstre, on retourne la dernière coordonnée de déplacement
      */
-    public ICoordinate getCoordinate(int index){
+    public Coordinate getCoordinate(int index){
         try {
             return this.monster.get(index);
         }catch (IndexOutOfBoundsException oe){
@@ -85,7 +85,7 @@ public class Monster extends Player{
      * Permet d'ajouter une coordonnée à la liste à partir d'une coordonée
      * @param c la coordonée à ajouter
      */
-    public void addCoordinate(ICoordinate c){
+    public void addCoordinate(Coordinate c){
         this.monster.add(c);
     }
 

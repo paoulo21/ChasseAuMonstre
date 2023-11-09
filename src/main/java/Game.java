@@ -6,6 +6,7 @@ import java.util.TreeMap;
 
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
 import fr.univlille.iutinfo.cam.player.perception.ICoordinate;
+import javafx.scene.paint.Color;
 
 /**
  * <p>La classe qui initialise une partie</p>
@@ -17,6 +18,8 @@ import fr.univlille.iutinfo.cam.player.perception.ICoordinate;
  * @author Paul-Louis GOMIS
  */
 public class Game extends Subject{
+
+    private boolean monsterHasMoved = false;
     /**
      * Le plateau de jeu
      */
@@ -222,7 +225,7 @@ public class Game extends Subject{
      * <p>La méthode qui permet de récupérer la coordonnée du monstre</p>
      * @return la coordonnée du monstre
      */
-    public Coordinate getMonsterCoordinate(){
+    public Coordinate getMonsterCogetMonsterCoordinate(){
         for (int i = 0; i < this.sizeX; i++) {
             for (int j = 0; j < this.sizeY; j++) {
                 if (this.getCell(i, j).getInfoCell() == CellInfo.MONSTER) {
@@ -271,7 +274,7 @@ public class Game extends Subject{
     public void playMonster(){
         boolean move = false;
         while(!move){
-            ICoordinate iCoord = this.monster.getMonsterStrategy().play();
+            Coordinate iCoord = this.monster.getMonsterStrategy().play();
             if(this.jeuTreeMap.get(iCoord) != null && this.jeuTreeMap.get(iCoord).getInfoCell() != CellInfo.WALL){
                 this.jeuTreeMap.get(this.isMonster()).set('E', CellInfo.EMPTY);
                 this.jeuTreeMap.get(iCoord).set('M', CellInfo.MONSTER);
@@ -317,6 +320,26 @@ public class Game extends Subject{
             }
         }
     }
+
+    private boolean isMoveValid(int rows, int cols){
+        Coordinate coor = new Coordinate(rows, cols);
+        Cell ce = jeuTreeMap.get(coor);
+        return ce != null && ce.getInfoCell() == CellInfo.EMPTY;
+    }
+
+    public void moveMonster(int toRow, int toCol) {
+        if(!getIsTurnHunter()){
+            if(isMoveValid(toRow, toCol)){
+                this.monster.addCoordinate(toCol, toRow);
+                this.jeuTreeMap.replace(this.monster.getCoordinate(this.monster.getMonsterList().size()), new Cell('M', new CellEvent(new Coordinate(toRow,toCol), CellInfo.MONSTER)));
+                this.jeuTreeMap.replace(this.monster.getCoordinate(this.monster.getMonsterList().size()-1), new Cell('E', new CellEvent(new Coordinate(toRow,toCol), CellInfo.EMPTY)));
+                monsterHasMoved = true;
+            }else{
+                System.out.println("Déplacement impossible !");
+            }
+        }
+    }
+
     /**
      * <p>Programme principal</p>
      * @param args les arguments
