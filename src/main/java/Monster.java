@@ -74,7 +74,7 @@ public class Monster extends Player{
      */
     public Coordinate getCoordinate(int index){
         try {
-            return this.monster.get(index);
+            return this.monster.get(index - 1);
         }catch (IndexOutOfBoundsException oe){
             System.out.println("L'index donné est en dehors de la liste des coordonnées tirées par le chasseur, voici la derniere coordonnée tirée :");
             return this.monster.get(size());

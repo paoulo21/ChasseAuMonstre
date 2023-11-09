@@ -186,6 +186,7 @@ public class Game extends Subject{
         while(i==0){
             if(this.jeuTreeMap.get(new Coordinate(xx, yy)).getInfoCell() != CellInfo.EXIT){
                 this.jeuTreeMap.get(new Coordinate(xx, yy)).set('M', CellInfo.MONSTER);
+                this.monster.addCoordinate(new Coordinate(xx, yy));
                 i++;
             }
         }
@@ -226,14 +227,8 @@ public class Game extends Subject{
      * @return la coordonnée du monstre
      */
     public Coordinate getMonsterCoordinate(){
-        for (int i = 0; i < this.sizeX; i++) {
-            for (int j = 0; j < this.sizeY; j++) {
-                if (this.getCell(i, j).getInfoCell() == CellInfo.MONSTER) {
-                    return new Coordinate(i,j);
-                }
-            }
-        }
-        throw new IllegalArgumentException("Le monstre n'est pas sur le plateau");
+        return monster.getCoordinate(monster.getMonsterList().size());
+        //throw new IllegalArgumentException("Le monstre n'est pas sur le plateau");
     }
 
     /**
@@ -322,9 +317,26 @@ public class Game extends Subject{
     }
 
     private boolean isMoveValid(int rows, int cols){
-        Coordinate coor = new Coordinate(rows, cols);
-        Cell ce = jeuTreeMap.get(coor);
-        return ce != null && ce.getInfoCell() == CellInfo.EMPTY;
+        int monsterRow = this.monster.getMonsterList().get(this.monster.size() - 1).getRow();
+        int monsterCol = this.monster.getMonsterList().get(this.monster.size() - 1).getCol();
+        Coordinate coo = new Coordinate(rows,cols);
+
+        Coordinate[] listCoo = {
+            new Coordinate(monsterRow - 1, monsterCol),
+            new Coordinate(monsterRow, monsterCol - 1),
+            new Coordinate(monsterRow, monsterCol + 1),
+            new Coordinate(monsterRow + 1, monsterCol)
+        };
+
+
+        for (int i = 0; i < listCoo.length; i++) {
+            if (listCoo[i].equals(coo) && this.jeuTreeMap.get(listCoo[i]).getInfoCell() != CellInfo.WALL &&  this.jeuTreeMap.get(listCoo[i]).getInfoCell() != CellInfo.EXIT) {
+                return true;
+                
+            }
+        }
+
+        return false;
     }
 
     public boolean moveMonster(int toRow, int toCol) {

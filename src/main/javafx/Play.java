@@ -15,7 +15,7 @@ public class Play extends Application{
     Plateau p;
     Game g;
     HunterView hv;
-    MonsterView mv;
+    MonsterViewTMP mv;
 
 
 
@@ -23,7 +23,7 @@ public class Play extends Application{
     public void start(Stage arg0) throws Exception {
         g = new Game(5);
         hv = new HunterView(g);
-        mv = new MonsterView(g);
+        mv = new MonsterViewTMP(g);
         g.attach(hv);
         g.attach(mv);
         hv.show();
