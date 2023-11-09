@@ -327,7 +327,7 @@ public class Game extends Subject{
         return ce != null && ce.getInfoCell() == CellInfo.EMPTY;
     }
 
-    public void moveMonster(int toRow, int toCol) {
+    public boolean moveMonster(int toRow, int toCol) {
         if(!getIsTurnHunter()){
             if(isMoveValid(toRow, toCol)){
                 this.monster.addCoordinate(toCol, toRow);
@@ -338,6 +338,7 @@ public class Game extends Subject{
                 System.out.println("Déplacement impossible !");
             }
         }
+        return monsterHasMoved;
     }
 
     /**
