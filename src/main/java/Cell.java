@@ -1,6 +1,8 @@
 package main.java;
 
 import java.io.Serializable;
+import java.util.HashMap;
+import java.util.Map;
 
 import fr.univlille.iutinfo.cam.player.perception.ICoordinate;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
@@ -110,7 +112,7 @@ public class Cell implements Serializable {
     }
 
     public String toString(){
-        return "" + this.nom + " : " + this.ce.toString();
+        return this.ce.toString();
     }
 
     /**
