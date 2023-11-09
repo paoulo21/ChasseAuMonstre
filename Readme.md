@@ -10,6 +10,7 @@ Contacts :
 
 ## Présentation de la "Chasse au Monstre"
 > [!NOTE]
+>  * `java -jar G4_SAE3A` pour excuter le programme
 >  * Vous trouverez le sujet en pdf expliquant l'intégralité du projet [ici](doc/Sujet%20SAE.pdf)
 >  * Pour générér la documentation du projet, la commande (à faire a la racine du projet) est `javadoc -author -d doc/javadoc -classpath src/main/resources/cam-player-api-base.jar src/main/java/*.java`
 
@@ -23,6 +24,11 @@ Contacts :
 
 ### 1er rapport
 * [UE1] Architecture logicielle : MVC !
+
+### Etat du projet
+
+Pour le moment, il est possible de jouer une partie classique avec 2 joueurs humains sans condition de victoire sur un plateau de taille carée par défaut (de 5 sur 5).
+Un ecran de menu est disponible pour paramétré la partie (non fonctionnel).
 
 ### Calendrier
 
@@ -44,8 +50,8 @@ S44 (30 octobre): Interruption pédagogique
 * [x] Rendu Jalon 1 (Samedi 04 novembre 23h)
 
 S45 (6 novembre) :
-* [] Dev efficace TD 2H
-* [] Analyse TD 2H
+* [x] Dev efficace TD 2H
+* [x] Analyse TD 2H
 * [] Qualité de dev TP 3H, TPL 3H
 
 S46 (13 novembre) :
