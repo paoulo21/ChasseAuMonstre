@@ -1,0 +1,20 @@
+# **_SUIVIT_**
+
+HOCINE CHEBOUT, ILLIES DOUHAB, MANEL DOUHAB & PAUL-LOUIS GOMIS
+
+Contacts :
+* <hocine.chebout.etu@univ-lille.fr>
+* <manel.boumansour.etu@univ-lille.fr>
+* <illies.douhab.etu@univ-lille.fr>
+* <paullouis.gomis.etu@univ-lille.fr>
+
+## Semaine du 6 novembre##
+
+# Hocine CHEBOUT #
+* Création du fichier suivi.md
+* Ajout et modification de la javadoc
+* Mise a jour du Readme.md
+* ajout de test
+* Résolution du probleme "code en franglais"
+* Optimization du code
+* re-écrécriture du rapport d'analyse pour envoi

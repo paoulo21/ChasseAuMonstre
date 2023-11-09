@@ -7,10 +7,10 @@ import fr.univlille.iutinfo.cam.player.perception.ICoordinate;
 /**
  * <p>La classe qui initialise des coordonées</p>
  * La classe Coordinate permet de créer des coordonnées.
- * @author Hocine CHEBOUT
- * @author Manel BOUMANSOUR
- * @author Illies DOUHAB
- * @author Paul-Louis GOMIS
+ * @author <a href="mailto:hocine.chebout.etu@univ-lille.fr">Hocine CHEBOUT</a>
+ * @author <a href="mailto:manel.boumansour.etu@univ-lille.fr">Manel BOUMANSOUR</a>
+ * @author <a href="mailto:illies.douhab.etu@univ-lille.fr">Illies DOUHAB</a>
+ * @author <a href="mailto:paullouis.gomis.etu@univ-lille.fr">Paul-Louis GOMIS</a>
  */
 public class Coordinate implements ICoordinate,Comparable<Coordinate>,Serializable {
     /**
