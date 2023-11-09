@@ -22,7 +22,7 @@ public class HunterView extends PlateauStage implements Observer {
      */
     public HunterView() {
         super();
-        discover = new ArrayList<>();
+        this.discover = new ArrayList<>();
         initializePlateau();
     }
     /**
@@ -31,7 +31,7 @@ public class HunterView extends PlateauStage implements Observer {
      */
     public HunterView(Game game){
         super(game);
-        discover = new ArrayList<>();
+        this.discover = new ArrayList<>();
         initializePlateau();
         this.setOnShown(e -> {
             hasshot = false;
@@ -47,18 +47,18 @@ public class HunterView extends PlateauStage implements Observer {
     protected void handleCellClick(int row, int col) {
         if (super.game.getIsTurnHunter() && !hasshot) {
             Coordinate clickedCoordinate = new Coordinate(row , col);
-            Cell clickedCell = jeuTreeMap.get(clickedCoordinate);
+            Cell clickedCell = gameTreeMap.get(clickedCoordinate);
 
             if (clickedCell != null ) {
-                afficheCase(row,col);
-                discover.add(new Coordinate(row,col));
+                showCase(row,col);
+                this.discover.add(new Coordinate(row,col));
                 hasshot = true;
                 buttonChangeTurn.setVisible(true);
             } else {
                 System.out.println("Déplacement impossible : la case est null");
             }
         }else{
-            afficherPopup("Ce n'est pas ton tour");
+            showPopup("Ce n'est pas ton tour");
         }
     }
 

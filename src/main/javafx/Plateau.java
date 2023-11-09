@@ -35,7 +35,7 @@ public class Plateau extends Application implements Observer {
     public static final int TAILLE_MIN = 5;
     public static final int TAILLE_MAX = 20;
     protected Game game;
-    protected TreeMap<Coordinate, Cell> jeuTreeMap = new TreeMap<>();
+    protected TreeMap<Coordinate, Cell> gameTreeMap = new TreeMap<>();
 
     
     /**
@@ -45,8 +45,8 @@ public class Plateau extends Application implements Observer {
     public Plateau(Game game){
         this.tailleX = game.getSizeX();
         this.tailleY = game.getSizeY();
-        this.jeuTreeMap = game.getGameTreeMap();
-        game.initializeBoard();
+        this.gameTreeMap = game.getGameTreeMap();
+        this.game.initializeBoard();
         this.game = game;
     }
     /**
@@ -66,7 +66,7 @@ public class Plateau extends Application implements Observer {
         this(TAILLE_DEFAUT,TAILLE_DEFAUT);
         Game g = new Game();
         g.initializeBoard();
-        this.jeuTreeMap = g.getGameTreeMap();
+        this.gameTreeMap = g.getGameTreeMap();
     }
     /**
      * Fonction instanciant la grille de jeu affichant la fenetre
@@ -145,8 +145,8 @@ public class Plateau extends Application implements Observer {
      */
     protected void setRecValue(int row, int col, CellInfo ci) {
         Coordinate coordinate = new Coordinate(row, col);
-        if (jeuTreeMap.get(coordinate) != null) {
-            jeuTreeMap.get(coordinate).setInfoCell(ci);
+        if (gameTreeMap.get(coordinate) != null) {
+            gameTreeMap.get(coordinate).setInfoCell(ci);
             setRecColor(row, col, ci == CellInfo.EMPTY ? Color.WHITE : Color.RED);
         }
     }
@@ -172,7 +172,7 @@ public class Plateau extends Application implements Observer {
     protected void afficheCase(int row, int col){
         for (int i = 0; i < grid.getChildren().size(); i++) {
             if (GridPane.getRowIndex(grid.getChildren().get(i)) == row && GridPane.getColumnIndex(grid.getChildren().get(i)) == col && grid.getChildren().get(i) instanceof StackPane stackPane) {
-            	((Text)stackPane.getChildren().get(1)).setText(jeuTreeMap.get(new Coordinate(row,col)).toString());
+            	((Text)stackPane.getChildren().get(1)).setText(gameTreeMap.get(new Coordinate(row,col)).toString());
             }
         }
     }
@@ -196,7 +196,7 @@ public class Plateau extends Application implements Observer {
      */
     protected boolean isGreenCell(int row, int col) {
         Coordinate coordinate = new Coordinate(row, col);
-        Cell cell = jeuTreeMap.get(coordinate);
+        Cell cell = gameTreeMap.get(coordinate);
         return cell != null && cell.getInfoCell() == CellInfo.EMPTY;
     }
 
@@ -244,6 +244,6 @@ public class Plateau extends Application implements Observer {
 
     @Override
     public void update(Subject subj, Object data) {
-        this.jeuTreeMap = (TreeMap<Coordinate, Cell>) data;
+        this.gameTreeMap = (TreeMap<Coordinate, Cell>) data;
     }
 }

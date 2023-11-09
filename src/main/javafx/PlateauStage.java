@@ -23,14 +23,14 @@ import java.util.TreeMap;
  * @author Paul-Louis GOMIS
  */
 public class PlateauStage extends Stage implements Observer {
-    private int tailleX;
-    private int tailleY;
+    private int sizeX;
+    private int sizeY;
     protected GridPane grid;
-    public static final int TAILLE_DEFAUT = 10;
-    public static final int TAILLE_MIN = 5;
-    public static final int TAILLE_MAX = 20;
+    public static final int SIZE_DEFAUT = 10;
+    public static final int SIZE_MIN = 5;
+    public static final int SIZE_MAX = 20;
     protected Game game;
-    protected TreeMap<Coordinate, Cell> jeuTreeMap = new TreeMap<>();
+    protected TreeMap<Coordinate, Cell> gameTreeMap = new TreeMap<>();
     Button buttonChangeTurn;
 
     
@@ -39,37 +39,37 @@ public class PlateauStage extends Stage implements Observer {
      * @param game
      */
     public PlateauStage(Game game){
-        this.tailleX = game.getSizeX();
-        this.tailleY = game.getSizeY();
-        this.jeuTreeMap = game.getGameTreeMap();
-        game.initializeBoard();
+        this.sizeX = game.getSizeX();
+        this.sizeY = game.getSizeY();
+        this.gameTreeMap = game.getGameTreeMap();
+        this.game.initializeBoard();
         this.game = game;
         this.initializePlateau();
     }
     /**
-     * Constructeur avec des parametres de taille du plateau
+     * Constructeur avec des parametres de size du plateau
      * @param x
      * @param y
      */
     public PlateauStage(int x,int y) {
-        this.tailleX = x;
-        this.tailleY = y;
+        this.sizeX = x;
+        this.sizeY = y;
     }
 
     /**
      * Constructeur par défaut
      */
     public PlateauStage() {
-        this(TAILLE_DEFAUT,TAILLE_DEFAUT);
+        this(SIZE_DEFAUT,SIZE_DEFAUT);
         Game g = new Game();
         g.initializeBoard();
-        this.jeuTreeMap = g.getGameTreeMap();
+        this.gameTreeMap = g.getGameTreeMap();
     }
     /**
      * Fonction instanciant la grille de jeu affichant la fenetre
      */
     public void initializePlateau() {
-        grid = createGrid(tailleX,tailleY);
+        grid = createGrid(sizeX,sizeY);
         buttonChangeTurn = new Button("Finir son tour");
         buttonChangeTurn.setOnAction(event -> game.notifyMonsterMove()); // Gestionnaire d'événements pour le bouton
         buttonChangeTurn.setVisible(false); // Le bouton est initialement invisible
@@ -87,12 +87,11 @@ public class PlateauStage extends Stage implements Observer {
         grid = new GridPane();
         grid.setHgap(0);
         grid.setVgap(0);
-        double tailleRec = 700.0 / x;
+        double sizeRec = 700.0 / x;
 
-        for (int ligne = 0; ligne < x ; ligne++) {
-            for (int colonne = 0; colonne < y ; colonne++) {
-
-                createRectangle(grid, tailleRec, ligne, colonne);
+        for (int l = 0; l < x ; l++) {
+            for (int c = 0; c < y ; c++) {
+                createRectangle(grid, sizeRec, l, c);
             }
         }
         return grid;
@@ -100,13 +99,13 @@ public class PlateauStage extends Stage implements Observer {
     /**
      * Fonction créant un rectangle a la taille et l'emplacement demandé
      * @param grid
-     * @param tailleRec
+     * @param sizeRec
      * @param col
      * @param row
      */
-    private void createRectangle(GridPane grid, double tailleRec, int row, int col) {
+    private void createRectangle(GridPane grid, double sizeRec, int row, int col) {
     
-        Rectangle rectangle = new Rectangle(tailleRec, tailleRec);
+        Rectangle rectangle = new Rectangle(sizeRec, sizeRec);
         rectangle.setStroke(Color.BLACK);
         rectangle.setFill(Color.WHITE);
         
@@ -121,30 +120,30 @@ public class PlateauStage extends Stage implements Observer {
 
     /**
      * Fonction gérant le clic sur une case de la grille
-     * @param row
-     * @param  col
+     * @param row la ligne de la case
+     * @param  col la colonne de la case
      */
     protected void handleCellClick(int row, int col) {
         System.out.println("Clicked at row " + row + ", col " + col);
     }
     /**
      * Fonction modifiant le type d'une cell
-     * @param row
-     * @param col
-     * @param ci
+     * @param row la ligne de la case
+     * @param col la colonne de la case
+     * @param ci le type de la case
      */
     protected void setRecValue(int row, int col, CellInfo ci) {
         Coordinate coordinate = new Coordinate(row, col);
-        if (jeuTreeMap.get(coordinate) != null) {
-            jeuTreeMap.get(coordinate).setInfoCell(ci);
+        if (gameTreeMap.get(coordinate) != null) {
+            gameTreeMap.get(coordinate).setInfoCell(ci);
             setRecColor(row, col, ci == CellInfo.EMPTY ? Color.WHITE : Color.RED);
         }
     }
     /**
      * Fonction modifiant la couleur d'une cell selon son type
-     * @param row
-     * @param col
-     * @param newColor
+     * @param row la ligne de la case
+     * @param col la colonne de la case
+     * @param newColor la nouvelle couleur de la case
      */
     protected void setRecColor(int row, int col, Color newColor) {
         for (int i = 0; i < grid.getChildren().size(); i++) {
@@ -154,20 +153,22 @@ public class PlateauStage extends Stage implements Observer {
             }
         }
     }
+
     /**
      * Fonction révelant le type d'une cell
      * @param row
      * @param  col
      */
-    protected void afficheCase(int row, int col){
+    protected void showCase(int row, int col){
         for (int i = 0; i < grid.getChildren().size(); i++) {
             if (GridPane.getRowIndex(grid.getChildren().get(i)) == row && GridPane.getColumnIndex(grid.getChildren().get(i)) == col) {
                 if (grid.getChildren().get(i) instanceof StackPane stackPane) {
-                    ((Text)stackPane.getChildren().get(1)).setText(jeuTreeMap.get(new Coordinate(row,col)).toString());
+                    ((Text)stackPane.getChildren().get(1)).setText(gameTreeMap.get(new Coordinate(row,col)).toString());
                 }
             }
         }
     }
+
     /**
      * Fonction récupérant la couleur d'une cell
      * @param row
@@ -183,38 +184,37 @@ public class PlateauStage extends Stage implements Observer {
     }
     /**
      * Fonction vérifiant si une cell est disponible (couleur verte)
-     * @param row
-     * @param  col
+     * @param row la ligne de la case
+     * @param col la colonne de la case
      */
     protected boolean isGreenCell(int row, int col) {
         Coordinate coordinate = new Coordinate(row, col);
-        Cell cell = jeuTreeMap.get(coordinate);
+        Cell cell = gameTreeMap.get(coordinate);
         return cell != null && cell.getInfoCell() == CellInfo.EMPTY;
     }
 
     /**
      * 
-     * @return taille taille X du Plateau
+     * @return La taille X du Plateau
      */
-    public int getTailleX() {
-        return tailleX;
+    public int getSizeX() {
+        return this.sizeX;
     }
 
     /**
      * 
-     * @return taille taille Y du Plateau
+     * @return La taille Y du Plateau
      */
-    public int getTailleY() {
-        return tailleY;
+    public int getSizeY() {
+        return this.sizeY;
     }
-
 
     /**
      * 
      * affiche une parge Pop up
      * @param message les message qui va s'afficher sur la page
      */
-    protected void afficherPopup(String message) {
+    protected void showPopup(String message) {
         Alert alert = new Alert(AlertType.INFORMATION);
         alert.setTitle("Information");
         alert.setHeaderText(null);
@@ -230,6 +230,6 @@ public class PlateauStage extends Stage implements Observer {
 
     @Override
     public void update(Subject subj, Object data) {
-        this.jeuTreeMap = (TreeMap<Coordinate, Cell>) data;
+        this.gameTreeMap = (TreeMap<Coordinate, Cell>) data;
     }
 }

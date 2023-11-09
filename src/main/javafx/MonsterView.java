@@ -46,30 +46,32 @@ public class MonsterView extends PlateauStage {
         super();
         this.monsterRow = super.game.getMonsterCoordinate().getRow();
         this.monsterCol = super.game.getMonsterCoordinate().getCol();
+
         initializePlateau();
         initializeMonsterView();
     }
 
-    public void showMonster(){
-        setRecColor(monsterRow, monsterCol, Color.RED);
-    }
 
     public void initializeMonsterView(){
         this.monsterRow = super.game.getMonsterCoordinate().getRow();
         this.monsterCol = super.game.getMonsterCoordinate().getCol();
-        showMonster();
-        showWall();
-        resetDistantGreenCells(this.monsterRow,this.monsterCol,2);
-        showExit();
+        afficherMonstre();
+        afficherWallsEnGris();
+        resetDistantGreenCells(this.monsterRow,this.monsterCol,0);
+        affciherSortie();
+        
     }
 
+    public void afficherMonstre(){
 
+        setRecColor(monsterRow, monsterCol, Color.RED);
+    }
 
-    public void showWall(){
-        for (int row = 0; row < getTailleX(); row++) {
-            for (int col = 0; col < getTailleY(); col++) {
+    public void afficherWallsEnGris(){
+        for (int row = 0; row < getSizeX(); row++) {
+            for (int col = 0; col < getSizeY(); col++) {
                 Coordinate coordinate = new Coordinate(row, col);
-                Cell cell = jeuTreeMap.get(coordinate);
+                Cell cell = gameTreeMap.get(coordinate);
 
                 if (cell != null && cell.getInfoCell() == CellInfo.WALL) {
                     super.setRecColor(row, col, Color.GRAY);
@@ -78,22 +80,14 @@ public class MonsterView extends PlateauStage {
         }
     }
 
-    private void showExit(){
+    private void affciherSortie(){
         Coordinate c = new Coordinate(super.game.getCoordinateCellInfo(CellInfo.EXIT).getRow(),super.game.getCoordinateCellInfo(CellInfo.EXIT).getCol());
         super.setRecColor(c.getRow(),c.getCol(),Color.BLUE);
     }
 
 
-    private void resetDistantGreenCells(int centerX, int centerY, int maxDistance) {
-        for (int row = 0; row < getTailleX(); row++) {
-            for (int col = 0; col < getTailleY(); col++) {
-                int distance = Math.abs(centerX - row) + Math.abs(centerY - col);
-                if (distance > maxDistance && super.getColor(row, col) == Color.GREEN) {
-                    super.setRecValue(row, col, CellInfo.EMPTY);
-                    super.setRecColor(row, col, Color.WHITE);
-                }
-            }
-        }
+    public void greenCell(){
+        
     }
 
     public void moveMonster(int toRow,int toCol){
@@ -109,14 +103,14 @@ public class MonsterView extends PlateauStage {
             
 
         }else{
-            afficherPopup("C'est pas ton tour !!! ");
+            showPopup("C'est pas ton tour !!! ");
         }
     }
 
     @Override
     protected void handleCellClick(int row, int col) {
         Coordinate clickedCoordinate = new Coordinate(row, col); 
-        Cell clickedCell = jeuTreeMap.get(clickedCoordinate);
+        Cell clickedCell = gameTreeMap.get(clickedCoordinate);
         moveMonster(row, col);
     }
 

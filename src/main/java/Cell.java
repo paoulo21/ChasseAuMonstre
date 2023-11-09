@@ -22,6 +22,7 @@ public class Cell implements Serializable {
      * Le caractere liée au contenue de la cellule
      */
     private char name;
+
     /**
      * L'événement de la cellule
      */
@@ -69,6 +70,15 @@ public class Cell implements Serializable {
     public CellInfo getInfoCell() {
         return this.ce.getState();
     }
+
+    /**
+     * Permet de connaitre le nom de la cellule
+     * @return le nom de la cellule
+     */
+    public char getName() {
+        return name;
+    }
+
     /**
      * @param ci l'information de la cellule
      */
@@ -119,7 +129,7 @@ public class Cell implements Serializable {
      * permet de savoir si la case a été découverte ou non
      * @return True si la cellule a été tiré, false sinon
      */
-    public boolean estTire(){
+    public boolean isShoot(){
         return this.ce.getTurn() != 0;
     }
 
