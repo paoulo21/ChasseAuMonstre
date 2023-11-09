@@ -21,7 +21,7 @@ public class Menu extends Stage {
 
     public static void main(String[] args) {
         Menu m = new Menu();
-        m.show();
+        m.initialize();
     }
 
     public void initialize() {
@@ -35,7 +35,7 @@ public class Menu extends Stage {
             setTitle("Test FXML");
             show();
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            e.printStackTrace();
         }
     }
 
