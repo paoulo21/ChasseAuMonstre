@@ -11,8 +11,10 @@ Contacts :
 ## Semaine du 6 novembre##
 
 # Hocine CHEBOUT #
+* Création du fichier suivi.md
 * Ajout et modification de la javadoc
 * Mise a jour du Readme.md
 * ajout de test
-* Résolution du probleme "code an franglais"
+* Résolution du probleme "code en franglais"
 * Optimization du code
+* re-écrécriture du rapport d'analyse pour envoi
