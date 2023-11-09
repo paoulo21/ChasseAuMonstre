@@ -45,7 +45,7 @@ public class Plateau extends Application implements Observer {
     public Plateau(Game game){
         this.tailleX = game.getSizeX();
         this.tailleY = game.getSizeY();
-        this.jeuTreeMap = game.getjeuTreeMap();
+        this.jeuTreeMap = game.getGameTreeMap();
         game.initializeBoard();
         this.game = game;
     }
@@ -66,7 +66,7 @@ public class Plateau extends Application implements Observer {
         this(TAILLE_DEFAUT,TAILLE_DEFAUT);
         Game g = new Game();
         g.initializeBoard();
-        this.jeuTreeMap = g.getjeuTreeMap();
+        this.jeuTreeMap = g.getGameTreeMap();
     }
     /**
      * Fonction instanciant la grille de jeu affichant la fenetre
@@ -222,7 +222,7 @@ public class Plateau extends Application implements Observer {
      * affiche une parge Pop up
      * @param message les message qui va s'afficher sur la page
      */
-    protected void afficherPopup(String message) {
+    protected void showPopup(String message) {
         Alert alert = new Alert(AlertType.INFORMATION);
         alert.setTitle("Information");
         alert.setHeaderText(null);

@@ -46,28 +46,26 @@ public class MonsterView extends PlateauStage {
         super();
         this.monsterRow = super.game.getMonsterCoordinate().getRow();
         this.monsterCol = super.game.getMonsterCoordinate().getCol();
-
         initializePlateau();
         initializeMonsterView();
     }
 
+    public void showMonster(){
+        setRecColor(monsterRow, monsterCol, Color.RED);
+    }
 
     public void initializeMonsterView(){
         this.monsterRow = super.game.getMonsterCoordinate().getRow();
         this.monsterCol = super.game.getMonsterCoordinate().getCol();
-        afficherMonstre();
-        afficherWallsEnGris();
+        showMonster();
+        showWall();
         resetDistantGreenCells(this.monsterRow,this.monsterCol,2);
-        affciherSortie();
-        
+        showExit();
     }
 
-    public void afficherMonstre(){
 
-        setRecColor(monsterRow, monsterCol, Color.RED);
-    }
 
-    public void afficherWallsEnGris(){
+    public void showWall(){
         for (int row = 0; row < getTailleX(); row++) {
             for (int col = 0; col < getTailleY(); col++) {
                 Coordinate coordinate = new Coordinate(row, col);
@@ -80,7 +78,7 @@ public class MonsterView extends PlateauStage {
         }
     }
 
-    private void affciherSortie(){
+    private void showExit(){
         Coordinate c = new Coordinate(super.game.getCoordinateCellInfo(CellInfo.EXIT).getRow(),super.game.getCoordinateCellInfo(CellInfo.EXIT).getCol());
         super.setRecColor(c.getRow(),c.getCol(),Color.BLUE);
     }

@@ -14,7 +14,7 @@ import java.util.List;
 public class HunterView extends PlateauStage implements Observer {
 
     private boolean hasshot = false;
-    List<Coordinate> decouvert;
+    List<Coordinate> discover;
 
 
     /**
@@ -22,7 +22,7 @@ public class HunterView extends PlateauStage implements Observer {
      */
     public HunterView() {
         super();
-        decouvert = new ArrayList<>();
+        discover = new ArrayList<>();
         initializePlateau();
     }
     /**
@@ -31,7 +31,7 @@ public class HunterView extends PlateauStage implements Observer {
      */
     public HunterView(Game game){
         super(game);
-        decouvert = new ArrayList<>();
+        discover = new ArrayList<>();
         initializePlateau();
         this.setOnShown(e -> {
             hasshot = false;
@@ -51,7 +51,7 @@ public class HunterView extends PlateauStage implements Observer {
 
             if (clickedCell != null ) {
                 afficheCase(row,col);
-                decouvert.add(new Coordinate(row,col));
+                discover.add(new Coordinate(row,col));
                 hasshot = true;
                 buttonChangeTurn.setVisible(true);
             } else {

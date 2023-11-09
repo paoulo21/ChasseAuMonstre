@@ -103,20 +103,20 @@ public class Monster extends Player{
      * @param coordinate la coordonée a vétifié
      * @return si la case est deja dans la liste
      */
-    public boolean estPasse(Coordinate coordinate){
+    public boolean isPass(Coordinate coordinate){
         return this.monster.contains(coordinate);
     }
 
     /**
      * Permet de vérifier si le monstre est déjà passé par la coordinate, à partir du nb de ligne et de colonne
      * (surcharge)
-     * @see Monster#estPasse(Coordinate)
+     * @see Monster#isPass(Coordinate)
      * @param nbCols la coordonée y
      * @param nbRows la coordonée x
      * @return si la case est deja dans la liste
      */
-    public boolean estPasse(int nbCols, int nbRows){
-        return this.estPasse(new Coordinate(nbRows, nbCols));
+    public boolean isPass(int nbCols, int nbRows){
+        return this.isPass(new Coordinate(nbRows, nbCols));
     }
 
     public String toString(){

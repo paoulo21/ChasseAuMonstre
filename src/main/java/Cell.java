@@ -21,7 +21,7 @@ public class Cell implements Serializable {
     /**
      * Le caractere liée au contenue de la cellule
      */
-    private char nom;
+    private char name;
     /**
      * L'événement de la cellule
      */
@@ -29,11 +29,11 @@ public class Cell implements Serializable {
 
     /**
      * Constructeur de la classe Cell
-     * @param nom le caractere liée au contenue de la cellule
+     * @param name le caractere liée au contenue de la cellule
      * @param ce l'événement de la cellule
      */
-    public Cell(char nom, CellEvent ce){
-        this.nom = nom;
+    public Cell(char name, CellEvent ce){
+        this.name = name;
         this.ce = ce;
     }
 
@@ -91,15 +91,15 @@ public class Cell implements Serializable {
      */
     public void set(char c, CellInfo infoCell) {
         this.ce.setInfo(infoCell);
-        this.nom = c;
+        this.name = c;
     }
 
     /**
      * Permet de changer le nom
      * @param car le caractere a modifier par celui actuel
      */
-    public void setNom(char car) {
-        this.nom = car;
+    public void setName(char car) {
+        this.name = car;
     }
 
     /**

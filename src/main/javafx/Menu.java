@@ -13,11 +13,11 @@ import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 
 public class Menu extends Stage {
-    @FXML Button jouer;
-    @FXML TextField tailleDuTableau;
-    @FXML TextField nombreDeMurs;
-    @FXML TextField nomMonstre;
-    @FXML TextField nomChasseur;
+    @FXML Button play;
+    @FXML TextField sizeTab;
+    @FXML TextField nbWall;
+    @FXML TextField nameMonster;
+    @FXML TextField nameHunter;
 
     public static void main(String[] args) {
     }
@@ -44,23 +44,23 @@ public class Menu extends Stage {
     }
 
 
-    public void jouerPartie(){
+    public void playParty(){
         this.close();
     }
 
-    public TextField getTailleDuTableau() {
-        return tailleDuTableau;
+    public TextField getsizeTab() {
+        return this.sizeTab;
     }
 
-    public TextField getNombreDeMurs() {
-        return nombreDeMurs;
+    public TextField getNbWall() {
+        return this.nbWall;
     }
 
-    public TextField getNomMonstre() {
-        return nomMonstre;
+    public TextField getNameMonster() {
+        return this.nameMonster;
     }
 
-    public TextField getNomChasseur() {
-        return nomChasseur;
+    public TextField getNameHunter() {
+        return this.nameHunter;
     }
 }

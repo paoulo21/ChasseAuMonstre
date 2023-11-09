@@ -17,7 +17,6 @@ public class Coordinate implements ICoordinate,Comparable<Coordinate>,Serializab
      * La coordonnée X
      */
     private int x;
-    
 
     /**
      * La coordonnée Y
