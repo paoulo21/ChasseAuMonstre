@@ -3,8 +3,6 @@ package main.javafx;
 import javafx.application.Application;
 import javafx.stage.Stage;
 import main.java.Game;
-import main.java.Hunter;
-import main.java.Monster;
 
 /**
  * <p>La class permet de jouer au jeu</p>
