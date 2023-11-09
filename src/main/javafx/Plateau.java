@@ -46,7 +46,7 @@ public class Plateau extends Application implements Observer {
         this.tailleX = game.getSizeX();
         this.tailleY = game.getSizeY();
         this.jeuTreeMap = game.getjeuTreeMap();
-        game.initializeBoard(tailleX,tailleY);
+        game.initializeBoard();
         this.game = game;
     }
     /**
@@ -65,7 +65,7 @@ public class Plateau extends Application implements Observer {
     public Plateau() {
         this(TAILLE_DEFAUT,TAILLE_DEFAUT);
         Game g = new Game();
-        g.initializeBoard(tailleX,tailleY);
+        g.initializeBoard();
         this.jeuTreeMap = g.getjeuTreeMap();
     }
     /**
