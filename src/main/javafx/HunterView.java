@@ -33,7 +33,10 @@ public class HunterView extends PlateauStage implements Observer {
         super(game);
         decouvert = new ArrayList<>();
         initializePlateau();
-        this.setOnShown(e -> hasshot = false);
+        this.setOnShown(e -> {
+            hasshot = false;
+            buttonChangeTurn.setVisible(false);
+        });
     }
     /**
      * Fonction gérant le clic sur une case de la grille

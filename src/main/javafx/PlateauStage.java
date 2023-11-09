@@ -42,7 +42,7 @@ public class PlateauStage extends Stage implements Observer {
         this.tailleX = game.getSizeX();
         this.tailleY = game.getSizeY();
         this.jeuTreeMap = game.getjeuTreeMap();
-        game.initializeBoard(tailleX,tailleY);
+        game.initializeBoard();
         this.game = game;
         this.initializePlateau();
     }
@@ -62,7 +62,7 @@ public class PlateauStage extends Stage implements Observer {
     public PlateauStage() {
         this(TAILLE_DEFAUT,TAILLE_DEFAUT);
         Game g = new Game();
-        g.initializeBoard(tailleX,tailleY);
+        g.initializeBoard();
         this.jeuTreeMap = g.getjeuTreeMap();
     }
     /**

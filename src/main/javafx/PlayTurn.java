@@ -1,6 +1,8 @@
 package main.javafx;
 
 import javafx.application.Application;
+import javafx.geometry.HPos;
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -19,6 +21,7 @@ public class PlayTurn extends Application implements Observer{
     HunterView hv;
     MonsterView mv;
     boolean hunterView = true;
+    Menu menu;
 
     @Override
     public void start(Stage stage) {
@@ -57,7 +60,8 @@ public class PlayTurn extends Application implements Observer{
         modalStage.initStyle(StageStyle.UTILITY);
 
         VBox modalLayout = new VBox(20);
-        Scene modalScene = new Scene(modalLayout, 300, 150);
+        modalLayout.setAlignment(Pos.CENTER);
+        Scene modalScene = new Scene(modalLayout, 150, 70);
         Label modalLabel = new Label("Passer au tour suivant");
         Button okButton = new Button("OK");
 

@@ -28,6 +28,8 @@ public class Play extends Application{
         mv = new MonsterView(g);
         g.attach(hv);
         g.attach(mv);
+        hv.show();
+        mv.show();
     }
 
 

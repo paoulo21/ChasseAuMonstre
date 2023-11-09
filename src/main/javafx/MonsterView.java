@@ -33,7 +33,10 @@ public class MonsterView extends PlateauStage {
         this.monsterRow = game.getMonsterCoordinate().getRow();
         initializePlateau();
         initializeMonster();
-        this.setOnShown(e -> hasMovedTest = false);
+        this.setOnShown(e -> {
+            hasMovedTest = false;
+            buttonChangeTurn.setVisible(false);
+        });
         
     }
     /**
