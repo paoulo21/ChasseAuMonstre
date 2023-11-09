@@ -52,15 +52,7 @@ public class MonsterView extends PlateauStage {
     }
 
 
-    public void initializeMonsterView(){
-        this.monsterRow = super.game.getMonsterCoordinate().getRow();
-        this.monsterCol = super.game.getMonsterCoordinate().getCol();
-        afficherMonstre();
-        afficherWallsEnGris();
-        resetDistantGreenCells(this.monsterRow,this.monsterCol,0);
-        affciherSortie();
-        
-    }
+
 
     public void afficherMonstre(){
 
@@ -112,6 +104,17 @@ public class MonsterView extends PlateauStage {
         Coordinate clickedCoordinate = new Coordinate(row, col); 
         Cell clickedCell = gameTreeMap.get(clickedCoordinate);
         moveMonster(row, col);
+    }
+
+
+        public void initializeMonsterView(){
+        this.monsterRow = super.game.getMonsterCoordinate().getRow();
+        this.monsterCol = super.game.getMonsterCoordinate().getCol();
+        afficherMonstre();
+        afficherWallsEnGris();
+        //resetDistantGreenCells(this.monsterRow,this.monsterCol,0);
+        affciherSortie();
+        
     }
 
 }
