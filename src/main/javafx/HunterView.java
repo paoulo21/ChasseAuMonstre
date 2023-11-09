@@ -1,6 +1,5 @@
 package main.javafx;
 
-import javafx.stage.Stage;
 import main.java.*;
 
 import java.util.ArrayList;
@@ -12,10 +11,11 @@ import java.util.List;
  * @author Illies DOUHAB
  * @author Paul-Louis GOMIS
  */
-public class HunterView extends Plateau implements Observer {
+public class HunterView extends PlateauStage implements Observer {
 
     private boolean hasshot = false;
     List<Coordinate> decouvert;
+
 
     /**
      * Constructeur par défaut
@@ -33,6 +33,7 @@ public class HunterView extends Plateau implements Observer {
         super(game);
         decouvert = new ArrayList<>();
         initializePlateau();
+        this.setOnShown(e -> hasshot = false);
     }
     /**
      * Fonction gérant le clic sur une case de la grille
@@ -41,15 +42,15 @@ public class HunterView extends Plateau implements Observer {
      */
     @Override
     protected void handleCellClick(int row, int col) {
-        if (super.game.getIsTurnHunter()) {
+        if (super.game.getIsTurnHunter() && !hasshot) {
             Coordinate clickedCoordinate = new Coordinate(row , col);
             Cell clickedCell = jeuTreeMap.get(clickedCoordinate);
 
             if (clickedCell != null ) {
                 afficheCase(row,col);
-                //decouvert.add(new Coordinate(row,col));
+                decouvert.add(new Coordinate(row,col));
                 hasshot = true;
-                super.game.notifyMonsterMove();
+                buttonChangeTurn.setVisible(true);
             } else {
                 System.out.println("Déplacement impossible : la case est null");
             }
@@ -58,12 +59,4 @@ public class HunterView extends Plateau implements Observer {
         }
     }
 
-    /*@Override
-    public void start(Stage primaryStage) {
-        initializePlateau();
-    }
-
-    public static void main(String[] args) {
-        launch(args);
-    }*/
 }

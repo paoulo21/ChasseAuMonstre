@@ -3,7 +3,6 @@ package main.javafx;
 import main.java.*;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
 import javafx.scene.control.Alert;
-import javafx.scene.control.Alert.AlertType;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
@@ -14,10 +13,11 @@ import javafx.stage.Stage;
  * @author Illies DOUHAB
  * @author Paul-Louis GOMIS
  */
-public class MonsterView extends Plateau {
+public class MonsterView extends PlateauStage {
     private int monsterRow;
     private int monsterCol;
     private boolean hasMoved = true;
+    private boolean hasMovedTest = false;
     private boolean monsterPopupBloquant = false;
     private Alert monsterPopup;
     private Stage monsterPopupStage; 
@@ -33,6 +33,7 @@ public class MonsterView extends Plateau {
         this.monsterRow = game.getMonsterCoordinate().getRow();
         initializePlateau();
         initializeMonster();
+        this.setOnShown(e -> hasMovedTest = false);
         
     }
     /**
@@ -81,7 +82,7 @@ public class MonsterView extends Plateau {
     }
 
     private void moveMonster(int toRow, int toCol) {
-        if ( ! super.game.getIsTurnHunter()) {
+        if ( ! super.game.getIsTurnHunter() && !hasMovedTest) {
             if (isGreenCell(toRow, toCol)) {
                 resetDistantGreenCells(toRow, toCol, 1);
         
@@ -102,7 +103,8 @@ public class MonsterView extends Plateau {
                 afficherWallsEnGris(); 
                 affciherSortie();
                 System.out.println(getColor(toRow, toCol));
-                super.game.notifyMonsterMove();
+                buttonChangeTurn.setVisible(true);
+                hasMovedTest = true;
             } else {
                 System.out.println("Déplacement impossible : la case n'est pas verte.");
                 System.out.println(super.jeuTreeMap.get(new Coordinate(toRow,toCol)));
@@ -188,22 +190,4 @@ public class MonsterView extends Plateau {
             System.out.println(super.jeuTreeMap.get(new Coordinate(row,col)));
         }
     }
-
-
-    
-
-    /*@Override
-    public void start(Stage primaryStage) {
-        initializePlateau();
-        initializeMonster();
-    }
-
-    @Override
-    public void update(Subject subj) {
-
-    }
-
-    public static void main(String[] args) {
-        launch(args);
-    }*/
 }

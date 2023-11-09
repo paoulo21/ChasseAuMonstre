@@ -100,7 +100,6 @@ public class Plateau extends Application implements Observer {
 
         for (int ligne = 0; ligne < x ; ligne++) {
             for (int colonne = 0; colonne < y ; colonne++) {
-
                 createRectangle(grid, tailleRec, ligne, colonne);
             }
         }
@@ -172,10 +171,8 @@ public class Plateau extends Application implements Observer {
      */
     protected void afficheCase(int row, int col){
         for (int i = 0; i < grid.getChildren().size(); i++) {
-            if (GridPane.getRowIndex(grid.getChildren().get(i)) == row && GridPane.getColumnIndex(grid.getChildren().get(i)) == col) {
-                if (grid.getChildren().get(i) instanceof StackPane stackPane) {
-                    ((Text)stackPane.getChildren().get(1)).setText(jeuTreeMap.get(new Coordinate(row,col)).toString());
-                }
+            if (GridPane.getRowIndex(grid.getChildren().get(i)) == row && GridPane.getColumnIndex(grid.getChildren().get(i)) == col && grid.getChildren().get(i) instanceof StackPane stackPane) {
+            	((Text)stackPane.getChildren().get(1)).setText(jeuTreeMap.get(new Coordinate(row,col)).toString());
             }
         }
     }
@@ -234,12 +231,6 @@ public class Plateau extends Application implements Observer {
         Stage popupStage = (Stage) alert.getDialogPane().getScene().getWindow();
         alert.showAndWait();
     }
-    
-
-
-    /*public static void main(String[] args) {
-        launch(args);
-    }*/
 
     @Override
     public void start(Stage arg0) throws Exception {
