@@ -12,6 +12,7 @@ Contacts :
 
 # Hocine CHEBOUT #
 * Création du fichier suivi.md
+* Ajout des condtions de victoire
 * Ajout et modification de la javadoc
 * Mise a jour du Readme.md
 * ajout de test
