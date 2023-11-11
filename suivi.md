@@ -18,3 +18,8 @@ Contacts :
 * Résolution du probleme "code en franglais"
 * Optimization du code
 * re-écrécriture du rapport d'analyse pour envoi
+
+# Illies DOUHAB #
+* Correction du franglais MonsterView 
+* Optimisation de la vue du monstre 
+* separation de la vue et model (mouvement du monstre)
