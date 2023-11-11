@@ -251,9 +251,32 @@ public class Game extends Subject{
     }
 
 
-    /*public boolean isWinHunter(){
-        return this.getCoordinateCellInfo(CellInfo.MONSTER).equals(CellInfo.EXIT);
-    }*/
+    /**
+     * @return si le chasseur à gagné
+     */
+    public boolean isWinHunter(){
+        return this.hunter.getCoordinate(this.hunter.size() - 1).equals(this.monster.getCoordinate(this.monster.size() - 1));
+    }
+
+    /**
+     * @return si la partie est finie
+     */
+    public boolean isFinish(){
+        return this.isWinHunter() || this.isWinMonster();
+    }
+
+    /**
+     * @return le nom de celui qui à gagné
+     */
+    public String finishGame(){
+        String win = " a gagné !";
+        if(isWinMonster()){
+            win = this.monster.toString() + win;
+        }else if(isWinHunter()){
+            win = this.hunter.toString() + win;
+        }
+        return win;
+    }
 
     /**
      * <p>La méthode qui permet de jouer le monstre</p>
