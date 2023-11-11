@@ -119,8 +119,14 @@ public class Monster extends Player{
         return this.isPass(new Coordinate(nbRows, nbCols));
     }
 
+    /**
+     * @return une chaine de caractère contenant le nom du monstre et le nom de sa classe
+     * @see Player#getName()
+     * @see Class#getName()
+     */
+    @Override
     public String toString(){
-        return this.getName() + " : the monster";
+        return super.toString() + " the " + this.getClass().getSimpleName();
     }
 
     /**
