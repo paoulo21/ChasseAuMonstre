@@ -59,6 +59,10 @@ public class Hunter extends Player {
         return this.hunterStrategy;
     }
 
+    public int size(){
+        return this.hunter.size();
+    }
+
     /**
      * @param index L'index de la case tirée par le chasseur
      * @return La coordonnée de la case tirée par le chasseur à l'index donné en paramètre
