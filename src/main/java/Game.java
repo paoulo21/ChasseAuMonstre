@@ -343,7 +343,7 @@ public class Game extends Subject{
     public boolean moveMonster(int toRow, int toCol) {
         if(!getIsTurnHunter()){
             if(isMoveValid(toRow, toCol)){
-                this.monster.addCoordinate(toCol, toRow);
+                this.monster.addCoordinate(toRow, toCol);
                 this.gameTreeMap.replace(this.monster.getCoordinate(this.monster.getMonsterList().size()), new Cell('M', new CellEvent(new Coordinate(toRow,toCol), CellInfo.MONSTER)));
                 this.gameTreeMap.replace(this.monster.getCoordinate(this.monster.getMonsterList().size()-1), new Cell('E', new CellEvent(new Coordinate(toRow,toCol), CellInfo.EMPTY)));
                 return true;
