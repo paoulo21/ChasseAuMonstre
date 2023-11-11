@@ -51,20 +51,17 @@ public class MonsterView extends PlateauStage {
         initializeMonsterView();
     }
 
-
-
-
-    public void afficherMonstre(){
-
+    public void displayMonster(){
         setRecColor(monsterRow, monsterCol, Color.RED);
     }
 
-    public void afficherWallsEnGris(){
+    
+    
+    public void displayWall(){
         for (int row = 0; row < getSizeX(); row++) {
             for (int col = 0; col < getSizeY(); col++) {
                 Coordinate coordinate = new Coordinate(row, col);
                 Cell cell = gameTreeMap.get(coordinate);
-
                 if (cell != null && cell.getInfoCell() == CellInfo.WALL) {
                     super.setRecColor(row, col, Color.GRAY);
                 }
@@ -72,11 +69,10 @@ public class MonsterView extends PlateauStage {
         }
     }
 
-    private void affciherSortie(){
+    private void displayExit(){
         Coordinate c = new Coordinate(super.game.getCoordinateCellInfo(CellInfo.EXIT).getRow(),super.game.getCoordinateCellInfo(CellInfo.EXIT).getCol());
         super.setRecColor(c.getRow(),c.getCol(),Color.BLUE);
     }
-
 
 
     private void generateGreenCell(){
@@ -91,34 +87,24 @@ public class MonsterView extends PlateauStage {
         }
     }
 
-    private void removeGreenCell(){
-        Coordinate[] listCoo  = super.game.generatePossibleToMove();
-        for (Coordinate coordinate : listCoo) {
-            int adjRow = coordinate.getRow();
-            int adjCol = coordinate.getCol();
-            if (super.game.getCell(adjRow, adjCol) !=null &&  super.game.getCell(adjRow, adjCol).getInfoCell() == CellInfo.EMPTY) {
-                super.setRecColor(adjRow, adjCol, Color.WHITE);
-                System.out.println("je met en blanc !!!");
-            }
-        }
-    }
 
     public void moveMonster(int toRow,int toCol){
         if (!super.game.getIsTurnHunter() && !hasMoved) {
             if (super.game.moveMonster(toRow, toCol)) {
-                removeGreenCell();
                 setRecColor(this.monsterRow, this.monsterCol, Color.WHITE);
                 this.hasMoved = true;
-                buttonChangeTurn.setVisible(true);  
                 this.monsterRow = toRow;
                 this.monsterCol = toCol;
+                initializePlateau();
                 initializeMonsterView();
+                buttonChangeTurn.setVisible(true); 
             }
 
         }else{
             showPopup("C'est pas ton tour !!! ");
         }
     }
+
 
     @Override
     protected void handleCellClick(int row, int col) {
@@ -127,16 +113,53 @@ public class MonsterView extends PlateauStage {
         moveMonster(row, col);
     }
 
-
     public void initializeMonsterView(){
-        
         this.monsterRow = super.game.getMonsterCoordinate().getRow();
         this.monsterCol = super.game.getMonsterCoordinate().getCol();
-        afficherMonstre();
-        afficherWallsEnGris();
+        displayMonster();
+        displayWall();
         generateGreenCell();
-        affciherSortie();
-        
+        displayExit();
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+    
+
+
+
+
+
+ 
 
 }
