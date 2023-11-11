@@ -59,6 +59,10 @@ public class Hunter extends Player {
         return this.hunterStrategy;
     }
 
+    /**
+     * Permet de connaitre la taille de la liste des coordonnées tirées par le chasseur
+     * @return La taille de la liste des coordonnées tirées par le chasseur
+     */
     public int size(){
         return this.hunter.size();
     }

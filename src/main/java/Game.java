@@ -19,14 +19,17 @@ public class Game extends Subject{
 
     /**
      * Le plateau de jeu
+     * @see TreeMap
      */
     protected TreeMap<Coordinate, Cell> gameTreeMap = new TreeMap<>();
     /**
      * Le monstre
+     * @see Monster
      */
     private Monster monster;
     /**
      * Le chasseur
+     * @see Hunter
      */
     private Hunter hunter;
     /**
@@ -222,7 +225,7 @@ public class Game extends Subject{
      * @return la coordonnée du monstre
      */
     public Coordinate getMonsterCoordinate(){
-        return monster.getCoordinate(monster.getMonsterList().size());
+        return this.monster.getCoordinate(this.monster.getMonsterList().size());
         //throw new IllegalArgumentException("Le monstre n'est pas sur le plateau");
     }
 
@@ -331,6 +334,10 @@ public class Game extends Subject{
         }
     }
 
+    /**
+     * <p>La méthode qui permet de générer les coordonnées possibles pour le monstre</p>
+     * @return la liste des coordonnées possibles pour le monstre
+     */
     public Coordinate[] generatePossibleToMove(){
         int monsterRow = this.monster.getMonsterList().get(this.monster.size() - 1).getRow();
         int monsterCol = this.monster.getMonsterList().get(this.monster.size() - 1).getCol();

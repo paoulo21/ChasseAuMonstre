@@ -6,7 +6,7 @@ import fr.univlille.iutinfo.cam.player.perception.ICellEvent;
 import fr.univlille.iutinfo.cam.player.perception.ICoordinate;
 
 /**
- * <p>La classe qui initialise une evenement de cellule.</p>
+ * <p>La classe qui initialise un evenement de cellule.</p>
  * La classe Cell permet de créer un evenement sur la cellule.
  * @author <a href="mailto:hocine.chebout.etu@univ-lille.fr">Hocine CHEBOUT</a>
  * @author <a href="mailto:manel.boumansour.etu@univ-lille.fr">Manel BOUMANSOUR</a>
@@ -48,6 +48,7 @@ public class CellEvent implements ICellEvent, Serializable{
      * Constructeur de la classe CellEvent (partiellement défini)
      * @param coordinate la coordonnée de la case
      * @param cellinfo l'information de la case
+     * @see CellEvent#CellEvent(Coordinate, CellInfo, int)
      */
     public CellEvent(Coordinate coordinate, CellInfo cellinfo){
         this(coordinate, cellinfo, DEFAULT_TURN);
@@ -62,6 +63,7 @@ public class CellEvent implements ICellEvent, Serializable{
     
     /**
      * @return le statut de la case
+     * @see CellInfo
      */
     public CellInfo getState(){
         return this.cellinfo;
@@ -69,6 +71,7 @@ public class CellEvent implements ICellEvent, Serializable{
 
     /**
      * @return la coordonnée de la case
+     * @see ICoordinate
      */
     public ICoordinate getCoord(){
         return this.coordinate;
@@ -77,13 +80,14 @@ public class CellEvent implements ICellEvent, Serializable{
     /**
      * Permet de modifier le type de la cellule
      * @param infoCell l'information de la cellule a modifier par celle actuelle
+     * @see CellInfo
      */
     public void setInfo(CellInfo infoCell) {
         this.cellinfo = infoCell;
     }
 
     /**
-     * permet de modifier le tour oû la cellule à été decouverte
+     * Permet de modifier le tour oû la cellule à été decouverte
      * @param turn le tour a modifier par celui actuel
      * @throws IllegalArgumentException si le tour donné est pas valide
      */
@@ -95,7 +99,7 @@ public class CellEvent implements ICellEvent, Serializable{
     }
 
     /**
-     * permet de savoir si c'est la case où se trouve le monstre
+     * Permet de savoir si c'est la case où se trouve le monstre
      * @return True si la monstre est présent, false sinon
      */
     public boolean isMonster(){
@@ -103,7 +107,7 @@ public class CellEvent implements ICellEvent, Serializable{
     }
 
     /**
-     * permet de savoir si cette case est un mur
+     * Permet de savoir si cette case est un mur
      * @return True si c'est un mur, false sinon
      */
     public boolean isWall(){
@@ -111,7 +115,7 @@ public class CellEvent implements ICellEvent, Serializable{
     }
 
     /**
-     * permet de savoir si cette case est vide
+     * Permet de savoir si cette case est vide
      * @return True si elle est vide, false sinon
      */
     public boolean isEmpty(){
@@ -119,7 +123,7 @@ public class CellEvent implements ICellEvent, Serializable{
     }
 
     /**
-     * permet de savoir si cette case est la sortie
+     * Permet de savoir si cette case est la sortie
      * @return True si c'est la sortie, false sinon
      */
     public boolean isExit(){

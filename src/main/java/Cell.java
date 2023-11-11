@@ -39,6 +39,7 @@ public class Cell implements Serializable {
     }
 
     /**
+     * <p>Permet la ICoodinate de la cellule</p>
      * @return la coordonnée de la cellule
      * @see ICoordinate
      */
@@ -113,7 +114,7 @@ public class Cell implements Serializable {
     }
 
     /**
-     * permet de modifier le tour oû la cellule à été decouverte
+     * Permet de modifier le tour oû la cellule à été decouverte
      * @param turn le tour a modifier par celui actuel
      * @throws IllegalArgumentException si le tour donné est pas valide
      */
@@ -126,7 +127,7 @@ public class Cell implements Serializable {
     }
 
     /**
-     * permet de savoir si la case a été découverte ou non
+     * Permet de savoir si la case a été découverte ou non
      * @return True si la cellule a été tiré, false sinon
      */
     public boolean isShoot(){
@@ -134,7 +135,7 @@ public class Cell implements Serializable {
     }
 
     /**
-     * permet de savoir si c'est la case où se trouve le monstre
+     * Permet de savoir si c'est la case où se trouve le monstre
      * @return True si la monstre est présent, false sinon
      */
     public boolean isMonster(){
@@ -142,7 +143,7 @@ public class Cell implements Serializable {
     }
 
     /**
-     * permet de savoir si cette case est un mur
+     * Permet de savoir si cette case est un mur
      * @return True si c'est un mur, false sinon
      */
     public boolean isWall(){
@@ -150,7 +151,7 @@ public class Cell implements Serializable {
     }
 
     /**
-     * permet de savoir si cette case est vide
+     * <p>Permet de savoir si cette case est vide</p>
      * @return True si elle est vide, false sinon
      */
     public boolean isEmpty(){
@@ -158,8 +159,8 @@ public class Cell implements Serializable {
     }
 
     /**
-     * permet de savoir si cette case est la sortie
-     * @return True si c'est la sortie, false sinon
+     * <p>Permet de savoir si cette case est la sortie</p>
+     * @return True si c'est la sortie, False sinon.
      */
     public boolean isExit(){
         return this.ce.isExit();
