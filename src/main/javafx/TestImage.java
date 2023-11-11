@@ -1,57 +1,41 @@
 package main.javafx;
+
 import javafx.application.Application;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
+
+import java.io.File;
 
 public class TestImage extends Application {
 
     @Override
     public void start(Stage primaryStage) {
-        primaryStage.setTitle("Image Viewer with URL");
+        // Utilisation du chemin absolu pour charger l'image
+        String imagePath = "/media/illies/SD/Cours/SAE/G4_SAE3A/src/main/resources/herbe.png"; // Remplacez par le chemin absolu de votre image
+        File imageFile = new File(imagePath);
+        
+        if (imageFile.exists()) {
+            Image image = new Image(imageFile.toURI().toString());
 
-        // Créer un champ de texte pour l'URL
-        TextField urlTextField = new TextField();
-        urlTextField.setPromptText("src/main/resources/herbe.png");
+            // Création d'une vue d'image
+            ImageView imageView = new ImageView(image);
 
-        // Créer un bouton pour afficher l'image
-        Button showImageButton = new Button("Afficher l'image");
-        ImageView imageView = new ImageView();
+            // Création d'une mise en page et ajout de l'image
+            StackPane root = new StackPane();
+            root.getChildren().add(imageView);
 
-        showImageButton.setOnAction(e -> {
-            String imageUrl = urlTextField.getText();
-            if (!imageUrl.isEmpty()) {
-                openImageFromURL(imageUrl, imageView);
-            }
-        });
+            // Création de la scène
+            Scene scene = new Scene(root, 400, 400);
 
-        // Créer une mise en page VBox
-        VBox vbox = new VBox(10); // espacement vertical de 10 pixels
-        vbox.getChildren().addAll(urlTextField, showImageButton, imageView);
-
-        // Créer une scène avec la VBox
-        Scene scene = new Scene(vbox, 400, 300);
-
-        // Définir la scène et afficher la fenêtre
-        primaryStage.setScene(scene);
-        primaryStage.show();
-    }
-
-    // Fonction qui ouvre l'image à partir de l'URL
-    private void openImageFromURL(String imageUrl, ImageView imageView) {
-        try {
-            System.out.println("Tentative de chargement de l'image depuis : " + imageUrl);
-            // Spécifiez l'URL de l'image ici
-            Image image = new Image(imageUrl);
-            imageView.setImage(image);
-            System.out.println("Image chargée avec succès !");
-        } catch (Exception e) {
-            System.out.println("Erreur lors du chargement de l'image : " + e.getMessage());
-            e.printStackTrace(); // Affichez la trace complète de l'erreur
+            // Configuration de la scène et affichage de la fenêtre
+            primaryStage.setTitle("Affichage d'une image en JavaFX");
+            primaryStage.setScene(scene);
+            primaryStage.show();
+        } else {
+            System.err.println("L'image n'a pas pu être trouvée : " + imagePath);
         }
     }
 
