@@ -59,7 +59,7 @@ public class PlayTurn extends Application implements Observer{
         VBox modalLayout = new VBox(20);
         modalLayout.setAlignment(Pos.CENTER);
         Scene modalScene = new Scene(modalLayout, 150, 70);
-        Label modalLabel = new Label("C'est au tour du " + (!hunterView ? "chasseur" : "monstre") + " !");
+        Label modalLabel = new Label("Au " + (!hunterView ? "chasseur" : "monstre") + " de jouer !");
         Button okButton = new Button("OK");
 
         okButton.setOnAction(event -> {
