@@ -23,7 +23,7 @@ public class HunterView extends PlateauStage implements Observer {
     public HunterView() {
         super();
         this.discover = new ArrayList<>();
-        initializePlateau();
+        initializePlateau("Hunter");
     }
     /**
      * Constructeur avec un parametre Game
@@ -32,7 +32,7 @@ public class HunterView extends PlateauStage implements Observer {
     public HunterView(Game game){
         super(game);
         this.discover = new ArrayList<>();
-        initializePlateau();
+        initializePlateau("Hunter");
         this.setOnShown(e -> {
             hasshot = false;
             buttonChangeTurn.setVisible(false);

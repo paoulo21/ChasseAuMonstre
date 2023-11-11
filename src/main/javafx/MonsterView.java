@@ -20,7 +20,7 @@ public class MonsterView extends PlateauStage {
         super(game);
         this.monsterCol = game.getMonsterCoordinate().getCol();
         this.monsterRow = game.getMonsterCoordinate().getRow();
-        initializePlateau();
+        initializePlateau("Monster");
         initializeMonsterView();
         this.setOnShown(e -> {
             hasMoved = false;
@@ -36,7 +36,7 @@ public class MonsterView extends PlateauStage {
     public MonsterView(int monsterRow, int monsterCol) {
         this.monsterCol = monsterCol;
         this.monsterRow = monsterRow;
-        initializePlateau();
+        initializePlateau("Monster");
         initializeMonsterView();
     }
     /**
@@ -47,7 +47,7 @@ public class MonsterView extends PlateauStage {
         this.monsterRow = super.game.getMonsterCoordinate().getRow();
         this.monsterCol = super.game.getMonsterCoordinate().getCol();
 
-        initializePlateau();
+        initializePlateau("Monster");
         initializeMonsterView();
     }
 
@@ -56,7 +56,7 @@ public class MonsterView extends PlateauStage {
     }
 
     
-    
+
     public void displayWall(){
         for (int row = 0; row < getSizeX(); row++) {
             for (int col = 0; col < getSizeY(); col++) {
@@ -88,14 +88,26 @@ public class MonsterView extends PlateauStage {
     }
 
 
-    public void moveMonster(int toRow,int toCol){
+
+
+    public void initializeMonsterView(){
+        this.monsterRow = super.game.getMonsterCoordinate().getRow();
+        this.monsterCol = super.game.getMonsterCoordinate().getCol();
+        displayMonster();
+        displayWall();
+        generateGreenCell();
+        displayExit();
+    }
+
+
+        public void moveMonster(int toRow,int toCol){
         if (!super.game.getIsTurnHunter() && !hasMoved) {
             if (super.game.moveMonster(toRow, toCol)) {
                 setRecColor(this.monsterRow, this.monsterCol, Color.WHITE);
                 this.hasMoved = true;
                 this.monsterRow = toRow;
                 this.monsterCol = toCol;
-                initializePlateau();
+                initializePlateau("Monster");
                 initializeMonsterView();
                 buttonChangeTurn.setVisible(true); 
             }
@@ -112,53 +124,6 @@ public class MonsterView extends PlateauStage {
         Cell clickedCell = gameTreeMap.get(clickedCoordinate);
         moveMonster(row, col);
     }
-
-    public void initializeMonsterView(){
-        this.monsterRow = super.game.getMonsterCoordinate().getRow();
-        this.monsterCol = super.game.getMonsterCoordinate().getCol();
-        displayMonster();
-        displayWall();
-        generateGreenCell();
-        displayExit();
-    }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    
-
-
-
-
-
-
-
-
-
-
- 
-
-
-    
-
-
-
-
 
  
 

@@ -44,7 +44,7 @@ public class PlateauStage extends Stage implements Observer {
         this.gameTreeMap = game.getGameTreeMap();
         this.game = game;
         this.game.initializeBoard();
-        this.initializePlateau();
+        this.initializePlateau("Plateau");
     }
     /**
      * Constructeur avec des parametres de size du plateau
@@ -68,7 +68,7 @@ public class PlateauStage extends Stage implements Observer {
     /**
      * Fonction instanciant la grille de jeu affichant la fenetre
      */
-    public void initializePlateau() {
+    public void initializePlateau(String name) {
         grid = createGrid(sizeX,sizeY);
         buttonChangeTurn = new Button("Finir son tour");
         buttonChangeTurn.setOnAction(event -> game.notifyMonsterMove()); // Gestionnaire d'événements pour le bouton
@@ -77,6 +77,7 @@ public class PlateauStage extends Stage implements Observer {
         // Crée la scène
         Scene scene = new Scene(buttonBox);
         this.setScene(scene);
+        super.setTitle(name);
     }
     /**
      * Fonction créant la grille de jeu a la taille demandé

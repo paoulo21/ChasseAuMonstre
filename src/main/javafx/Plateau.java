@@ -71,13 +71,13 @@ public class Plateau extends Application implements Observer {
     /**
      * Fonction instanciant la grille de jeu affichant la fenetre
      */
-    public void initializePlateau() {
+    public void initializePlateau(String name ) {
         grid = createGrid(tailleX,tailleY);
         // Crée la scène
         Scene scene = new Scene(grid);
         Stage primaryStage = new Stage();
         primaryStage.setScene(scene);
-        primaryStage.setTitle("Plateau de jeu");
+        primaryStage.setTitle(name);
 
         // Agrandir la fenêtre en spécifiant une taille minimale
         primaryStage.setMinWidth(400); // Changer la largeur minimale
@@ -234,7 +234,7 @@ public class Plateau extends Application implements Observer {
 
     @Override
     public void start(Stage arg0) throws Exception {
-        initializePlateau();
+        initializePlateau("Plateau");
     }
 
     @Override
