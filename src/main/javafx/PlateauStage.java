@@ -162,10 +162,8 @@ public class PlateauStage extends Stage implements Observer {
      */
     protected void showCase(int row, int col){
         for (int i = 0; i < grid.getChildren().size(); i++) {
-            if (GridPane.getRowIndex(grid.getChildren().get(i)) == row && GridPane.getColumnIndex(grid.getChildren().get(i)) == col) {
-                if (grid.getChildren().get(i) instanceof StackPane stackPane) {
-                    ((Text)stackPane.getChildren().get(1)).setText(gameTreeMap.get(new Coordinate(row,col)).toString());
-                }
+            if ((GridPane.getRowIndex(grid.getChildren().get(i)) == row && GridPane.getColumnIndex(grid.getChildren().get(i)) == col) && grid.getChildren().get(i) instanceof StackPane stackPane) {
+                ((Text)stackPane.getChildren().get(1)).setText(gameTreeMap.get(new Coordinate(row,col)).toString());
             }
         }
     }
