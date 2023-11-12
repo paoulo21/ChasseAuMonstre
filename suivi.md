@@ -26,3 +26,8 @@ Contacts :
 * Correction du franglais MonsterView 
 * Optimisation de la vue du monstre 
 * separation de la vue et model (mouvement du monstre)
+
+# Manel BOUMANSOUR #
+*Optimisation de la classe Game
+* separation de la vue et model (mouvement du monstre)
+
