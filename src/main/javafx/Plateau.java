@@ -72,9 +72,9 @@ public class Plateau extends Application implements Observer {
      * Fonction instanciant la grille de jeu affichant la fenetre
      */
     public void initializePlateau(String name ) {
-        grid = createGrid(tailleX,tailleY);
+        this.grid = createGrid(tailleX,tailleY);
         // Crée la scène
-        Scene scene = new Scene(grid);
+        Scene scene = new Scene(this.grid);
         Stage primaryStage = new Stage();
         primaryStage.setScene(scene);
         primaryStage.setTitle(name);
@@ -93,17 +93,17 @@ public class Plateau extends Application implements Observer {
      * @param  y
      */
     private GridPane createGrid(int x,int y) {
-        grid = new GridPane();
-        grid.setHgap(0);
-        grid.setVgap(0);
+        this.grid = new GridPane();
+        this.grid.setHgap(0);
+        this.grid.setVgap(0);
         double tailleRec = 700.0 / x;
 
         for (int ligne = 0; ligne < x ; ligne++) {
             for (int colonne = 0; colonne < y ; colonne++) {
-                createRectangle(grid, tailleRec, ligne, colonne);
+                createRectangle(this.grid, tailleRec, ligne, colonne);
             }
         }
-        return grid;
+        return this.grid;
     }
     /**
      * Fonction créant un rectangle a la taille et l'emplacement demandé
@@ -122,7 +122,7 @@ public class Plateau extends Application implements Observer {
         
         StackPane sp = new StackPane();
         sp.getChildren().addAll(rectangle, new Text());
-        grid.add(sp, col, row);
+        this.grid.add(sp, col, row);
     
         sp.setOnMouseClicked(e -> {
             handleCellClick(row, col);
@@ -157,9 +157,9 @@ public class Plateau extends Application implements Observer {
      * @param newColor
      */
     protected void setRecColor(int row, int col, Color newColor) {
-        for (int i = 0; i < grid.getChildren().size(); i++) {
-            if (GridPane.getRowIndex(grid.getChildren().get(i)) == row && GridPane.getColumnIndex(grid.getChildren().get(i)) == col
-                    && grid.getChildren().get(i) instanceof StackPane stackPane) {
+        for (int i = 0; i < this.grid.getChildren().size(); i++) {
+            if (GridPane.getRowIndex(this.grid.getChildren().get(i)) == row && GridPane.getColumnIndex(this.grid.getChildren().get(i)) == col
+                    && this.grid.getChildren().get(i) instanceof StackPane stackPane) {
                 ((Rectangle) stackPane.getChildren().get(0)).setFill(newColor);
             }
         }
@@ -170,8 +170,8 @@ public class Plateau extends Application implements Observer {
      * @param  col
      */
     protected void afficheCase(int row, int col){
-        for (int i = 0; i < grid.getChildren().size(); i++) {
-            if (GridPane.getRowIndex(grid.getChildren().get(i)) == row && GridPane.getColumnIndex(grid.getChildren().get(i)) == col && grid.getChildren().get(i) instanceof StackPane stackPane) {
+        for (int i = 0; i < this.grid.getChildren().size(); i++) {
+            if (GridPane.getRowIndex(this.grid.getChildren().get(i)) == row && GridPane.getColumnIndex(this.grid.getChildren().get(i)) == col && this.grid.getChildren().get(i) instanceof StackPane stackPane) {
             	((Text)stackPane.getChildren().get(1)).setText(gameTreeMap.get(new Coordinate(row,col)).toString());
             }
         }
@@ -182,7 +182,7 @@ public class Plateau extends Application implements Observer {
      * @param  col
      */
     public Color getColor(int row, int col) {
-        for (Node node : grid.getChildren()) {
+        for (Node node : this.grid.getChildren()) {
             if (GridPane.getRowIndex(node) == row && GridPane.getColumnIndex(node) == col && node instanceof StackPane stackPane) {
                 return (Color) ((Rectangle) stackPane.getChildren().get(0)).getFill();
             }
@@ -227,7 +227,7 @@ public class Plateau extends Application implements Observer {
         alert.setTitle("Information");
         alert.setHeaderText(null);
         alert.setContentText(message);
-        alert.initOwner(grid.getScene().getWindow()); // Assure que la fenêtre pop-up est liée à la scène principale
+        alert.initOwner(this.grid.getScene().getWindow()); // Assure que la fenêtre pop-up est liée à la scène principale
         Stage popupStage = (Stage) alert.getDialogPane().getScene().getWindow();
         alert.showAndWait();
     }
