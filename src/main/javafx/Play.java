@@ -12,20 +12,34 @@ import main.java.Game;
  * @author <a href="mailto:paullouis.gomis.etu@univ-lille.fr">Paul-Louis GOMIS</a>
  */
 public class Play extends Application{
-    GameBoard p;
-    Game g;
+    /**
+     * Le plateau de jeu
+     */
+    GameBoard gb;
+    /**
+     * Le jeu
+     */
+    Game game;
+    /**
+     * La vue du chasseur
+     */
     HunterView hv;
+    /**
+     * La vue du monstre
+     */
     MonsterView mv;
 
 
-
+    /**
+     * Fonction permettant de lancer le jeu
+     */
     @Override
     public void start(Stage arg0) throws Exception {
-        g = new Game(5);
-        hv = new HunterView(g);
-        mv = new MonsterView(g);
-        g.attach(hv);
-        g.attach(mv);
+        game = new Game(5);
+        hv = new HunterView(game);
+        mv = new MonsterView(game);
+        game.attach(hv);
+        game.attach(mv);
         hv.show();
         mv.show();
     }

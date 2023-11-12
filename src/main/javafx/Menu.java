@@ -11,17 +11,46 @@ import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
+/**
+ * <p>La classe qui initialise le menu du jeu.</p>
+ * @see Stage
+ * @author <a href="mailto:hocine.chebout.etu@univ-lille.fr">Hocine CHEBOUT</a>
+ * @author <a href="mailto:manel.boumansour.etu@univ-lille.fr">Manel BOUMANSOUR</a>
+ * @author <a href="mailto:illies.douhab.etu@univ-lille.fr">Illies DOUHAB</a>
+ * @author <a href="mailto:paullouis.gomis.etu@univ-lille.fr">Paul-Louis GOMIS</a>
+ */
 public class Menu extends Stage {
+    /**
+     * Bouton permettant de lancer la partie
+     */
     private Button play;
+    /**
+     * Champ de texte permettant de rentrer la taille du plateau
+     */
     private TextField sizeTab;
+    /**
+     * Champ de texte permettant de rentrer le nombre de mur
+     */
     private TextField nbWall;
+    /**
+     * Champ de texte permettant de rentrer le nom du joueur du monstre
+     */
     private TextField nameMonster;
+    /**
+     * Champ de texte permettant de rentrer le nom du joueur du chasseur
+     */
     private TextField nameHunter;
 
+    /**
+     *  <p>Constructeur par défaut du menu</p>
+     */
     public Menu() {
         initialize();
     }
 
+    /**
+     * initialise le menu
+     */
     public void initialize() {
         setTitle("CHASSE AU MONSTRE");
 

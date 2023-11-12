@@ -13,8 +13,14 @@ import java.util.List;
  */
 public class HunterView extends PlateauStage implements Observer {
 
+    /**
+     * Attribut permettant de savoir si le chasseur a tiré
+     */
     private boolean hasshot = false;
-    List<Coordinate> discover;
+    /**
+     * Attribut permettant de stocker les coordonnées des cases découvertes
+     */
+    private List<Coordinate> discover;
 
 
     /**
@@ -27,7 +33,7 @@ public class HunterView extends PlateauStage implements Observer {
     }
     /**
      * Constructeur avec un parametre Game
-     * @param game
+     * @param game le jeu
      */
     public HunterView(Game game){
         super(game);
@@ -40,8 +46,8 @@ public class HunterView extends PlateauStage implements Observer {
     }
     /**
      * Fonction gérant le clic sur une case de la grille
-     * @param row
-     * @param  col
+     * @param row la coordonnée de la ligne
+     * @param col la coordonnée de la colonne
      */
     @Override
     protected void handleCellClick(int row, int col) {

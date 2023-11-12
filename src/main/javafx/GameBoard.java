@@ -107,10 +107,10 @@ public class GameBoard extends Application implements Observer {
     }
     /**
      * Fonction créant un rectangle a la taille et l'emplacement demandé
-     * @param grid
-     * @param tailleRec
-     * @param col
-     * @param row
+     * @param grid la grille de jeu
+     * @param tailleRec la taille du rectangle souhaité
+     * @param col la colonne
+     * @param row la ligne
      */
     private void createRectangle(GridPane grid, double tailleRec, int row, int col) {
         Coordinate coordinate = new Coordinate(row , col);
@@ -131,17 +131,17 @@ public class GameBoard extends Application implements Observer {
 
     /**
      * Fonction gérant le clic sur une case de la grille
-     * @param row
-     * @param  col
+     * @param row la coordonnée de la ligne
+     * @param col la coordonnée de la colonne
      */
     protected void handleCellClick(int row, int col) {
         System.out.println("Clicked at row " + row + ", col " + col);
     }
     /**
      * Fonction modifiant le type d'une cell
-     * @param row
-     * @param col
-     * @param ci
+     * @param row la coordonnée de la ligne
+     * @param col la coordonnée de la colonne
+     * @param ci le type de la cell
      */
     protected void setRecValue(int row, int col, CellInfo ci) {
         Coordinate coordinate = new Coordinate(row, col);
@@ -152,9 +152,9 @@ public class GameBoard extends Application implements Observer {
     }
     /**
      * Fonction modifiant la couleur d'une cell selon son type
-     * @param row
-     * @param col
-     * @param newColor
+     * @param row la coordonnée de la ligne
+     * @param col la coordonnée de la colonne
+     * @param newColor la nouvelle couleur de la cell
      */
     protected void setRecColor(int row, int col, Color newColor) {
         for (int i = 0; i < this.grid.getChildren().size(); i++) {
@@ -166,8 +166,8 @@ public class GameBoard extends Application implements Observer {
     }
     /**
      * Fonction révelant le type d'une cell
-     * @param row
-     * @param  col
+     * @param row la coordonnée de la ligne
+     * @param col la coordonnée de la colonne
      */
     protected void afficheCase(int row, int col){
         for (int i = 0; i < this.grid.getChildren().size(); i++) {
@@ -178,8 +178,9 @@ public class GameBoard extends Application implements Observer {
     }
     /**
      * Fonction récupérant la couleur d'une cell
-     * @param row
-     * @param  col
+     * @param row la coordonnée de la ligne
+     * @param col la coordonnée de la colonne
+     * @return la couleur de la cell ou null si la cell n'existe pas
      */
     public Color getColor(int row, int col) {
         for (Node node : this.grid.getChildren()) {
@@ -191,8 +192,8 @@ public class GameBoard extends Application implements Observer {
     }
     /**
      * Fonction vérifiant si une cell est disponible (couleur verte)
-     * @param row
-     * @param  col
+     * @param row la coordonnée de la ligne
+     * @param col la coordonnée de la colonne
      */
     protected boolean isGreenCell(int row, int col) {
         Coordinate coordinate = new Coordinate(row, col);
@@ -205,7 +206,7 @@ public class GameBoard extends Application implements Observer {
      * @return taille taille X du Plateau
      */
     public int getTailleX() {
-        return tailleX;
+        return this.tailleX;
     }
 
     /**
@@ -213,12 +214,11 @@ public class GameBoard extends Application implements Observer {
      * @return taille taille Y du Plateau
      */
     public int getTailleY() {
-        return tailleY;
+        return this.tailleY;
     }
 
 
     /**
-     * 
      * affiche une parge Pop up
      * @param message les message qui va s'afficher sur la page
      */
