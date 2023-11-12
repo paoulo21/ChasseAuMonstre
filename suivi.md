@@ -19,6 +19,8 @@ Contacts :
 * Résolution du probleme "code en franglais"
 * Optimization du code
 * re-écrécriture du rapport d'analyse pour envoi
+* creation des images
+* ajout des images dans le jeu (vue du monstre)
 
 # Illies DOUHAB #
 * Correction du franglais MonsterView 
