@@ -131,6 +131,6 @@ public class CellEvent implements ICellEvent, Serializable{
     }
 
     public String toString(){
-        return this.cellinfo.toString().substring(0, 4);
+        return this.cellinfo.toString();
     }
 }

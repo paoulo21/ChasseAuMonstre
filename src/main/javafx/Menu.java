@@ -23,7 +23,7 @@ public class Menu extends Stage {
     }
 
     public void initialize() {
-        setTitle("Test JavaFX");
+        setTitle("CHASSE AU MONSTRE");
 
         AnchorPane root = new AnchorPane();
         root.setPrefSize(250, 800);
