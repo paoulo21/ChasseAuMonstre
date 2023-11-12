@@ -6,15 +6,21 @@ import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
+import javafx.scene.image.Image;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
+import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import main.java.*;
+
+import java.io.File;
 import java.util.TreeMap;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 /**
  * <p>Classe créant le plateau de jeu</p>
  * @author <a href="mailto:hocine.chebout.etu@univ-lille.fr">Hocine CHEBOUT</a>
@@ -31,7 +37,8 @@ public class PlateauStage extends Stage implements Observer {
     public static final int SIZE_MAX = 20;
     protected Game game;
     protected TreeMap<Coordinate, Cell> gameTreeMap = new TreeMap<>();
-    Button buttonChangeTurn;
+    protected Button buttonChangeTurn;
+    private double sizeRec;
 
     
     /**
@@ -88,7 +95,7 @@ public class PlateauStage extends Stage implements Observer {
         grid = new GridPane();
         grid.setHgap(0);
         grid.setVgap(0);
-        double sizeRec = 700.0 / x;
+        sizeRec = 700.0 / x;
 
         for (int l = 0; l < x ; l++) {
             for (int c = 0; c < y ; c++) {
@@ -153,6 +160,42 @@ public class PlateauStage extends Stage implements Observer {
                 ((Rectangle) stackPane.getChildren().get(0)).setFill(newColor);
             }
         }
+    }
+    protected void setRecImageBis(int row, int col, String imagePath) {
+        for (int i = 0; i < grid.getChildren().size(); i++) {
+            if (GridPane.getRowIndex(grid.getChildren().get(i)) == row && GridPane.getColumnIndex(grid.getChildren().get(i)) == col
+                    && grid.getChildren().get(i) instanceof StackPane stackPane) {
+                    File imageFile = new File(imagePath);
+                    Image image = new Image(imageFile.toURI().toString());
+                    ImagePattern imagePattern = new ImagePattern(image);
+                ((Rectangle) stackPane.getChildren().get(0)).setFill(imagePattern);
+
+            }
+        }
+    }
+
+    public void setRecImage(int row, int col, String imagePath) {
+        // Récupère la cellule à la position spécifiée
+        StackPane stackPane = getStackPane(row, col);
+
+        if (stackPane != null) {
+            File imageFile = new File(imagePath);
+            stackPane.getChildren().clear();
+            Rectangle rectangle = new Rectangle(sizeRec, sizeRec);
+            Image image = new Image(imageFile.toURI().toString());
+            ImagePattern imagePattern = new ImagePattern(image);
+            rectangle.setFill(imagePattern);
+            stackPane.getChildren().add(rectangle);
+        }
+    }
+
+    private StackPane getStackPane(int row, int col) {
+        for (Node node : grid.getChildren()) {
+            if (GridPane.getRowIndex(node) == row && GridPane.getColumnIndex(node) == col && node instanceof StackPane) {
+                return (StackPane) node;
+            }
+        }
+        return null;
     }
 
     /**

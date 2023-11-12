@@ -52,7 +52,8 @@ public class MonsterView extends PlateauStage {
     }
 
     public void displayMonster(){
-        setRecColor(monsterRow, monsterCol, Color.RED);
+        //setRecColor(monsterRow, monsterCol, Color.RED);
+        setRecImageBis(monsterRow,monsterCol,"src/main/resources/monster.png");
     }
 
     
