@@ -11,6 +11,8 @@ public class MonsterView extends PlateauStage {
     private int monsterCol;
     private boolean hasMoved; 
 
+    private static final String PATH_TO_IMG = "src/main/resources/";
+
 
     /**
      * Constructeur avec un parametre Game
@@ -64,7 +66,8 @@ public class MonsterView extends PlateauStage {
                 Coordinate coordinate = new Coordinate(row, col);
                 Cell cell = gameTreeMap.get(coordinate);
                 if (cell != null && cell.getInfoCell() == CellInfo.WALL) {
-                    super.setRecColor(row, col, Color.GRAY);
+                    //super.setRecColor(row, col, Color.GRAY);
+                    setRecImageBis(row,col,"src/main/resources/wall.png");
                 }
             }
         }
@@ -73,6 +76,20 @@ public class MonsterView extends PlateauStage {
     private void displayExit(){
         Coordinate c = new Coordinate(super.game.getCoordinateCellInfo(CellInfo.EXIT).getRow(),super.game.getCoordinateCellInfo(CellInfo.EXIT).getCol());
         super.setRecColor(c.getRow(),c.getCol(),Color.BLUE);
+        setRecImageBis(c.getRow(),c.getCol(),"src/main/resources/exit.png");
+    }
+
+    private void displayEmpty(){
+        for (int row = 0; row < getSizeX(); row++) {
+            for (int col = 0; col < getSizeY(); col++) {
+                Coordinate coordinate = new Coordinate(row, col);
+                Cell cell = gameTreeMap.get(coordinate);
+                if (cell != null && cell.getInfoCell() == CellInfo.EMPTY) {
+                    setRecImageBis(row,col,"src/main/resources/grass.png");
+                }
+            }
+        }
+
     }
 
 
@@ -84,6 +101,10 @@ public class MonsterView extends PlateauStage {
             if (super.game.getCell(adjRow, adjCol) !=null &&  super.game.getCell(adjRow, adjCol).getInfoCell() == CellInfo.EMPTY) {
                 super.setRecValue(adjRow, adjCol, CellInfo.EMPTY);
                 super.setRecColor(adjRow, adjCol, Color.GREEN);
+                setRecImageBis(super.game.getCoordinateToMove(0).getRow(),super.game.getCoordinateToMove(0).getCol(),PATH_TO_IMG + "up.png");
+                setRecImageBis(super.game.getCoordinateToMove(1).getRow(),super.game.getCoordinateToMove(1).getCol(),PATH_TO_IMG + "left.png");
+                //setRecImageBis(super.game.getCoordinateToMove(2).getRow(),super.game.getCoordinateToMove(2).getCol(),PATH_TO_IMG + "right.png");
+                //setRecImageBis(super.game.getCoordinateToMove(3).getRow(),super.game.getCoordinateToMove(3).getCol(),PATH_TO_IMG + "down.png");
             }
         }
     }
@@ -96,6 +117,7 @@ public class MonsterView extends PlateauStage {
         this.monsterCol = super.game.getMonsterCoordinate().getCol();
         displayMonster();
         displayWall();
+        displayEmpty();
         generateGreenCell();
         displayExit();
     }

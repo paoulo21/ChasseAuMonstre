@@ -348,8 +348,11 @@ public class Game extends Subject{
             new Coordinate(monsterRow, monsterCol + 1),
             new Coordinate(monsterRow + 1, monsterCol)
         };
-
         return listCoo;
+    }
+
+    public Coordinate getCoordinateToMove(int index){
+        return this.generatePossibleToMove()[index];
     }
 
     private boolean isMoveValid(int rows, int cols){
