@@ -31,4 +31,6 @@ Contacts :
 * Optimisation de la classe Game
 * separation de la vue et model (mouvement du monstre)
 * Edition du nouvel UML (rendu d'analyse)
-
+# Paul-Louis GOMIS #
+* Passage des vues de simultanée a alternée
+* Ajout du menu avant la partie
