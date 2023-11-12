@@ -16,7 +16,11 @@ import main.java.Subject;
 
 public class PlayTurn extends Application implements Observer{
 	Stage stage;
-	GameBoard p;
+	/**
+     * Le plateau de jeu
+	 * @see GameBoard
+	 */
+	GameBoard gb;
     Game g;
     HunterView hv;
     MonsterView mv;
@@ -49,6 +53,12 @@ public class PlayTurn extends Application implements Observer{
 		
 	}
 
+    /**
+     * <p>Ouvre une fenêtre modale</p>
+     * @param newStage Le nouveau stage à afficher
+     * @param oldStage L'ancien stage à cacher
+     * @see Stage
+     */
     private void openModalWindow(Stage newStage, Stage oldStage) {
         oldStage.hide(); // Cacher l'ancien stage d'abord
 

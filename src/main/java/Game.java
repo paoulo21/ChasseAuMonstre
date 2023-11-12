@@ -100,7 +100,7 @@ public class Game extends Subject{
     }
 
     /**
-     * Permet de récupérer le plateau de jeu
+     * <p>Permet de récupérer le plateau de jeu</p>
      * @return le plateau de jeu
      */
     public TreeMap<Coordinate, Cell> getGameTreeMap() {
@@ -247,6 +247,7 @@ public class Game extends Subject{
 
 
     /**
+     * <p>La méthode qui permet de savoir si le monstre à gagné</p>
      * @return si le monstre à gagné
      */
     public boolean isWinMonster(){
@@ -255,6 +256,7 @@ public class Game extends Subject{
 
 
     /**
+     * <p>La méthode qui permet de savoir si le chasseur à gagné</p>
      * @return si le chasseur à gagné
      */
     public boolean isWinHunter(){
@@ -262,6 +264,7 @@ public class Game extends Subject{
     }
 
     /**
+     * <p>La méthode qui permet de savoir si la partie est finie</p>
      * @return si la partie est finie
      */
     public boolean isFinish(){
@@ -269,6 +272,7 @@ public class Game extends Subject{
     }
 
     /**
+     * <p>La méthode qui permet de savoir qui à gagné</p>
      * @return le nom de celui qui à gagné
      */
     public String finishGame(){
@@ -337,6 +341,7 @@ public class Game extends Subject{
     /**
      * <p>La méthode qui permet de générer les coordonnées possibles pour le monstre</p>
      * @return la liste des coordonnées possibles pour le monstre
+     * @see Coordinate
      */
     public Coordinate[] generatePossibleToMove(){
         int monsterRow = this.monster.getMonsterList().get(this.monster.size() - 1).getRow();
@@ -351,10 +356,22 @@ public class Game extends Subject{
         return listCoo;
     }
 
+    /**
+     * <p>La méthode qui permet de récupérer la coordonnée voisine du monstre à l'indice donnée en paramètre</p>
+     * @param index l'indice de la coordonnée à récupérer
+     * @return la coordonnée à l'indice donnée en paramètre
+     * @see Coordinate
+     */
     public Coordinate getCoordinateToMove(int index){
         return this.generatePossibleToMove()[index];
     }
 
+    /**
+     * <p>La méthode qui permet de savoir si le déplacement est valide</p>
+     * @param rows la coordonnée de la ligne
+     * @param cols la coordonnée de la colonne
+     * @return si le déplacement est valide
+     */
     private boolean isMoveValid(int rows, int cols){
         Coordinate coo = new Coordinate(rows,cols);
         Coordinate[] listCoo  = this.generatePossibleToMove();
@@ -372,6 +389,11 @@ public class Game extends Subject{
      * @param toRow la ligne de destination
      * @param toCol la colonne de destination
      * @return si le déplacement à été effectué
+     * @see Monster
+     * @see Monster#addCoordinate(int, int)
+     * @see Monster#getCoordinate(int)
+     * @see Monster#getMonsterList()
+     * @see Monster#size()
      */
     public boolean moveMonster(int toRow, int toCol) {
         if(!getIsTurnHunter()){
