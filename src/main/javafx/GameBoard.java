@@ -27,7 +27,7 @@ import java.util.TreeMap;
  * @author <a href="mailto:illies.douhab.etu@univ-lille.fr">Illies DOUHAB</a>
  * @author <a href="mailto:paullouis.gomis.etu@univ-lille.fr">Paul-Louis GOMIS</a>
  */
-public class Plateau extends Application implements Observer {
+public class GameBoard extends Application implements Observer {
     private int tailleX;
     private int tailleY;
     protected GridPane grid;
@@ -42,7 +42,7 @@ public class Plateau extends Application implements Observer {
      * Constructeur avec un parametre Game
      * @param game
      */
-    public Plateau(Game game){
+    public GameBoard(Game game){
         this.tailleX = game.getSizeX();
         this.tailleY = game.getSizeY();
         this.gameTreeMap = game.getGameTreeMap();
@@ -54,7 +54,7 @@ public class Plateau extends Application implements Observer {
      * @param x
      * @param y
      */
-    public Plateau(int x,int y) {
+    public GameBoard(int x,int y) {
         this.tailleX = x;
         this.tailleY = y;
     }
@@ -62,7 +62,7 @@ public class Plateau extends Application implements Observer {
     /**
      * Constructeur par défaut
      */
-    public Plateau() {
+    public GameBoard() {
         this(TAILLE_DEFAUT,TAILLE_DEFAUT);
         Game g = new Game();
         g.initializeBoard();

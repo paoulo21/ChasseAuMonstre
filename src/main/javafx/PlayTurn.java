@@ -16,7 +16,7 @@ import main.java.Subject;
 
 public class PlayTurn extends Application implements Observer{
 	Stage stage;
-	Plateau p;
+	GameBoard p;
     Game g;
     HunterView hv;
     MonsterView mv;

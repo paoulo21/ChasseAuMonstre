@@ -12,7 +12,7 @@ import main.java.Game;
  * @author <a href="mailto:paullouis.gomis.etu@univ-lille.fr">Paul-Louis GOMIS</a>
  */
 public class Play extends Application{
-    Plateau p;
+    GameBoard p;
     Game g;
     HunterView hv;
     MonsterView mv;
