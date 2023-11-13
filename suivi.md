@@ -8,7 +8,7 @@ Contacts :
 * <illies.douhab.etu@univ-lille.fr>
 * <paullouis.gomis.etu@univ-lille.fr>
 
-## Semaine du 6 novembre##
+## Semaine du 6 novembre ##
 
 # Hocine CHEBOUT #
 * Création du fichier suivi.md
@@ -38,7 +38,7 @@ Contacts :
 * Passage des vues de simultanée a alternée
 * Ajout du menu avant la partie
 
-## Semaine du 13 novembre##
+## Semaine du 13 novembre ##
 
 # Hocine CHEBOUT #
 
