@@ -79,7 +79,7 @@ public class MonsterView extends PlateauStage {
         if(img){
         setRecImageBis(monsterRow,monsterCol,"src/main/resources/monster.png");
         }else{
-            setRecColor(monsterRow, monsterCol, Color.RED);;
+            setRecColor(monsterRow, monsterCol, Color.RED);
         }
 
     }
@@ -151,31 +151,53 @@ public class MonsterView extends PlateauStage {
                     }
                 }else{
                     if(!coordinate.equals(CellInfo.WALL) || !coordinate.equals(CellInfo.MONSTER) || !coordinate.equals(CellInfo.EXIT)){
-                    setRecImageBis(super.game.getCoordinateToMove(0).getRow(),super.game.getCoordinateToMove(0).getCol(),PATH_TO_IMG + "grass.png");
-                    setRecImageBis(super.game.getCoordinateToMove(1).getRow(),super.game.getCoordinateToMove(1).getCol(),PATH_TO_IMG + "grass.png");
-                    //setRecImageBis(super.game.getCoordinateToMove(2).getRow(),super.game.getCoordinateToMove(2).getCol(),PATH_TO_IMG + "right.png");
-                    //setRecImageBis(super.game.getCoordinateToMove(3).getRow(),super.game.getCoordinateToMove(3).getCol(),PATH_TO_IMG + "down.png");
+                        if(img){
+                            setRecImageBis(super.game.getCoordinateToMove(0).getRow(),super.game.getCoordinateToMove(0).getCol(),PATH_TO_IMG + "grass.png");
+                            setRecImageBis(super.game.getCoordinateToMove(1).getRow(),super.game.getCoordinateToMove(1).getCol(),PATH_TO_IMG + "grass.png");
+                        }else{
+                            super.setRecValue(adjRow, adjCol, CellInfo.EMPTY);
+                            super.setRecColor(adjRow, adjCol, Color.WHITE);
+                        }
                     }
-
                 }
             }
         }
     }
 
+    /**
+     * Fonction qui permet d'afficher les images ou non
+     * @param show si on veut afficher les images ou non
+     */
+    public void showImage(boolean show){
+        if(show){
+            displayMonster(true);
+            displayWall(true);
+            displayEmpty(true);
+            generateNearbyCell(true);
+            displayExit(true);
+        }else{
+            displayMonster(false);
+            displayWall(false);
+            displayEmpty(false);
+            generateNearbyCell(false);
+            displayExit(false);
+        }
+    }
 
-
-
+    /**
+     * Permet d'initialiser la vue du monstre
+     */
     public void initializeMonsterView(){
         this.monsterRow = super.game.getMonsterCoordinate().getRow();
         this.monsterCol = super.game.getMonsterCoordinate().getCol();
-        displayMonster(true);
-        displayWall(false);
-        displayEmpty(true);
-        generateNearbyCell(true);
-        displayExit(false);
+        showImage(false);
     }
 
 
+        /**
+         * @param toRow La ligne de la cellule de destination du monstre
+         * @param toCol La colonne de la cellule de destination du monstre
+         */
         public void moveMonster(int toRow,int toCol){
         if (!super.game.getIsTurnHunter() && !hasMoved) {
             if (super.game.moveMonster(toRow, toCol)) {
