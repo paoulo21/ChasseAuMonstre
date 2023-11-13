@@ -21,16 +21,20 @@ public class MonsterStrategy implements IMonsterStrategy{
      */
     private boolean[][] view;
 
+    private Game g;
+
     @Override
     public Coordinate play() {
-        Scanner sc = new Scanner(System.in);
+        //int x = g.getMonster().;
+        return new Coordinate(1,1);
+       /* Scanner sc = new Scanner(System.in);
         int x;
         int y;
         System.out.println("Saisissez la coordonée de la case où vous souhaitez vous déplacez (une par une):");
         x = sc.nextInt();
         y = sc.nextInt();
         Coordinate c = new Coordinate(x,y);
-        return c;
+        return c;*/ 
     }
 
     @Override
