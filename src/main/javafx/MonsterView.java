@@ -140,12 +140,15 @@ public class MonsterView extends PlateauStage {
             int adjCol = coordinate.getCol();
             if (super.game.getCell(adjRow, adjCol) !=null &&  super.game.getCell(adjRow, adjCol).getInfoCell().equals(CellInfo.EMPTY)) {
                 if(!this.hasMoved){
-                    super.setRecValue(adjRow, adjCol, CellInfo.EMPTY);
-                    super.setRecColor(adjRow, adjCol, Color.GREEN);
-                    setRecImageBis(super.game.getCoordinateToMove(0).getRow(),super.game.getCoordinateToMove(0).getCol(),PATH_TO_IMG + "up.png");
-                    setRecImageBis(super.game.getCoordinateToMove(1).getRow(),super.game.getCoordinateToMove(1).getCol(),PATH_TO_IMG + "left.png");
-                    //setRecImageBis(super.game.getCoordinateToMove(2).getRow(),super.game.getCoordinateToMove(2).getCol(),PATH_TO_IMG + "right.png");
-                    //setRecImageBis(super.game.getCoordinateToMove(3).getRow(),super.game.getCoordinateToMove(3).getCol(),PATH_TO_IMG + "down.png");
+                    if(img){
+                        setRecImageBis(super.game.getCoordinateToMove(0).getRow(),super.game.getCoordinateToMove(0).getCol(),PATH_TO_IMG + "up.png");
+                        setRecImageBis(super.game.getCoordinateToMove(1).getRow(),super.game.getCoordinateToMove(1).getCol(),PATH_TO_IMG + "left.png");
+                        //setRecImageBis(super.game.getCoordinateToMove(2).getRow(),super.game.getCoordinateToMove(2).getCol(),PATH_TO_IMG + "right.png");
+                        //setRecImageBis(super.game.getCoordinateToMove(3).getRow(),super.game.getCoordinateToMove(3).getCol(),PATH_TO_IMG + "down.png");
+                    }else{
+                        super.setRecValue(adjRow, adjCol, CellInfo.EMPTY);
+                        super.setRecColor(adjRow, adjCol, Color.GREEN);
+                    }
                 }else{
                     if(!coordinate.equals(CellInfo.WALL) || !coordinate.equals(CellInfo.MONSTER) || !coordinate.equals(CellInfo.EXIT)){
                     setRecImageBis(super.game.getCoordinateToMove(0).getRow(),super.game.getCoordinateToMove(0).getCol(),PATH_TO_IMG + "grass.png");
