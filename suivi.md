@@ -31,7 +31,7 @@ Contacts :
 
 # Manel BOUMANSOUR #
 * Optimisation de la classe Game
-* separation de la vue et model (mouvement du monstre)
+* Separation de la vue et model (mouvement du monstre)
 * Edition du nouvel UML (rendu d'analyse)
 
 # Paul-Louis GOMIS #
@@ -45,5 +45,6 @@ Contacts :
 # Illies DOUHAB #
 
 # Manel BOUMANSOUR #
+* Ajout méthode dans Game
 
 # Paul-Louis GOMIS #
