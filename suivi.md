@@ -23,12 +23,16 @@ Contacts :
 * ajout des images dans le jeu (vue du monstre)
 
 # Illies DOUHAB #
-* Correction du franglais MonsterView 
+* Correction du "franglais" MonsterView 
 * Optimisation de la vue du monstre 
-* separation de la vue et model (mouvement du monstre)
+* Separation de la vue et model (mouvement du monstre)
+* Selection des images
+* Ajout fontion pour implementer les images dans le plateau
 
 # Manel BOUMANSOUR #
 * Optimisation de la classe Game
 * separation de la vue et model (mouvement du monstre)
 * Edition du nouvel UML (rendu d'analyse)
-
+# Paul-Louis GOMIS #
+* Passage des vues de simultanée a alternée
+* Ajout du menu avant la partie
