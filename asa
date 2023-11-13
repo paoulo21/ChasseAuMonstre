@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<classpath>
+	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER"/>
+	<classpathentry kind="src" path="src"/>
+	<classpathentry kind="lib" path="/home/infoetu/illies.douhab.etu/jars/javafx.base.jar"/>
+	<classpathentry kind="lib" path="/home/infoetu/illies.douhab.etu/jars/javafx.controls.jar"/>
+	<classpathentry kind="lib" path="/home/infoetu/illies.douhab.etu/jars/javafx.fxml.jar"/>
+	<classpathentry kind="lib" path="/home/infoetu/illies.douhab.etu/jars/javafx.graphics.jar"/>
+	<classpathentry kind="lib" path="/home/infoetu/illies.douhab.etu/jars/javafx.media.jar"/>
+	<classpathentry kind="lib" path="G4_SAE3A.jar"/>
+	<classpathentry kind="lib" path="G4_SAE3A.jar"/>
+	<classpathentry kind="output" path="bin"/>
+</classpath>
+

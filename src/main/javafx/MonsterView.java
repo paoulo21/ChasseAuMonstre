@@ -135,16 +135,39 @@ public class MonsterView extends PlateauStage {
      */
     private void generateNearbyCell(boolean img){
         Coordinate[] listCoo  = super.game.generatePossibleToMove();
+        for (int i = 0; i < listCoo.length; i++) {
+            int adjRow = listCoo[i].getRow();
+            int adjCol = listCoo[i].getCol();
+            if ( super.game.getCell(adjRow, adjCol) !=null &&  super.game.getCell(adjRow, adjCol).getInfoCell() == CellInfo.EMPTY ){
+                if(!this.hasMoved){
+                    setRecImageBis(super.game.getCoordinateToMove(0).getRow(),super.game.getCoordinateToMove(0).getCol(),PATH_TO_IMG + "up.png");
+                    setRecImageBis(super.game.getCoordinateToMove(1).getRow(),super.game.getCoordinateToMove(1).getCol(),PATH_TO_IMG + "left.png");
+                }
+                }else{
+                        super.setRecValue(adjRow, adjCol, CellInfo.EMPTY);
+                        super.setRecColor(adjRow, adjCol, Color.GREEN);
+                }
+            }else{
+                if(!listCoo[i].equals(CellInfo.WALL) || !coordinate.equals(CellInfo.MONSTER) || !coordinate.equals(CellInfo.EXIT)){
+                    if(img){
+                        setRecImageBis(super.game.getCoordinateToMove(0).getRow(),super.game.getCoordinateToMove(0).getCol(),PATH_TO_IMG + "grass.png");
+                        setRecImageBis(super.game.getCoordinateToMove(1).getRow(),super.game.getCoordinateToMove(1).getCol(),PATH_TO_IMG + "grass.png");
+                    }else{
+                        super.setRecValue(adjRow, adjCol, CellInfo.EMPTY);
+                        super.setRecColor(adjRow, adjCol, Color.WHITE);
+                    }
+                }
+            }  
+        }
+        /*
         for (Coordinate coordinate : listCoo) {
             int adjRow = coordinate.getRow();
             int adjCol = coordinate.getCol();
-            if (super.game.getCell(adjRow, adjCol) !=null &&  super.game.getCell(adjRow, adjCol).getInfoCell().equals(CellInfo.EMPTY)) {
+            if ( super.game.getCell(adjRow, adjCol) !=null &&  super.game.getCell(adjRow, adjCol).getInfoCell() == CellInfo.EMPTY ) {
                 if(!this.hasMoved){
                     if(img){
                         setRecImageBis(super.game.getCoordinateToMove(0).getRow(),super.game.getCoordinateToMove(0).getCol(),PATH_TO_IMG + "up.png");
                         setRecImageBis(super.game.getCoordinateToMove(1).getRow(),super.game.getCoordinateToMove(1).getCol(),PATH_TO_IMG + "left.png");
-                        //setRecImageBis(super.game.getCoordinateToMove(2).getRow(),super.game.getCoordinateToMove(2).getCol(),PATH_TO_IMG + "right.png");
-                        //setRecImageBis(super.game.getCoordinateToMove(3).getRow(),super.game.getCoordinateToMove(3).getCol(),PATH_TO_IMG + "down.png");
                     }else{
                         super.setRecValue(adjRow, adjCol, CellInfo.EMPTY);
                         super.setRecColor(adjRow, adjCol, Color.GREEN);
@@ -161,7 +184,7 @@ public class MonsterView extends PlateauStage {
                     }
                 }
             }
-        }
+        }*/
     }
 
     /**
@@ -190,7 +213,7 @@ public class MonsterView extends PlateauStage {
     public void initializeMonsterView(){
         this.monsterRow = super.game.getMonsterCoordinate().getRow();
         this.monsterCol = super.game.getMonsterCoordinate().getCol();
-        showImage(false);
+        showImage(true);
     }
 
 
