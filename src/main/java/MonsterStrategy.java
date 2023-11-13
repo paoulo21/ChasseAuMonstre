@@ -25,7 +25,6 @@ public class MonsterStrategy implements IMonsterStrategy{
 
     @Override
     public Coordinate play() {
-        //int x = g.getMonster().;
         return new Coordinate(1,1);
        /* Scanner sc = new Scanner(System.in);
         int x;
