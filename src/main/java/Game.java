@@ -1,5 +1,7 @@
 package main.java;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 import java.util.Scanner;
 import java.util.TreeMap;
@@ -219,6 +221,9 @@ public class Game extends Subject{
             }
         }
     }
+    public boolean isWall(int x, int y){
+        return this.gameTreeMap.get(new Coordinate(x, y)).isWall();
+    }
 
     /**
      * <p>La méthode qui permet de récupérer la coordonnée du monstre</p>
@@ -407,6 +412,18 @@ public class Game extends Subject{
             }
         }
         return false;
+    }
+
+    public List<Coordinate> getWallCoordinate(){
+        List<Coordinate> tab = new ArrayList<>();
+        for(int x = 0; x<this.sizeX; x++){
+            for (int y=0; y< this.sizeY; y++){
+                if(isWall(x, y)){
+                    tab.add(new Coordinate(x, y));
+                }
+            }
+        }
+        return tab;
     }
 
     /**
