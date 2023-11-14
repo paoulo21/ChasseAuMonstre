@@ -65,7 +65,7 @@ public class PlayTurn extends Application implements Observer{
         Stage modalStage = new Stage();
         modalStage.initModality(Modality.APPLICATION_MODAL);
         modalStage.initStyle(StageStyle.UTILITY);
-
+        modalStage.setAlwaysOnTop(true);
         VBox modalLayout = new VBox(20);
         modalLayout.setAlignment(Pos.CENTER);
         Scene modalScene = new Scene(modalLayout, 150, 70);
