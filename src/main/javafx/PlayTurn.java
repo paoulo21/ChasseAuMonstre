@@ -32,7 +32,6 @@ public class PlayTurn extends Application implements Observer{
         menu = new Menu();
         menu.setOnHiding(e -> startGame());
         menu.show();
-        //startGame();
     }
 
     public static void main(String[] args) {
@@ -65,7 +64,7 @@ public class PlayTurn extends Application implements Observer{
         Stage modalStage = new Stage();
         modalStage.initModality(Modality.APPLICATION_MODAL);
         modalStage.initStyle(StageStyle.UTILITY);
-
+        modalStage.setAlwaysOnTop(true);
         VBox modalLayout = new VBox(20);
         modalLayout.setAlignment(Pos.CENTER);
         Scene modalScene = new Scene(modalLayout, 150, 70);
@@ -82,7 +81,7 @@ public class PlayTurn extends Application implements Observer{
         modalStage.showAndWait();
     }
     public void startGame(){
-        g = new Game(5);
+        g = menu.game;
         hv = new HunterView(g);
         mv = new MonsterView(g);
         g.attach(hv);

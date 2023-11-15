@@ -75,7 +75,7 @@ public class MonsterView extends PlateauStage {
     /**
      * Fonction qui permet d'afficher le monstre
      */
-    public void displayMonster(boolean img){
+    private void displayMonster(boolean img){
         if(img){
         setRecImageBis(monsterRow,monsterCol,"src/main/resources/monster.png");
         }else{
@@ -86,6 +86,7 @@ public class MonsterView extends PlateauStage {
 
     
 
+<<<<<<< HEAD
     public void displayWall(boolean img){
         if(img){
             for (int i = 0; i < super.game.getWallCoordinate().size(); i++) {
@@ -94,6 +95,20 @@ public class MonsterView extends PlateauStage {
         }else{
             for (int i = 0; i < super.game.getWallCoordinate().size(); i++) {
                 setRecColor(super.game.getWallCoordinate().get(i).getRow(), super.game.getWallCoordinate().get(i).getCol(), Color.GRAY);
+=======
+    private void displayWall(boolean img){
+        for (int row = 0; row < getSizeX(); row++) {
+            for (int col = 0; col < getSizeY(); col++) {
+                Coordinate coordinate = new Coordinate(row, col);
+                Cell cell = gameTreeMap.get(coordinate);
+                if (cell != null && cell.getInfoCell() == CellInfo.WALL) {
+                    if(img){
+                        setRecImageBis(row,col,"src/main/resources/wall.png");
+                    }else{
+                        super.setRecColor(row, col, Color.GRAY);
+                    }
+                }
+>>>>>>> main
             }
         }
 
@@ -115,7 +130,7 @@ public class MonsterView extends PlateauStage {
                 Cell cell = gameTreeMap.get(coordinate);
                 if (cell != null && cell.getInfoCell() == CellInfo.EMPTY) {
                     if(img){
-                        setRecImageBis(row,col,"src/main/resources/grass.png");
+                        setRecImageBis(row,col,"src/main/resources/empty.png");
                     }else{
                         super.setRecColor(row, col, Color.WHITE);
                     }
@@ -143,6 +158,19 @@ public class MonsterView extends PlateauStage {
                     }else{
                         super.setRecColor(adjRow, adjCol, Color.GREEN);
                     }
+<<<<<<< HEAD
+=======
+                }else{
+                    if(!coordinate.equals(CellInfo.WALL) || !coordinate.equals(CellInfo.MONSTER) || !coordinate.equals(CellInfo.EXIT)){
+                        if(img){
+                            setRecImageBis(super.game.getCoordinateToMove(0).getRow(),super.game.getCoordinateToMove(0).getCol(),PATH_TO_IMG + "empty.png");
+                            setRecImageBis(super.game.getCoordinateToMove(1).getRow(),super.game.getCoordinateToMove(1).getCol(),PATH_TO_IMG + "empty.png");
+                        }else{
+                            super.setRecValue(adjRow, adjCol, CellInfo.EMPTY);
+                            super.setRecColor(adjRow, adjCol, Color.WHITE);
+                        }
+                    }
+>>>>>>> main
                 }
             }
         }
@@ -200,7 +228,7 @@ public class MonsterView extends PlateauStage {
     }
 
 
-    @Override
+    
     protected void handleCellClick(int row, int col) {
         Coordinate clickedCoordinate = new Coordinate(row, col); 
         Cell clickedCell = gameTreeMap.get(clickedCoordinate);

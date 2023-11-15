@@ -10,6 +10,7 @@ import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
+import main.java.Game;
 
 /**
  * <p>La classe qui initialise le menu du jeu.</p>
@@ -25,21 +26,10 @@ public class Menu extends Stage {
      */
     private Button play;
     /**
-     * Champ de texte permettant de rentrer la taille du plateau
+     * Bouton permettant d'ouvrir les parametres'
      */
-    private TextField sizeTab;
-    /**
-     * Champ de texte permettant de rentrer le nombre de mur
-     */
-    private TextField nbWall;
-    /**
-     * Champ de texte permettant de rentrer le nom du joueur du monstre
-     */
-    private TextField nameMonster;
-    /**
-     * Champ de texte permettant de rentrer le nom du joueur du chasseur
-     */
-    private TextField nameHunter;
+    private Button settings;
+    public Game game = new Game();
 
     /**
      *  <p>Constructeur par défaut du menu</p>
@@ -55,58 +45,32 @@ public class Menu extends Stage {
         setTitle("CHASSE AU MONSTRE");
 
         AnchorPane root = new AnchorPane();
-        root.setPrefSize(250, 800);
+        root.setPrefSize(250, 200);
 
         VBox content = new VBox();
         content.setSpacing(10);
         content.setLayoutX(3);
         content.setLayoutY(0);
 
-        play = new Button("Jouer");
+        play = new Button("Partie par défaut");
         play.setOnAction(event -> playParty());
-
-        sizeTab = new TextField();
-        nbWall = new TextField();
-        nameMonster = new TextField();
-        nameHunter = new TextField();
-
+        Settings set = new Settings(this);
+        settings = new Button("Partie avec parametres personalisés");
+        settings.setOnAction(event -> set.showAndWait());
+        Label titre = new Label("Chasse au monstre");
+        titre.setFont(new Font(20));
         content.getChildren().addAll(
-                createLabel("Chasse au Monstre", 20),
-                createLabel("Plateau"),
-                createLabelAndTextField("Taille du plateau", sizeTab),
-                createLabelAndTextField("Nombre de mur(s)", nbWall),
-                createLabel("Monstre"),
-                createLabelAndTextField("Nom", nameMonster),
-                createLabel("Chasseur"),
-                createLabelAndTextField("Nom", nameHunter),
-                play
+                titre,
+                play,
+                settings
         );
 
         root.getChildren().add(content);
 
-        Scene scene = new Scene(root, 250, 600);
+        Scene scene = new Scene(root, 250, 200);
         setScene(scene);
     }
 
-    private Label createLabel(String text, double fontSize) {
-        Label label = new Label(text);
-        label.setFont(new Font(fontSize));
-        label.setPadding(new Insets(0, 0, 20, 0));
-        return label;
-    }
-
-    private Label createLabel(String text) {
-        return createLabel(text, 10);
-    }
-
-    private VBox createLabelAndTextField(String labelText, TextField textField) {
-        Label label = createLabel(labelText);
-        textField.setPrefWidth(200);
-        VBox container = new VBox();
-        container.setSpacing(10);
-        container.getChildren().addAll(label, textField);
-        return container;
-    }
 
     public void playParty() {
         hide();
