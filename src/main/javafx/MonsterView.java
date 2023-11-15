@@ -139,8 +139,19 @@ public class MonsterView extends PlateauStage {
             for (Coordinate coo : listCoo) {
                 int adjRow = coo.getRow();
                 int adjCol = coo.getCol();
-                if (super.game.getCell(adjRow, adjCol) !=null &&  super.game.getCell(adjRow, adjCol).getInfoCell().equals(CellInfo.EMPTY)){
-                    super.setRecImage(adjRow, adjCol, PATH_TO_IMG + "up.png");
+                if (super.game.getCell(adjRow, adjCol) !=null && super.game.getCell(adjRow, adjCol).getInfoCell().equals(CellInfo.EMPTY)){
+                    if(listCoo[0].getRow() == adjRow && listCoo[0].getCol() == adjCol){
+                        super.setRecImage(listCoo[0].getRow(), listCoo[0].getCol() , PATH_TO_IMG + "up.png");
+                    }
+                    if(listCoo[1].getRow() == adjRow && listCoo[1].getCol() == adjCol){
+                        super.setRecImage(listCoo[1].getRow(), listCoo[1].getCol() , PATH_TO_IMG + "left.png");
+                    }
+                    if(listCoo[2].getRow() == adjRow && listCoo[2].getCol() == adjCol){
+                        super.setRecImage(listCoo[2].getRow(), listCoo[2].getCol() , PATH_TO_IMG + "right.png");
+                    }
+                    if(listCoo[3].getRow() == adjRow && listCoo[3].getCol() == adjCol){
+                        super.setRecImage(listCoo[3].getRow(), listCoo[3].getCol() , PATH_TO_IMG + "down.png");
+                    }
                 }
             }
         }else{
