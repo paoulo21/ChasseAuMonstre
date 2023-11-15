@@ -4,6 +4,9 @@ import main.java.*;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
+import javafx.scene.paint.Color;
 /**
  * <p>Classe affichant la vue du Chasseur</p>
  * @author <a href="mailto:hocine.chebout.etu@univ-lille.fr">Hocine CHEBOUT</a>
@@ -11,7 +14,7 @@ import java.util.List;
  * @author <a href="mailto:illies.douhab.etu@univ-lille.fr">Illies DOUHAB</a>
  * @author <a href="mailto:paullouis.gomis.etu@univ-lille.fr">Paul-Louis GOMIS</a>
  */
-public class HunterView extends PlateauStage implements Observer {
+public class HunterView extends PlateauStage {
 
     /**
      * Attribut permettant de savoir si le chasseur a tiré
@@ -66,6 +69,97 @@ public class HunterView extends PlateauStage implements Observer {
         }else{
             showPopup("Ce n'est pas ton tour");
         }
+    }
+
+
+    /**
+     * Fonction permettant d'afficher la case
+     * @param img si on veut afficher une image ou non
+     */
+    private void displayWall(boolean img){
+        Coordinate coord = discover.get(discover.size());
+        if (coord != null && coord.equals(CellInfo.WALL)) {
+            if(img){
+                setRecImageBis(coord.getRow(),coord.getCol(),"src/main/resources/wall.png");
+            }else{
+                super.setRecColor(coord.getRow(),coord.getCol(), Color.GRAY);
+            }
+        }
+    }
+
+    /**
+     * <p>Fonction permettant d'afficher une case vide</p>
+     * @param img si on veut afficher une image ou non
+     */
+    private void displayEmpty(boolean img) {
+        Coordinate coord = discover.get(discover.size());
+        if (coord != null && coord.equals(CellInfo.WALL)) {
+            if(img){
+                setRecImageBis(coord.getRow(),coord.getCol(),"src/main/resources/empty.png");
+            }else{
+                super.setRecColor(coord.getRow(),coord.getCol(), Color.WHITE);
+            }
+        }
+    }
+
+    /**
+     * <p>Fonction permettant d'afficher la sortie</p>
+     * Etan donnée que le chasseur ne peut pas voir la sortie, on affiche une case vide
+     * @param img si on veut afficher une image ou non
+     */
+    private void displayExit(boolean img) {
+        displayEmpty(img);
+    }
+
+    /**
+     * <p>Fonction permettant d'afficher le monstre</p>
+     * @param img si on veut afficher une image ou non
+     */
+    private void displayMonster(boolean img) {
+        Coordinate coord = discover.get(discover.size());
+        if (coord != null && coord.equals(CellInfo.WALL)) {
+            if(img){
+                setRecImageBis(coord.getRow(),coord.getCol(),"src/main/resources/monster.png");
+            }else{
+                super.setRecColor(coord.getRow(),coord.getCol(), Color.RED);
+            }
+        }
+    }
+   
+    /**
+     * <p>Fonction permettant d'afficher les cases adjacentes</p>
+     * Etan donnée que le chasseur ne peut pas voir les cases adjacentes, on affiche une case vide
+     * @param img si on veut afficher une image ou non
+     */
+    private void generateNearbyCell(boolean img) {
+        displayEmpty(img);
+    }
+
+    /**
+     * <p>Fonction permettant d'afficher les cases avec ou sans image</p>
+     * @param img si on veut afficher une image ou non
+     */
+    private void showImage(boolean img) {
+        if(img){
+            displayMonster(true);
+            displayWall(true);
+            displayEmpty(true);
+            generateNearbyCell(true);
+            displayExit(true);
+        }else{
+            displayMonster(false);
+            displayWall(false);
+            displayEmpty(false);
+            generateNearbyCell(false);
+            displayExit(false);
+        }
+    }
+
+    /**
+     * <p> A COMPLETER Fonction permettant d'initialiser la vue du chasseur</p>
+     */
+    public void initializeHunterView(){
+        showImage(true);
     }
 
 }
