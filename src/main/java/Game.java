@@ -426,6 +426,19 @@ public class Game extends Subject{
         return tab;
     }
 
+
+    public List<Coordinate> getEmpty(){
+        List<Coordinate> tab = new ArrayList<>();
+        for(int x = 0; x<this.sizeX; x++){
+            for (int y=0; y< this.sizeY; y++){
+                if(this.gameTreeMap.get(new Coordinate(x, y)).isEmpty()){
+                    tab.add(new Coordinate(x, y));
+                }
+            }
+        }
+        return tab;
+    }
+
     /**
      * <p>Programme principal</p>
      * @param args les arguments
