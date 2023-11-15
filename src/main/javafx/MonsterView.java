@@ -1,5 +1,7 @@
 package main.javafx;
 
+import java.util.List;
+
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
@@ -26,12 +28,13 @@ public class MonsterView extends PlateauStage {
      * Attribut permettant de savoir si le monstre a bougé
      */
     private boolean hasMoved; 
+    private boolean printPossibleMove = false;
 
     /**
      * Constante qui permet de stocker le chemin vers les images
      */
     private static final String PATH_TO_IMG = "src/main/resources/";
-
+    
 
     /**
      * Constructeur avec un parametre Game
@@ -43,6 +46,7 @@ public class MonsterView extends PlateauStage {
         this.monsterRow = game.getMonsterCoordinate().getRow();
         initializePlateau("Monster");
         initializeMonsterView();
+        boolean show = true;
         this.setOnShown(e -> {
             hasMoved = false;
             buttonChangeTurn.setVisible(false);
@@ -67,10 +71,11 @@ public class MonsterView extends PlateauStage {
         super();
         this.monsterRow = super.game.getMonsterCoordinate().getRow();
         this.monsterCol = super.game.getMonsterCoordinate().getCol();
-
         initializePlateau("Monster");
         initializeMonsterView();
     }
+
+
 
     /**
      * Fonction qui permet d'afficher le monstre
@@ -86,7 +91,6 @@ public class MonsterView extends PlateauStage {
 
     
 
-<<<<<<< HEAD
     public void displayWall(boolean img){
         if(img){
             for (int i = 0; i < super.game.getWallCoordinate().size(); i++) {
@@ -95,20 +99,6 @@ public class MonsterView extends PlateauStage {
         }else{
             for (int i = 0; i < super.game.getWallCoordinate().size(); i++) {
                 setRecColor(super.game.getWallCoordinate().get(i).getRow(), super.game.getWallCoordinate().get(i).getCol(), Color.GRAY);
-=======
-    private void displayWall(boolean img){
-        for (int row = 0; row < getSizeX(); row++) {
-            for (int col = 0; col < getSizeY(); col++) {
-                Coordinate coordinate = new Coordinate(row, col);
-                Cell cell = gameTreeMap.get(coordinate);
-                if (cell != null && cell.getInfoCell() == CellInfo.WALL) {
-                    if(img){
-                        setRecImageBis(row,col,"src/main/resources/wall.png");
-                    }else{
-                        super.setRecColor(row, col, Color.GRAY);
-                    }
-                }
->>>>>>> main
             }
         }
 
@@ -124,19 +114,17 @@ public class MonsterView extends PlateauStage {
     }
 
     private void displayEmpty(boolean img){
-        for (int row = 0; row < getSizeX(); row++) {
-            for (int col = 0; col < getSizeY(); col++) {
-                Coordinate coordinate = new Coordinate(row, col);
-                Cell cell = gameTreeMap.get(coordinate);
-                if (cell != null && cell.getInfoCell() == CellInfo.EMPTY) {
-                    if(img){
-                        setRecImageBis(row,col,"src/main/resources/empty.png");
-                    }else{
-                        super.setRecColor(row, col, Color.WHITE);
-                    }
-                }
+        List<Coordinate> coo = super.game.getEmpty();
+        if (img) {
+            for (int i = 0; i < coo.size(); i++) {
+                super.setRecImage(coo.get(i).getRow(),coo.get(i).getCol() , "src/main/resources/empty.png");
+            }
+        }else{
+            for (int i = 0; i < coo.size(); i++) {
+                super.setRecImage(coo.get(i).getRow(),coo.get(i).getCol() , "src/main/resources/empty.png");
             }
         }
+
 
     }
 
@@ -147,32 +135,16 @@ public class MonsterView extends PlateauStage {
      */
     private void generateNearbyCell(boolean img){
         Coordinate[] listCoo  = super.game.generatePossibleToMove();
-        for (Coordinate coordinate : listCoo) {
-            int adjRow = coordinate.getRow();
-            int adjCol = coordinate.getCol();
-            if (super.game.getCell(adjRow, adjCol) !=null) {
-                if(!this.hasMoved && super.game.getCell(adjRow, adjCol).getInfoCell() == CellInfo.EMPTY){
-                    if(img){
-                        setRecImageBis(super.game.getCoordinateToMove(0).getRow(),super.game.getCoordinateToMove(0).getCol(),PATH_TO_IMG + "up.png");
-                        setRecImageBis(super.game.getCoordinateToMove(1).getRow(),super.game.getCoordinateToMove(1).getCol(),PATH_TO_IMG + "left.png");
-                    }else{
-                        super.setRecColor(adjRow, adjCol, Color.GREEN);
-                    }
-<<<<<<< HEAD
-=======
-                }else{
-                    if(!coordinate.equals(CellInfo.WALL) || !coordinate.equals(CellInfo.MONSTER) || !coordinate.equals(CellInfo.EXIT)){
-                        if(img){
-                            setRecImageBis(super.game.getCoordinateToMove(0).getRow(),super.game.getCoordinateToMove(0).getCol(),PATH_TO_IMG + "empty.png");
-                            setRecImageBis(super.game.getCoordinateToMove(1).getRow(),super.game.getCoordinateToMove(1).getCol(),PATH_TO_IMG + "empty.png");
-                        }else{
-                            super.setRecValue(adjRow, adjCol, CellInfo.EMPTY);
-                            super.setRecColor(adjRow, adjCol, Color.WHITE);
-                        }
-                    }
->>>>>>> main
+        if(printPossibleMove){
+            for (Coordinate coo : listCoo) {
+                int adjRow = coo.getRow();
+                int adjCol = coo.getCol();
+                if (super.game.getCell(adjRow, adjCol) !=null &&  super.game.getCell(adjRow, adjCol).getInfoCell().equals(CellInfo.EMPTY)){
+                    super.setRecImage(adjRow, adjCol, PATH_TO_IMG + "up.png");
                 }
             }
+        }else{
+            this.displayEmpty(img);
         }
     }
 
@@ -185,7 +157,6 @@ public class MonsterView extends PlateauStage {
             displayMonster(true);
             displayWall(true);
             displayEmpty(true);
-            generateNearbyCell(true);
             displayExit(true);
         }else{
             displayMonster(false);
@@ -194,6 +165,12 @@ public class MonsterView extends PlateauStage {
             generateNearbyCell(false);
             displayExit(false);
         }
+        printPossibleMove = printPossibleMove ? false : true;
+        if(printPossibleMove){
+            generateNearbyCell(true);
+        }
+
+        
     }
 
     /**
