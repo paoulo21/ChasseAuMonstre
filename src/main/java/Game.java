@@ -37,11 +37,11 @@ public class Game extends Subject{
     /**
      * La taille X par défaut du plateau
      */
-    private static final int DEFAULT_X = 3;
+    private static final int DEF_SIZE_X = 5;
     /**
      * La taille Y par défaut du plateau
      */
-    private static final int DEFAULT_Y= 3;
+    private static final int DEF_SIZE_Y= 5;
     /**
      * La taille X du plateau
      */
@@ -63,13 +63,13 @@ public class Game extends Subject{
      * @param hunter le chasseur
      */
     public Game(int x, int y, Monster monster, Hunter hunter) {
-        if(x < DEFAULT_X){
-            this.sizeX = DEFAULT_X;
+        if(x < DEF_SIZE_X){
+            this.sizeX = DEF_SIZE_X;
         }else{
             this.sizeX = x;
         }
-        if(x < DEFAULT_X){
-            this.sizeY = DEFAULT_Y;
+        if(x < DEF_SIZE_X){
+            this.sizeY = DEF_SIZE_Y;
         }else{
             this.sizeY = y;
         }
@@ -83,14 +83,14 @@ public class Game extends Subject{
      * @param hunter le chasseur
      */
     public Game(Monster monster, Hunter hunter) {
-        this(DEFAULT_X,DEFAULT_Y,monster,hunter);
+        this(DEF_SIZE_X,DEF_SIZE_Y,monster,hunter);
     }
 
     /**
      * Constructeur par défaut
      */
     public Game() {
-        this(DEFAULT_X,DEFAULT_Y,new Monster(), new Hunter());
+        this(DEF_SIZE_X,DEF_SIZE_Y,new Monster(), new Hunter());
     }
 
     /** 
