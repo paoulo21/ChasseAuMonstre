@@ -116,8 +116,8 @@ public class Settings extends Stage {
             }
         });
 
-        sizeTabX = new Spinner<>(3,15,5);
-        sizeTabY = new Spinner<>(3,15,5);
+        sizeTabX = new Spinner<>(PlateauStage.getSizeMin(),PlateauStage.getSizeMax(),PlateauStage.getSizeDefaut());
+        sizeTabY = new Spinner<>(PlateauStage.getSizeMin(),PlateauStage.getSizeMax(),PlateauStage.getSizeDefaut());
         nameMonster = new TextField();
         nameHunter = new TextField();
 
