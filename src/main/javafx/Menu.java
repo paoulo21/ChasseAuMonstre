@@ -3,6 +3,7 @@ package main.javafx;
 import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
@@ -31,6 +32,9 @@ public class Menu extends Stage {
     private Button settings;
     public Game game = new Game();
 
+    private Button exit;
+    private Alert confirm;
+
     /**
      *  <p>Constructeur par défaut du menu</p>
      */
@@ -55,14 +59,18 @@ public class Menu extends Stage {
         play = new Button("Partie par défaut");
         play.setOnAction(event -> playParty());
         Settings set = new Settings(this);
-        settings = new Button("Partie avec parametres personalisés");
+        settings = new Button("Partie personalisée");
         settings.setOnAction(event -> set.showAndWait());
+        confirm = new Alert(Alert.AlertType.CONFIRMATION,"Voulez-vous vraiment quitter le jeu ?");
+        exit = new Button("Quitter");
+        exit.setOnAction(event -> confirm.showAndWait().filter(response -> response == confirm.getButtonTypes().get(0)).ifPresent(response -> System.exit(0)));
         Label titre = new Label("Chasse au monstre");
         titre.setFont(new Font(20));
         content.getChildren().addAll(
                 titre,
                 play,
-                settings
+                settings,
+                exit
         );
 
         root.getChildren().add(content);

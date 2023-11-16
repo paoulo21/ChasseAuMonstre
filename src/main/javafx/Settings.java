@@ -1,13 +1,23 @@
 package main.javafx;
 
+import java.io.File;
+
+import javafx.beans.binding.Bindings;
+import javafx.beans.property.DoubleProperty;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.Spinner;
 import javafx.scene.control.TextField;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.media.Media;
+import javafx.scene.media.MediaPlayer;
+import javafx.scene.media.MediaView;
+import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
@@ -37,12 +47,39 @@ public class Settings extends Stage {
      */
     private TextField nameHunter;
 
+    private boolean isMusicOn;
+
+    private Button music;
+
+    protected MediaPlayer media_player;
+
     /**
      *  <p>Constructeur par défaut du menu</p>
      */
     public Settings(Menu parent) {
         initialize(parent);
     }
+
+    private void playHitSound(String fileName){
+        // .mp3 / .m4a / .mpeg / ...
+		String path = "src/main/resources/" + fileName + ".mp3";
+		Media media = new Media(new File(path).toURI().toString());
+		media_player = new MediaPlayer(media);
+		MediaView viewer = new MediaView(media_player);
+
+		// Ajuster automatiquement la vue vidéo à la taille de la scène :
+		DoubleProperty width = viewer.fitWidthProperty();
+		DoubleProperty height = viewer.fitHeightProperty();
+		width.bind(Bindings.selectDouble(viewer.sceneProperty(), "width"));
+		height.bind(Bindings.selectDouble(viewer.sceneProperty(), "height"));
+		viewer.setPreserveRatio(true);
+
+		StackPane root = new StackPane();
+		root.getChildren().add(viewer);
+
+		// Création de la scène :
+		media_player.play();
+	}
 
     /**
      * initialise le menu
@@ -56,7 +93,7 @@ public class Settings extends Stage {
         root.setPrefSize(250, 800);
 
         VBox content = new VBox();
-        content.setSpacing(10);
+        content.setSpacing(5);
         content.setLayoutX(3);
         content.setLayoutY(0);
 
@@ -66,6 +103,18 @@ public class Settings extends Stage {
             hide();
             parent.hide();
         });
+        music = new Button("On");
+        music.setOnAction(event -> {
+            if(isMusicOn){
+                isMusicOn = false;
+                music.setText("Off");
+                media_player.stop();
+            }else{
+                isMusicOn = true;
+                music.setText("On");
+                playHitSound("test");
+            }
+        });
 
         sizeTabX = new Spinner<>(3,15,5);
         sizeTabY = new Spinner<>(3,15,5);
@@ -73,16 +122,18 @@ public class Settings extends Stage {
         nameHunter = new TextField();
 
         content.getChildren().addAll(
-                createLabel("Parametre de la partie", 20),
-                createLabel("Longueur du plateau du plateau"),
-                sizeTabX,
-                createLabel("Hauteur du plateau"),
-                sizeTabY,
-                createLabel("Monstre"),
-                createLabelAndTextField("Nom", nameMonster),
-                createLabel("Chasseur"),
-                createLabelAndTextField("Nom", nameHunter),
-                confirm
+            createLabel("Partie personalisée", 20),
+            createLabel("Longueur du plateau du plateau"),
+            sizeTabX,
+            createLabel("Hauteur du plateau"),
+            sizeTabY,
+            createLabel("Monstre"),
+            createLabelAndTextField("Nom", nameMonster),
+            createLabel("Chasseur"),
+            createLabelAndTextField("Nom", nameHunter),
+            createLabel("Musique"),
+            music,
+            confirm
         );
 
         root.getChildren().add(content);
