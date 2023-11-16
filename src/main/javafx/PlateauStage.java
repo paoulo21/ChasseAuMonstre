@@ -29,12 +29,31 @@ import javafx.scene.image.ImageView;
  * @author <a href="mailto:paullouis.gomis.etu@univ-lille.fr">Paul-Louis GOMIS</a>
  */
 public class PlateauStage extends Stage implements Observer {
+    /**
+     * La taille du plateau en X
+     */
     private int sizeX;
+    /**
+     * La taille du plateau en Y
+     */
     private int sizeY;
+    /**
+     * La grille de jeu
+     */
     protected GridPane grid;
+    /**
+     * Constante de la taille du plateau par défaut
+     */
     public static final int SIZE_DEFAUT = 10;
+    /**
+     * Constante de la taille minimale du plateau
+     */
     public static final int SIZE_MIN = 5;
+    /**
+     * Constante de la taille maximale du plateau
+     */
     public static final int SIZE_MAX = 20;
+    
     protected Game game;
     protected TreeMap<Coordinate, Cell> gameTreeMap = new TreeMap<>();
     protected Button buttonChangeTurn;
@@ -72,6 +91,19 @@ public class PlateauStage extends Stage implements Observer {
         g.initializeBoard();
         this.gameTreeMap = g.getGameTreeMap();
     }
+
+    public static int getSizeMin() {
+        return SIZE_MIN;
+    }
+
+    public static int getSizeMax() {
+        return SIZE_MAX;
+    }
+
+    public static int getSizeDefaut() {
+        return SIZE_DEFAUT;
+    }
+
     /**
      * Fonction instanciant la grille de jeu affichant la fenetre
      */
@@ -174,6 +206,12 @@ public class PlateauStage extends Stage implements Observer {
         }
     }
 
+    /**
+     * Fonction modifiant l'image d'une cell
+     * @param row la ligne de la case
+     * @param col la colonne de la case
+     * @param imagePath le chemin de l'image
+     */
     public void setRecImage(int row, int col, String imagePath) {
         // Récupère la cellule à la position spécifiée
         StackPane stackPane = getStackPane(row, col);
@@ -189,6 +227,11 @@ public class PlateauStage extends Stage implements Observer {
         }
     }
 
+    /**
+     * @param row la ligne de la case
+     * @param col la colonne de la case
+     * @return 
+     */
     private StackPane getStackPane(int row, int col) {
         for (Node node : grid.getChildren()) {
             if (GridPane.getRowIndex(node) == row && GridPane.getColumnIndex(node) == col && node instanceof StackPane) {
@@ -200,8 +243,8 @@ public class PlateauStage extends Stage implements Observer {
 
     /**
      * Fonction révelant le type d'une cell
-     * @param row
-     * @param  col
+     * @param row la ligne de la case
+     * @param col la colonne de la case
      */
     protected void showCase(int row, int col){
         for (int i = 0; i < grid.getChildren().size(); i++) {
@@ -213,16 +256,22 @@ public class PlateauStage extends Stage implements Observer {
 
     /**
      * Fonction récupérant la couleur d'une cell
-     * @param row
-     * @param  col
+     * @param row la ligne de la case
+     * @param col la colonne de la case
+     * @return la couleur de la case
+     * @throws Exception Renvoie la couleur noir en cas d'erreur
      */
-    public Color getColor(int row, int col) {
+    public Color getColor(int row, int col) throws Exception {
+        try{
         for (Node node : grid.getChildren()) {
             if (GridPane.getRowIndex(node) == row && GridPane.getColumnIndex(node) == col && node instanceof StackPane stackPane) {
                 return (Color) ((Rectangle) stackPane.getChildren().get(0)).getFill();
             }
         }
-        return null; 
+        }catch(Exception e){
+            System.out.println(e.getMessage());
+        }
+        return Color.BLACK;
     }
     /**
      * Fonction vérifiant si une cell est disponible (couleur verte)
@@ -236,7 +285,6 @@ public class PlateauStage extends Stage implements Observer {
     }
 
     /**
-     * 
      * @return La taille X du Plateau
      */
     public int getSizeX() {
@@ -244,7 +292,6 @@ public class PlateauStage extends Stage implements Observer {
     }
 
     /**
-     * 
      * @return La taille Y du Plateau
      */
     public int getSizeY() {
@@ -252,9 +299,9 @@ public class PlateauStage extends Stage implements Observer {
     }
 
     /**
-     * 
-     * affiche une parge Pop up
+     * Affiche une page Pop up
      * @param message les message qui va s'afficher sur la page
+     * @see Alert
      */
     protected void showPopup(String message) {
         Alert alert = new Alert(AlertType.INFORMATION);

@@ -115,17 +115,13 @@ public class MonsterView extends PlateauStage {
 
     private void displayEmpty(boolean img){
         List<Coordinate> coo = super.game.getEmpty();
-        if (img) {
-            for (int i = 0; i < coo.size(); i++) {
+        for (int i = 0; i < coo.size(); i++) {
+            if (img) {
                 super.setRecImage(coo.get(i).getRow(),coo.get(i).getCol() , "src/main/resources/empty.png");
-            }
-        }else{
-            for (int i = 0; i < coo.size(); i++) {
-                super.setRecImage(coo.get(i).getRow(),coo.get(i).getCol() , "src/main/resources/empty.png");
+            }else{
+                super.setRecColor(coo.get(i).getRow(),coo.get(i).getCol(),Color.WHITE);
             }
         }
-
-
     }
 
 

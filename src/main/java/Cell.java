@@ -1,8 +1,6 @@
 package main.java;
 
 import java.io.Serializable;
-import java.util.HashMap;
-import java.util.Map;
 
 import fr.univlille.iutinfo.cam.player.perception.ICoordinate;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
@@ -122,12 +120,20 @@ public class Cell implements Serializable {
         this.ce.setTurn(turn);
     }
 
+    /**
+     * Permet de'avoir une représentation visualisable de la cellule
+     * @return la représentation visualisable de la cellule
+     * @see CellEvent
+     * @see CellEvent#toString()
+     */
     public String toString(){
         return this.ce.toString();
     }
 
     /**
      * Permet de savoir si la case a été découverte ou non
+     * @see CellEvent
+     * @see CellEvent#getTurn()
      * @return True si la cellule a été tiré, false sinon
      */
     public boolean isShoot(){
@@ -137,6 +143,8 @@ public class Cell implements Serializable {
     /**
      * Permet de savoir si c'est la case où se trouve le monstre
      * @return True si la monstre est présent, false sinon
+     * @see CellEvent
+     * @see CellEvent#isMonster()
      */
     public boolean isMonster(){
         return this.ce.isMonster();
@@ -145,6 +153,8 @@ public class Cell implements Serializable {
     /**
      * Permet de savoir si cette case est un mur
      * @return True si c'est un mur, false sinon
+     * @see CellEvent
+     * @see CellEvent#isWall()
      */
     public boolean isWall(){
         return this.ce.isWall();
@@ -153,6 +163,8 @@ public class Cell implements Serializable {
     /**
      * <p>Permet de savoir si cette case est vide</p>
      * @return True si elle est vide, false sinon
+     * @see CellEvent
+     * @see CellEvent#isEmpty()
      */
     public boolean isEmpty(){
         return this.ce.isEmpty();
@@ -161,6 +173,8 @@ public class Cell implements Serializable {
     /**
      * <p>Permet de savoir si cette case est la sortie</p>
      * @return True si c'est la sortie, False sinon.
+     * @see CellEvent
+     * @see CellEvent#isExit()
      */
     public boolean isExit(){
         return this.ce.isExit();

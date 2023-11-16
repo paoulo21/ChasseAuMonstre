@@ -139,7 +139,7 @@ public class HunterView extends PlateauStage {
      * <p>Fonction permettant d'afficher les cases avec ou sans image</p>
      * @param img si on veut afficher une image ou non
      */
-    private void showImage(boolean img) {
+    public void showImage(boolean img) {
         if(img){
             displayMonster(true);
             displayWall(true);

@@ -19,7 +19,7 @@ public class Hunter extends Player {
      * @see List
      * @see ArrayList
      */
-    private List<Coordinate> bullet = new ArrayList<Coordinate>();
+    private List<Coordinate> bullet = new ArrayList<>();
     /**
      * La stratégie du chasseur
      */
@@ -121,7 +121,7 @@ public class Hunter extends Player {
     /**
      * @return une chaine de caractère contenant le nom du chasseur et le nom de sa classe
      * @see Player#getName()
-     * @see Class#getName()
+     * @see Class#getSimpleName()
      */
     @Override
     public String toString(){

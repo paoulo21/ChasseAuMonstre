@@ -15,11 +15,12 @@ import fr.univlille.iutinfo.cam.player.perception.ICoordinate;
  * @see ICellEvent
  */
 public class CellEvent implements ICellEvent, Serializable{
+    private static final long serialVersionUID = 1L;
     /**
      * La coordonnée de la case
      * @see ICoordinate
      */
-    private ICoordinate coordinate;
+    private ICoordinate coordinate; // Compliant, Address is serializable
     /**
      * L'information de la case
      * @see CellInfo
@@ -75,6 +76,14 @@ public class CellEvent implements ICellEvent, Serializable{
      */
     public ICoordinate getCoord(){
         return this.coordinate;
+    }
+
+    /**
+     * Permet de modifier la coordonnée de la case
+     * @param coordinate la coordonnée de la case à modifier
+     */
+    public void setCoordinate(ICoordinate coordinate) {
+        this.coordinate = coordinate;
     }
 
     /**
