@@ -49,9 +49,23 @@ public class Settings extends Stage {
 
     private boolean isMusicOn;
 
+    private boolean isImageOn;
+
     private Button music;
 
+    private Button image;
+
+    private Button cancel;
+
     protected MediaPlayer media_player;
+
+    private static final String PATH = "src/main/resources/";
+
+    private static final int TITLE = 20;
+
+    private static final int SUBTITLE = 13;
+
+    private static final int TEXT = 10;
 
     /**
      *  <p>Constructeur par défaut du menu</p>
@@ -61,18 +75,10 @@ public class Settings extends Stage {
     }
 
     private void playHitSound(String fileName){
-        // .mp3 / .m4a / .mpeg / ...
-		String path = "src/main/resources/" + fileName + ".mp3";
+		String path = PATH + fileName + ".mp3";
 		Media media = new Media(new File(path).toURI().toString());
 		media_player = new MediaPlayer(media);
 		MediaView viewer = new MediaView(media_player);
-
-		// Ajuster automatiquement la vue vidéo à la taille de la scène :
-		DoubleProperty width = viewer.fitWidthProperty();
-		DoubleProperty height = viewer.fitHeightProperty();
-		width.bind(Bindings.selectDouble(viewer.sceneProperty(), "width"));
-		height.bind(Bindings.selectDouble(viewer.sceneProperty(), "height"));
-		viewer.setPreserveRatio(true);
 
 		StackPane root = new StackPane();
 		root.getChildren().add(viewer);
@@ -90,11 +96,11 @@ public class Settings extends Stage {
         setTitle("Parametres");
 
         AnchorPane root = new AnchorPane();
-        root.setPrefSize(250, 800);
+        root.setPrefSize(250, 600);
 
         VBox content = new VBox();
-        content.setSpacing(5);
-        content.setLayoutX(3);
+        content.setSpacing(10);
+        content.setLayoutX(5);
         content.setLayoutY(0);
 
         confirm = new Button("Confirmer");
@@ -102,6 +108,24 @@ public class Settings extends Stage {
             parent.game = new Game(sizeTabY.getValue(),sizeTabX.getValue(),new Monster(nameMonster.getText()),new Hunter(nameHunter.getText()));
             hide();
             parent.hide();
+        });
+        cancel = new Button("Annuler");
+        cancel.setOnAction(event -> {
+            hide();
+            parent.show();
+        });
+        image = new Button("On");
+        image.setOnAction(event -> {
+            if(isImageOn){
+                isImageOn = false;
+                image.setText("Off");
+            
+
+            }else{
+                isImageOn = true;
+                image.setText("On");
+               
+            }
         });
         music = new Button("On");
         music.setOnAction(event -> {
@@ -113,6 +137,7 @@ public class Settings extends Stage {
                 isMusicOn = true;
                 music.setText("On");
                 playHitSound("test");
+                System.out.println("Chemin du fichier audio : " + media_player.getMedia().getSource());
             }
         });
 
@@ -122,18 +147,17 @@ public class Settings extends Stage {
         nameHunter = new TextField();
 
         content.getChildren().addAll(
-            createLabel("Partie personalisée", 20),
-            createLabel("Longueur du plateau du plateau"),
+            createLabel("Partie personalisée", TITLE),
+            createLabel("Longueur du plateau", SUBTITLE),
             sizeTabX,
-            createLabel("Hauteur du plateau"),
+            createLabel("Hauteur du plateau", SUBTITLE),
             sizeTabY,
-            createLabel("Monstre"),
-            createLabelAndTextField("Nom", nameMonster),
-            createLabel("Chasseur"),
-            createLabelAndTextField("Nom", nameHunter),
-            createLabel("Musique"),
+            createLabelAndTextField("Nom du monstre", nameMonster, SUBTITLE),
+            createLabelAndTextField("Nom du chasseur", nameHunter, SUBTITLE),
+            createLabel("Musique",SUBTITLE),
             music,
-            confirm
+            confirm,
+            cancel
         );
 
         root.getChildren().add(content);
@@ -145,16 +169,12 @@ public class Settings extends Stage {
     private Label createLabel(String text, double fontSize) {
         Label label = new Label(text);
         label.setFont(new Font(fontSize));
-        label.setPadding(new Insets(0, 0, 20, 0));
+        label.setPadding(new Insets(0, 0, 5, 0));
         return label;
     }
 
-    private Label createLabel(String text) {
-        return createLabel(text, 10);
-    }
-
-    private VBox createLabelAndTextField(String labelText, TextField textField) {
-        Label label = createLabel(labelText);
+    private VBox createLabelAndTextField(String labelText, TextField textField,int size) {
+        Label label = createLabel(labelText,size );
         textField.setPrefWidth(200);
         VBox container = new VBox();
         container.setSpacing(10);
