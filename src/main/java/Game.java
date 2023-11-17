@@ -59,6 +59,7 @@ public class Game extends Subject{
      * Le tour actuel de la partie
      */
     private int turn;
+    private boolean winMonster = false;
 
     /**
      * Constructeur avec des paramètres
@@ -273,9 +274,12 @@ public class Game extends Subject{
      * @return si le monstre à gagné
      */
     public boolean isWinMonster(){
-        return this.getCoordinateCellInfo(CellInfo.MONSTER).equals(CellInfo.EXIT);
+        return (this.getCoordinateCellInfo(CellInfo.MONSTER).equals(CellInfo.EXIT)||winMonster);
     }
 
+    public void setWinMonster(boolean winMonster) {
+        this.winMonster = winMonster;
+    }
 
     /**
      * <p>La méthode qui permet de savoir si le chasseur à gagné</p>
@@ -432,6 +436,8 @@ public class Game extends Subject{
                 this.gameTreeMap.replace(this.monster.getCoordinate(this.monster.getMonsterList().size()), new Cell('M', new CellEvent(new Coordinate(toRow,toCol), CellInfo.MONSTER)));
                 this.gameTreeMap.replace(this.monster.getCoordinate(this.monster.getMonsterList().size()-1), new Cell('E', new CellEvent(new Coordinate(toRow,toCol), CellInfo.EMPTY)));
                 return true;
+            }else if (gameTreeMap.get(new Coordinate(toRow,toCol)).getInfoCell()==CellInfo.EXIT){
+                System.out.println("Sortie trouvé !");
             }else{
                 System.out.println("Déplacement impossible !");
             }

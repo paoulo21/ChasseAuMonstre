@@ -1,6 +1,7 @@
 package main.javafx;
 
 import java.util.List;
+import java.util.Objects;
 
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
 import javafx.scene.paint.Color;
@@ -193,6 +194,10 @@ public class MonsterView extends PlateauStage {
          * @param toCol La colonne de la cellule de destination du monstre
          */
         public void moveMonster(int toRow,int toCol){
+            if (Objects.equals(game.whereExit(), new Coordinate(toRow, toCol))) {
+                game.setWinMonster(true);
+                buttonChangeTurn.setVisible(true);
+            }
         if (!super.game.getIsTurnHunter() && !hasMoved) {
             if (super.game.moveMonster(toRow, toCol)) {
                 setRecColor(this.monsterRow, this.monsterCol, Color.RED);
@@ -203,6 +208,8 @@ public class MonsterView extends PlateauStage {
                 initializeMonsterView();
                 buttonChangeTurn.setVisible(true);
                 game.monsterMove(toRow,toCol);
+
+
             }
 
         }else{
