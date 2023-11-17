@@ -25,7 +25,7 @@ public class HunterView extends PlateauStage {
      */
     private List<Coordinate> discover;
 
-    private static final String PATH_TO_IMG = "src/main/resources/textures";
+    private static final String PATH_TO_IMG = "src/main/resources/textures/";
     private static String texture ;
     /**
      * Constructeur par défaut
