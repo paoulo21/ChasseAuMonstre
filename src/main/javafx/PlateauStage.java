@@ -6,6 +6,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
@@ -103,6 +104,7 @@ public class PlateauStage extends Stage implements Observer {
     public static int getSizeDefaut() {
         return SIZE_DEFAUT;
     }
+    public Label currentTurn;
 
     /**
      * Fonction instanciant la grille de jeu affichant la fenetre
@@ -112,7 +114,8 @@ public class PlateauStage extends Stage implements Observer {
         buttonChangeTurn = new Button("Finir son tour");
         buttonChangeTurn.setOnAction(event -> game.notifyMonsterMove()); // Gestionnaire d'événements pour le bouton
         buttonChangeTurn.setVisible(false); // Le bouton est initialement invisible
-        VBox buttonBox = new VBox(grid, buttonChangeTurn);
+        currentTurn = new Label("Tour 1");
+        VBox buttonBox = new VBox(currentTurn,grid, buttonChangeTurn);
         // Crée la scène
         Scene scene = new Scene(buttonBox);
         this.setScene(scene);
@@ -314,7 +317,7 @@ public class PlateauStage extends Stage implements Observer {
 
     @Override
     public void update(Subject subj) {
-
+        currentTurn.setText("Tour "+ game.getTurn());
     }
 
     @Override

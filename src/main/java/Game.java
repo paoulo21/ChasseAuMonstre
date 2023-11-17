@@ -55,6 +55,10 @@ public class Game extends Subject{
      * Si c'est le tour du chasseur (par défaut c'est le tour du chasseur)
      */
     private static boolean isTurnHunter = true;
+    /**
+     * Le tour actuel de la partie
+     */
+    private int turn;
 
     /**
      * Constructeur avec des paramètres
@@ -76,6 +80,7 @@ public class Game extends Subject{
         }
         this.monster = monster;
         this.hunter = hunter;
+        turn = 1;
     }
 
     /**
@@ -165,6 +170,17 @@ public class Game extends Subject{
      */
     public static void setTurnHunter(boolean isTurnHunter) {
         Game.isTurnHunter = isTurnHunter;
+    }
+
+    public int getTurn() {
+        return turn;
+    }
+
+    public void setTurn(int turn) {
+        this.turn = turn;
+    }
+    public void incrementTurn() {
+        setTurn(turn+1);
     }
 
     /**
@@ -310,12 +326,13 @@ public class Game extends Subject{
      * <p>La méthode qui permet de notifier le déplacement du monstre au chasseur</p>
      */
     public void notifyMonsterMove(){
-        notifyObservers();
         if (isTurnHunter) {
             isTurnHunter = false;
         }else{
             isTurnHunter = true;
+            incrementTurn();
         }
+        notifyObservers();
     }
 
     /**
