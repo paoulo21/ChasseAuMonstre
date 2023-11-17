@@ -51,14 +51,7 @@ public class Sound extends Application {
     }
 
 
-    public static void main(String[] args) {
-        String path = "src/main/resources/sounds/jump.mp3";
-        Sound s = new Sound(path);
-        while (true) {
-            s.runSong();
-        }
 
-    }
 
     @Override
     public void start(javafx.stage.Stage primaryStage) {
