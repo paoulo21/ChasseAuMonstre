@@ -1,6 +1,5 @@
 package main.javafx;
 
-import org.junit.jupiter.engine.Constants;
 
 import javafx.application.Application;
 import javafx.geometry.Insets;

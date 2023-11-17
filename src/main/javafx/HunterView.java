@@ -80,6 +80,7 @@ public class HunterView extends PlateauStage {
                 hasshot = true;
                 buttonChangeTurn.setVisible(true);
                 clickedCell.getShot(game.getTurn());
+                game.hunterShoot(row,col);
             } else {
                 System.out.println("Déplacement impossible : la case est null");
             }

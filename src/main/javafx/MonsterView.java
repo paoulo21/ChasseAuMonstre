@@ -168,7 +168,7 @@ public class MonsterView extends PlateauStage {
 
     /**
      * Fonction qui permet d'afficher les images ou non
-     * @param show si on veut afficher les images ou non
+     *
      */
     public void showImage(){
         displayMonster();
@@ -201,7 +201,8 @@ public class MonsterView extends PlateauStage {
                 this.monsterCol = toCol;
                 initializePlateau("Monster");
                 initializeMonsterView();
-                buttonChangeTurn.setVisible(true); 
+                buttonChangeTurn.setVisible(true);
+                game.monsterMove(toRow,toCol);
             }
 
         }else{
