@@ -1,7 +1,6 @@
 
 package main.javafx;
 import javafx.application.Application;
-import javafx.beans.property.ReadOnlyIntegerProperty;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 
@@ -35,21 +34,32 @@ public class Sound extends Application {
     }
 
     public void runSong() {
-        songFinished = false; 
+        songFinished = false;
 
-        playSong();
+        // Utilisation d'un nouveau thread pour éviter les problèmes avec JavaFX Media
+        Thread songThread = new Thread(() -> {
+            playSong();
 
-        while (!songFinished) {
-            try {
-                Thread.sleep(100);  
-            } catch (InterruptedException e) {
-                e.printStackTrace();
+            while (!songFinished) {
+                try {
+                    Thread.sleep(100);
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
             }
-        }
 
-        stopSong();
+            stopSong();
+        });
+
+        songThread.start();
     }
 
+
+    public static void main(String[] args) {
+        Sound s = new Sound("src/main/resources/sounds/jump.mp3");
+
+        s.runSong();
+    }
 
 
 
