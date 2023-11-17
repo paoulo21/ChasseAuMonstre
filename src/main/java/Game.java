@@ -407,7 +407,7 @@ public class Game extends Subject{
         Coordinate[] listCoo  = this.generatePossibleToMove();
 
         for (int i = 0; i < listCoo.length; i++) {
-            if (listCoo[i].equals(coo) && this.gameTreeMap.get(listCoo[i]).getInfoCell() != CellInfo.WALL &&  this.gameTreeMap.get(listCoo[i]).getInfoCell() != CellInfo.EXIT) {
+            if (listCoo[i].equals(coo) && this.gameTreeMap.get(listCoo[i]).getInfoCell() != CellInfo.WALL ) {
                 return true;        
             }
         }
