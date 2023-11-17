@@ -136,8 +136,11 @@ public class Cell implements Serializable {
      * @see CellEvent#getTurn()
      * @return True si la cellule a été tiré, false sinon
      */
-    public boolean isShoot(){
+    public boolean isShot(){
         return this.ce.getTurn() != 0;
+    }
+    public void getShot(int turn){
+        setTurn(turn);
     }
 
     /**

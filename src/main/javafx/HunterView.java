@@ -74,11 +74,12 @@ public class HunterView extends PlateauStage {
             Coordinate clickedCoordinate = new Coordinate(row , col);
             Cell clickedCell = gameTreeMap.get(clickedCoordinate);
 
-            if (clickedCell != null ) {
+            if (clickedCell != null) {
                 showCase(row,col);
                 this.discover.add(new Coordinate(row,col));
                 hasshot = true;
                 buttonChangeTurn.setVisible(true);
+                clickedCell.getShot(game.getTurn());
             } else {
                 System.out.println("Déplacement impossible : la case est null");
             }
