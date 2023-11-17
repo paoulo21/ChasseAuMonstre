@@ -24,6 +24,7 @@ import main.java.actors.Hunter;
 import main.java.actors.Monster;
 
 import java.io.File;
+import java.util.Arrays;
 
 public class Settings extends Stage {
 
@@ -85,49 +86,29 @@ public class Settings extends Stage {
             youSure.showAndWait().filter(response -> response == youSure.getButtonTypes().get(0)).ifPresent(response -> hide());
             parent.show();
         });
-        list = new ListView<>();
-        ObservableList<String> items = FXCollections.observableArrayList("Default", "Cuphead", "Undertale");
-        list.setItems(items);
 
         image = new Button("Désactiver");
-        image.setOnAction(event -> {
-            if (!isImageOn) {
-                isImageOn = true;
-                image.setText("Activer");
-                items.forEach(item -> {
-                    switch (item.toLowerCase()) {
-                        case "undertale":
-                            MonsterView.setTexture("undertale");
-                            HunterView.setTexture("undertale");
-                            break;
-                        case "cuphead":
-                            HunterView.setTexture("cuphead");
-                            break;
-                        default:
-                            HunterView.setTexture("/default/");
-                    }
-                });
-            } else {
-                isImageOn = false;
-                image.setText("Désactiver");
-            }
-        });
+
+
+        // Choix Pack Texture : 
+        String directoryPath = "src/main/resources/textures";
+        File directory = new File(directoryPath);
+        File[] directories = directory.listFiles(File::isDirectory);
+        ObservableList<String> items = FXCollections.observableArrayList();
+        if (directories != null) {
+            items.add("default");
+            Arrays.stream(directories).forEach(file -> items.add(file.getName()));
+            
+        }
+        ListView listView = new ListView<>(items);
+        listView.getSelectionModel().selectFirst();
+        listView.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {PlateauStage.setTexturePackName(newValue.toString());});
+        // Fin CHoix Pack Texture
 
         music = new Button("On");
         music.setOnAction(event -> {
-            if (isMusicOn) {
-                isMusicOn = false;
-                music.setText("Off");
-                if (media_player != null) {
-                    Media media = media_player.getMedia();
-                    media_player.stop();
-                } else {
-                    System.err.println("Le lecteur multimédia n'est pas initialisé.");
-                }
-            } else {
-                isMusicOn = true;
-                music.setText("On");
-            }
+            Sound s = new Sound("src/main/resources/sounds/test.mp3");
+            s.runSong();
         });
 
         sizeTabX = new Spinner<>(PlateauStage.getSizeMin(), PlateauStage.getSizeMax(), PlateauStage.getSizeDefaut());
@@ -145,8 +126,7 @@ public class Settings extends Stage {
                 createLabelAndNode("Nom du monstre", nameMonster, SUBTITLE),
                 createLabelAndNode("Nom du chasseur", nameHunter, SUBTITLE),
                 createNodeWithTitle("Musique", createButtonBox(music)),
-                createNodeWithTitle("Image", createButtonBox(image)),
-                createNodeWithTitle("Mode de jeu", list),
+                createNodeWithTitle("Mode de jeu", listView),
                 createNodeWithTitle("", buttonBox)
         );
 

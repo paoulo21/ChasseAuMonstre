@@ -63,6 +63,10 @@ public class PlateauStage extends Stage implements Observer {
     protected Button buttonChangeTurn;
     private double sizeRec;
 
+
+    protected static String texturePackName;
+    protected static String pathTexturePack = "src/main/resources/textures/";
+    protected static boolean isImage;
     
     /**
      * Constructeur avec un parametre Game
@@ -328,4 +332,41 @@ public class PlateauStage extends Stage implements Observer {
     public void update(Subject subj, Object data) {
         this.gameTreeMap = (TreeMap<Coordinate, Cell>) data;
     }
+
+
+    public static String getTexturePackName(){
+        return PlateauStage.texturePackName;
+    }
+
+    public static String getPathTexturePack(){
+        return PlateauStage.pathTexturePack;
+    }
+
+    public static boolean getIsImg(){
+        return PlateauStage.isImage;
+    }
+
+
+    public static void setTexturePackName(String texturePackName){
+        System.out.println(texturePackName);
+        PlateauStage.texturePackName = texturePackName;
+        PlateauStage.isImage = setIsImg(texturePackName);
+        System.out.println("les image sont : " + PlateauStage.getIsImg());
+        PlateauStage.setPathTexturePack(texturePackName);
+    }
+
+    private static void setPathTexturePack(String pathTexturePack){
+        PlateauStage.pathTexturePack += PlateauStage.getTexturePackName() + "/";
+    }
+
+
+    private static boolean setIsImg(String s){
+        if (s.equals("default")) {
+            return false;
+        }else{
+            return true;
+        }
+    }
+
+
 }
