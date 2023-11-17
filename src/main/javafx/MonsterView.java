@@ -172,17 +172,14 @@ public class MonsterView extends PlateauStage {
             displayMonster(true);
             displayWall(true);
             displayEmpty(true);
+            //generateNearbyCell(true);
             displayExit(true);
         }else{
             displayMonster(false);
             displayWall(false);
             displayEmpty(false);
-            generateNearbyCell(false);
+            //generateNearbyCell(false);
             displayExit(false);
-        }
-        printPossibleMove = printPossibleMove ? false : true;
-        if(printPossibleMove){
-            generateNearbyCell(true);
         }
 
         

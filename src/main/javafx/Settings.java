@@ -48,27 +48,13 @@ public class Settings extends Stage {
     private static final int SUBTITLE = 13;
     private static final int TEXT = 10;
     private ListView<String> list ;
+    private String texturePack;
 
     public Settings(Menu parent) {
         initialize(parent);
     }
 
-    private void playHitSound() {
-        try {
-            Media media = new Media(new File(AUDIO_PATH).toURI().toString());
 
-            if (media_player != null) {
-                media_player.stop();
-                media_player.dispose();
-            }
-
-            media_player = new MediaPlayer(media);
-            media_player.play();
-        } catch (Exception e) {
-            e.printStackTrace();
-            System.out.println("Erreur lors de la lecture du fichier audio");
-        }
-    }
 
     public void initialize(Menu parent) {
         initModality(Modality.WINDOW_MODAL);
@@ -85,7 +71,6 @@ public class Settings extends Stage {
         content.setSpacing(5);
 
         confirm = new Button("Confirmer");
-        playHitSound();
         confirm.setOnAction(event -> {
             parent.game = new Game(sizeTabY.getValue(), sizeTabX.getValue(), new Monster(nameMonster.getText()), new Hunter(nameHunter.getText()));
             hide();
@@ -142,7 +127,6 @@ public class Settings extends Stage {
             } else {
                 isMusicOn = true;
                 music.setText("On");
-                playHitSound();
             }
         });
 
