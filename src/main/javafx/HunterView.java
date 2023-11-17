@@ -25,6 +25,8 @@ public class HunterView extends PlateauStage {
      */
     private List<Coordinate> discover;
 
+    private static final String PATH_TO_IMG = "src/main/resources/textures";
+    private static String texture ;
 
     /**
      * Constructeur par défaut
@@ -46,6 +48,14 @@ public class HunterView extends PlateauStage {
             hasshot = false;
             buttonChangeTurn.setVisible(false);
         });
+    }
+
+    public static String getTexture() {
+        return texture;
+    }
+
+    public static void setTexture(String img) {
+        texture ="/" + img +"/";
     }
     /**
      * Fonction gérant le clic sur une case de la grille
@@ -80,7 +90,7 @@ public class HunterView extends PlateauStage {
         Coordinate coord = discover.get(discover.size());
         if (coord != null && coord.equals(CellInfo.WALL)) {
             if(img){
-                setRecImageBis(coord.getRow(),coord.getCol(),"src/main/resources/wall.png");
+                setRecImageBis(coord.getRow(),coord.getCol(),PATH_TO_IMG + texture +"wall.png");
             }else{
                 super.setRecColor(coord.getRow(),coord.getCol(), Color.GRAY);
             }
@@ -95,7 +105,7 @@ public class HunterView extends PlateauStage {
         Coordinate coord = discover.get(discover.size());
         if (coord != null && coord.equals(CellInfo.WALL)) {
             if(img){
-                setRecImageBis(coord.getRow(),coord.getCol(),"src/main/resources/empty.png");
+                setRecImageBis(coord.getRow(),coord.getCol(),PATH_TO_IMG + texture + "empty.png");
             }else{
                 super.setRecColor(coord.getRow(),coord.getCol(), Color.WHITE);
             }
@@ -119,7 +129,7 @@ public class HunterView extends PlateauStage {
         Coordinate coord = discover.get(discover.size());
         if (coord != null && coord.equals(CellInfo.WALL)) {
             if(img){
-                setRecImageBis(coord.getRow(),coord.getCol(),"src/main/resources/monster.png");
+                setRecImageBis(coord.getRow(),coord.getCol(),PATH_TO_IMG + texture + "monster.png");
             }else{
                 super.setRecColor(coord.getRow(),coord.getCol(), Color.RED);
             }
@@ -139,7 +149,7 @@ public class HunterView extends PlateauStage {
      * <p>Fonction permettant d'afficher les cases avec ou sans image</p>
      * @param img si on veut afficher une image ou non
      */
-    private void showImage(boolean img) {
+    public void showImage(boolean img) {
         if(img){
             displayMonster(true);
             displayWall(true);

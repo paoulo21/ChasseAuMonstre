@@ -19,7 +19,7 @@ public class Hunter extends Player {
      * @see List
      * @see ArrayList
      */
-    private List<Coordinate> hunter = new ArrayList<Coordinate>();
+    private List<Coordinate> bullet = new ArrayList<>();
     /**
      * La stratégie du chasseur
      */
@@ -47,8 +47,8 @@ public class Hunter extends Player {
      * Permet de récupéré la liste de coordonée du chasseur
      * @return La liste des coordonnées des cases tirées par le chasseur
      */
-    public List<Coordinate> gethunter() {
-        return this.hunter;
+    public List<Coordinate> getHunter() {
+        return this.bullet;
     }
 
     /**
@@ -64,7 +64,7 @@ public class Hunter extends Player {
      * @return La taille de la liste des coordonnées tirées par le chasseur
      */
     public int size(){
-        return this.hunter.size();
+        return this.bullet.size();
     }
 
     /**
@@ -74,10 +74,10 @@ public class Hunter extends Player {
      */
     public Coordinate getCoordinate(int index) {
         try {
-            return this.hunter.get(index);
+            return this.bullet.get(index);
         } catch (IndexOutOfBoundsException e) {
             System.out.print(e.getMessage() +" : L'index donné est en dehors de la liste des coordonnées tirées par le chasseur, voici la derniere coordonnée tirée : ");
-            return this.hunter.get(hunter.size() - 1);
+            return this.bullet.get(bullet.size() - 1);
         }
     }
 
@@ -91,7 +91,7 @@ public class Hunter extends Player {
         if(!coordinate.isValid()){
             throw new IllegalArgumentException("La coordonnée donnée n'est pas valide");
         }
-        this.hunter.add(coordinate);
+        this.bullet.add(coordinate);
         return true;
     }
 
@@ -104,10 +104,10 @@ public class Hunter extends Player {
      * 
      */
     public void resetHunter(){
-        if(!this.hunter.isEmpty()){
+        if(!this.bullet.isEmpty()){
             System.out.println("La liste était déja vide");
         }
-        this.hunter.clear();
+        this.bullet.clear();
         System.out.println("La liste est maintenant vide");
     }
 
@@ -115,13 +115,13 @@ public class Hunter extends Player {
      * @return Le nombre de cases tirées par le chasseur
      */
     public int getNbCoordinate() {
-        return this.hunter.size();
+        return this.bullet.size();
     }
 
     /**
      * @return une chaine de caractère contenant le nom du chasseur et le nom de sa classe
      * @see Player#getName()
-     * @see Class#getName()
+     * @see Class#getSimpleName()
      */
     @Override
     public String toString(){
