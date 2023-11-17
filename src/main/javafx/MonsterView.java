@@ -36,6 +36,7 @@ public class MonsterView extends PlateauStage {
     private static final String PATH_TO_IMG = "src/main/resources/textures";
     private String texture = "/default/";
     
+    private final String[]  DIRCTION_ROWS = new String[]{"up.png","left.png","right.png","down.png"};
     /**
      * Constructeur avec un parametre Game
      * @param game le jeu
@@ -141,21 +142,13 @@ public class MonsterView extends PlateauStage {
     private void generateNearbyCell(boolean img){
         Coordinate[] listCoo  = super.game.generatePossibleToMove();
         if(printPossibleMove){
-            for (Coordinate coo : listCoo) {
+            for (int i = 0; i < listCoo.length ; i++) {
+                Coordinate coo = listCoo[i];
                 int adjRow = coo.getRow();
                 int adjCol = coo.getCol();
                 if (super.game.getCell(adjRow, adjCol) !=null && super.game.getCell(adjRow, adjCol).getInfoCell().equals(CellInfo.EMPTY)){
-                    if(listCoo[0].getRow() == adjRow && listCoo[0].getCol() == adjCol){
-                        super.setRecImage(listCoo[0].getRow(), listCoo[0].getCol() , PATH_TO_IMG + texture + "up.png");
-                    }
-                    if(listCoo[1].getRow() == adjRow && listCoo[1].getCol() == adjCol){
-                        super.setRecImage(listCoo[1].getRow(), listCoo[1].getCol() , PATH_TO_IMG + texture + "left.png");
-                    }
-                    if(listCoo[2].getRow() == adjRow && listCoo[2].getCol() == adjCol){
-                        super.setRecImage(listCoo[2].getRow(), listCoo[2].getCol() , PATH_TO_IMG + texture + "right.png");
-                    }
-                    if(listCoo[3].getRow() == adjRow && listCoo[3].getCol() == adjCol){
-                        super.setRecImage(listCoo[3].getRow(), listCoo[3].getCol() , PATH_TO_IMG + texture + "down.png");
+                    if(coo.getRow() == adjRow && coo.getCol() == adjCol){
+                        super.setRecImage(coo.getRow(), coo.getCol() , PATH_TO_IMG + texture + DIRCTION_ROWS[i]);
                     }
                 }
             }
