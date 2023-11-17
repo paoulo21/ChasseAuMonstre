@@ -33,7 +33,9 @@ public class MonsterView extends PlateauStage {
     /**
      * Constante qui permet de stocker le chemin vers les images
      */
-    private static final String PATH_TO_IMG = "src/main/resources/";
+    private static final String PATH_TO_IMG = "src/main/resources/textures";
+    private static String texture = "/default/";
+
     
 
     /**
@@ -76,13 +78,24 @@ public class MonsterView extends PlateauStage {
     }
 
 
+    public String toString() {
+        return "/" + texture + "/";
+    }
+
+    public String toStringPath(){
+        return PATH_TO_IMG + texture.toString();
+    }
+    public static void setTexture(String img) {
+        texture ="/" + img +"/";
+    }
 
     /**
      * Fonction qui permet d'afficher le monstre
      */
     private void displayMonster(boolean img){
         if(img){
-        setRecImageBis(monsterRow,monsterCol,"src/main/resources/monster.png");
+            setRecImageBis(monsterRow,monsterCol,PATH_TO_IMG + this.texture.toString() +"monster.png");
+            System.out.println(PATH_TO_IMG + this.texture.toString() +"monster.png");
         }else{
             setRecColor(monsterRow, monsterCol, Color.RED);
         }
