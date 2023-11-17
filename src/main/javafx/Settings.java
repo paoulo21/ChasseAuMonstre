@@ -54,7 +54,6 @@ public class Settings extends Stage {
     }
 
     private void playHitSound() {
-        System.out.println();
         try {
             Media media = new Media(new File(AUDIO_PATH).toURI().toString());
 
@@ -102,7 +101,7 @@ public class Settings extends Stage {
             parent.show();
         });
         list = new ListView<>();
-        ObservableList<String> items =FXCollections.observableArrayList ("Default", "Cuphead", "Undertale");
+        ObservableList<String> items = FXCollections.observableArrayList("Default", "Cuphead", "Undertale");
         list.setItems(items);
 
         image = new Button("Désactiver");
@@ -112,21 +111,17 @@ public class Settings extends Stage {
                 image.setText("Activer");
                 items.forEach(item -> {
                     switch (item.toLowerCase()) {
-                    case "undertale":
-                        MonsterView.setTexture("undertale");
-                        HunterView.setTexture("undertale");
-                        break;
-                    case "cuphead":
-                        //MonsterView.setTexture("cuphead");
-                        HunterView.setTexture("cuphead");
-                        break;
-                    default:
-                        //MonsterView.setTexture("default");
-                        HunterView.setTexture("/default/");
-                }
+                        case "undertale":
+                            MonsterView.setTexture("undertale");
+                            HunterView.setTexture("undertale");
+                            break;
+                        case "cuphead":
+                            HunterView.setTexture("cuphead");
+                            break;
+                        default:
+                            HunterView.setTexture("/default/");
+                    }
                 });
-                
-
             } else {
                 isImageOn = false;
                 image.setText("Désactiver");
@@ -144,12 +139,10 @@ public class Settings extends Stage {
                 } else {
                     System.err.println("Le lecteur multimédia n'est pas initialisé.");
                 }
-                media_player.stop();
             } else {
                 isMusicOn = true;
                 music.setText("On");
                 playHitSound();
-                System.out.println("Chemin du fichier audio : " + media_player.getMedia().getSource());
             }
         });
 
@@ -159,19 +152,18 @@ public class Settings extends Stage {
         nameHunter = new TextField();
 
         HBox buttonBox = createButtonBox(confirm, cancel);
-        buttonBox.setSpacing(10);  // Espacement entre les boutons
+        buttonBox.setSpacing(10);
 
         content.getChildren().addAll(
-            createLabel("Partie personalisée", TITLE),
-            createLabelAndNode("Longueur du plateau", sizeTabX, SUBTITLE),
-            createLabelAndNode("Hauteur du plateau", sizeTabY, SUBTITLE),
-            createLabelAndNode("Nom du monstre", nameMonster, SUBTITLE),
-            createLabelAndNode("Nom du chasseur", nameHunter, SUBTITLE),
-            createNodeWithTitle("Musique", createButtonBox(music)),
-            createNodeWithTitle("Image", createButtonBox(image)),
-            createNodeWithTitle("Mode de jeu", list),
-            createNodeWithTitle("", buttonBox)
-
+                createLabelAndNode("Partie personnalisée", buttonBox, TITLE),
+                createLabelAndNode("Longueur du plateau", sizeTabX, SUBTITLE),
+                createLabelAndNode("Hauteur du plateau", sizeTabY, SUBTITLE),
+                createLabelAndNode("Nom du monstre", nameMonster, SUBTITLE),
+                createLabelAndNode("Nom du chasseur", nameHunter, SUBTITLE),
+                createNodeWithTitle("Musique", createButtonBox(music)),
+                createNodeWithTitle("Image", createButtonBox(image)),
+                createNodeWithTitle("Mode de jeu", list),
+                createNodeWithTitle("", buttonBox)
         );
 
         root.add(content, 0, 0);
@@ -180,21 +172,9 @@ public class Settings extends Stage {
         setScene(scene);
     }
 
-    private VBox createNodeWithTitle(String title, Node node) {
-        Label label = new Label(title);
-        label.setFont(new Font(SUBTITLE));
-        label.setPadding(new Insets(10, 0, 0, 0));
-        
-        VBox container = new VBox();
-        container.getChildren().add(label);
-        container.getChildren().add(node);
-        
-        return container;
-    }
-
     private HBox createLabelAndNode(String labelText, Node node, int size) {
         Label label = createLabel(labelText, size);
-        HBox container = new HBox(10);  // Espacement horizontal entre le label et le nœud
+        HBox container = new HBox(10);
         container.getChildren().addAll(label, node);
         return container;
     }
@@ -211,10 +191,15 @@ public class Settings extends Stage {
         return label;
     }
 
-    private TextField createTextField(String promptText) {
-        TextField textField = new TextField();
-        textField.setPromptText(promptText);
-        textField.setPrefWidth(200);
-        return textField;
+    private VBox createNodeWithTitle(String title, Node node) {
+        Label label = new Label(title);
+        label.setFont(new Font(SUBTITLE));
+        label.setPadding(new Insets(10, 0, 0, 0));
+
+        VBox container = new VBox();
+        container.getChildren().add(label);
+        container.getChildren().add(node);
+
+        return container;
     }
 }

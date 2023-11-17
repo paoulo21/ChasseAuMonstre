@@ -1,5 +1,8 @@
 package main.java;
 
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.Scanner;
 
 import fr.univlille.iutinfo.cam.player.monster.IMonsterStrategy;
@@ -20,20 +23,61 @@ public class MonsterStrategy implements IMonsterStrategy{
      * la vue du monstre
      */
     private boolean[][] view;
-
     private Game g;
+    private Map<Integer,Coordinate> parcours = new HashMap<>();
 
     @Override
     public Coordinate play() {
         return new Coordinate(1,1);
-       /* Scanner sc = new Scanner(System.in);
-        int x;
-        int y;
-        System.out.println("Saisissez la coordonée de la case où vous souhaitez vous déplacez (une par une):");
-        x = sc.nextInt();
-        y = sc.nextInt();
-        Coordinate c = new Coordinate(x,y);
-        return c;*/ 
+    }
+
+    public void initParcours(){
+        boolean complete = false;
+        List<Coordinate> wall = this.g.getWallCoordinate();
+        Coordinate exit = this.g.whereExit();
+        Coordinate startMonster = this.g.getMonsterCoordinate();
+        this.parcours.put(0, startMonster);
+        int diffRow = 0;
+        int diffCol = 0;
+        while(!complete){
+            startMonster = this.parcours.get(this.parcours.size() - 1);
+            if(startMonster.equals(exit)){
+                complete = true;
+            }else{
+                diffRow = startMonster.getRow() - exit.getRow();
+                diffCol = startMonster.getCol() - exit.getCol();
+                if(diffRow != 0){
+                    if(diffRow < 0){
+                        if(!presentTab(wall, new Coordinate(startMonster.getRow() + 1, startMonster.getCol()))){
+                            this.parcours.put(this.parcours.size(),new Coordinate(startMonster.getRow() + 1, startMonster.getCol()));
+                        }
+                    }else if(diffRow > 0){
+                        if(!presentTab(wall, new Coordinate(startMonster.getRow() - 1, startMonster.getCol()))){
+                            this.parcours.put(this.parcours.size(),new Coordinate(startMonster.getRow() - 1, startMonster.getCol()));
+                        }
+                    }
+                }else if(diffCol != 0){
+                    if(diffCol < 0){
+                        if(!presentTab(wall, new Coordinate(startMonster.getRow(), startMonster.getCol() + 1))){
+                            this.parcours.put(this.parcours.size(),new Coordinate(startMonster.getRow(), startMonster.getCol() + 1));
+                        }
+                    }else if(diffCol > 0){
+                        if(!presentTab(wall, new Coordinate(startMonster.getRow(), startMonster.getCol() - 1))){
+                            this.parcours.put(this.parcours.size(),new Coordinate(startMonster.getRow(), startMonster.getCol() - 1));
+                        }
+                    }
+                }
+            } 
+        }
+    }
+
+    public boolean presentTab(List<Coordinate> tab, Coordinate elem){
+        for(int i=0; i<tab.size(); i++){
+            if(tab.get(i).equals(elem)){
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override

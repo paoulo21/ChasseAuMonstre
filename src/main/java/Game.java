@@ -203,7 +203,7 @@ public class Game extends Subject{
     }
 
     /**
-     * <p>La méthode qui permet de savoir si le monstre est présent sur le plateau</p>
+     * <p>La méthode qui permet de connaître la coordonée du monstre sur le plateau</p>
      * @return la coordonnée du monstre
      */
     public Coordinate isMonster(){
@@ -414,6 +414,10 @@ public class Game extends Subject{
         return false;
     }
 
+    /**
+     * <p>La méthode qui permet d'obtenir une liste de Coordinate </p>
+     * Cette méthode permet de retourner la liste de coordonées des murs présent sur le plateau
+     */
     public List<Coordinate> getWallCoordinate(){
         List<Coordinate> tab = new ArrayList<>();
         for(int x = 0; x<this.sizeX; x++){
@@ -426,7 +430,10 @@ public class Game extends Subject{
         return tab;
     }
 
-
+    /**
+     * <p>La méthode qui permet d'obtenir une liste de Coordinate </p>
+     * Cette méthode permet de retourner la liste de coordonées des cases vides du plateau
+     */
     public List<Coordinate> getEmpty(){
         List<Coordinate> tab = new ArrayList<>();
         for(int x = 0; x<this.sizeX; x++){
@@ -437,6 +444,14 @@ public class Game extends Subject{
             }
         }
         return tab;
+    }
+
+    /**
+     * <p>La méthode qui permet d'obtenir une Coordinate </p>
+     * Cette méthode permet de retourner la coordonée de la sortie sur le plateau
+     */
+    public Coordinate whereExit(){
+        return this.getCoordinateCellInfo(CellInfo.EXIT);
     }
 
     /**
