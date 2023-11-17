@@ -51,6 +51,11 @@ Contacts :
 * Ajout de tests
 
 # Illies DOUHAB #
+* Creation de la class Sound
+* Implementation des TexturePack
+* Amelioration et Optimisation de la class Settings
+* Refactoring de code
+* Ajout son des actions monstre et chasseur
 
 # Manel BOUMANSOUR #
 * Ajout méthode dans Game
