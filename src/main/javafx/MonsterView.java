@@ -34,7 +34,7 @@ public class MonsterView extends PlateauStage {
      * Constante qui permet de stocker le chemin vers les images
      */
     private static final String PATH_TO_IMG = "src/main/resources/textures";
-    private static String texture;
+    private String texture = "/default/";
     
     /**
      * Constructeur avec un parametre Game
@@ -75,10 +75,14 @@ public class MonsterView extends PlateauStage {
         initializeMonsterView();
     }
 
-    public static String getTexture() {
-        return texture;
+    public String toString() {
+        return "/" + this.texture + "/";
     }
-    public static void setTexture(String img) {
+
+    public String toStringPath(){
+        return PATH_TO_IMG + this.texture.toString();
+    }
+    public void setTexture(String img) {
         texture ="/" + img +"/";
     }
 
@@ -87,7 +91,7 @@ public class MonsterView extends PlateauStage {
      */
     private void displayMonster(boolean img){
         if(img){
-        setRecImageBis(monsterRow,monsterCol,PATH_TO_IMG + texture +"monster.png");
+        setRecImageBis(monsterRow,monsterCol,PATH_TO_IMG + this.texture.toString() +"monster.png");
         }else{
             setRecColor(monsterRow, monsterCol, Color.RED);
         }
@@ -99,7 +103,7 @@ public class MonsterView extends PlateauStage {
     public void displayWall(boolean img){
         if(img){
             for (int i = 0; i < super.game.getWallCoordinate().size(); i++) {
-                setRecImageBis(super.game.getWallCoordinate().get(i).getRow(),super.game.getWallCoordinate().get(i).getCol(),PATH_TO_IMG + texture + "wall.png");
+                setRecImageBis(super.game.getWallCoordinate().get(i).getRow(),super.game.getWallCoordinate().get(i).getCol(),PATH_TO_IMG + this.texture.toString() + "wall.png");
             }
         }else{
             for (int i = 0; i < super.game.getWallCoordinate().size(); i++) {
