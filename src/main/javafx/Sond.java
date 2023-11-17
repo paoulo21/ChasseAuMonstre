@@ -18,10 +18,10 @@ public class Sond extends Application {
 
     @Override
     public void start(Stage primaryStage) {
-        String audioFilePath = "src/main/resources/sounds/test.mp3";
+        String audioFilePath = "src/main/resources/sounds/shoot.mp3";
         Media media = new Media(new File(audioFilePath).toURI().toString());
         MediaPlayer mediaPlayer = new MediaPlayer(media);
-		
+
         Button playButton = new Button("Play");
 		Button stopButton = new Button("Stop");
 		Button exitButton = new Button("Exit");
