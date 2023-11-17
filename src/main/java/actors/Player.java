@@ -1,4 +1,4 @@
-package main.java;
+package main.java.actors;
 
 /**
  * <p>La classe qui initialise un joueur.</p>
@@ -47,8 +47,8 @@ public class Player {
      * @see Player#name
      * @return Le nouveau nom du joueur.
      */
-    public String setName(String name) {
-        return this.name = name;
+    public void setName(String newName) {
+        this.name = newName;
     }
 
     /**

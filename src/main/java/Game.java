@@ -5,7 +5,8 @@ import java.util.List;
 import java.util.Random;
 import java.util.Scanner;
 import java.util.TreeMap;
-
+import main.java.actors.Hunter;
+import main.java.actors.Monster;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
 
 /**

@@ -1,4 +1,4 @@
-package main.java;
+package main.java.strategy;
 
 import java.util.HashMap;
 import java.util.List;
@@ -8,6 +8,8 @@ import java.util.Scanner;
 import fr.univlille.iutinfo.cam.player.monster.IMonsterStrategy;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent;
 import fr.univlille.iutinfo.cam.player.perception.ICoordinate;
+import main.java.Coordinate;
+import main.java.Game;
 
 /**
  * <p>La classe qui gere la startégie du monstre.</p>

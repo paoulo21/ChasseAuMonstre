@@ -20,8 +20,8 @@ import javafx.scene.text.Font;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import main.java.Game;
-import main.java.Hunter;
-import main.java.Monster;
+import main.java.actors.Hunter;
+import main.java.actors.Monster;
 
 import java.io.File;
 
