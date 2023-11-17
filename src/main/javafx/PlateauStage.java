@@ -1,6 +1,7 @@
 package main.javafx;
 
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
+import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
@@ -15,10 +16,12 @@ import javafx.scene.paint.Color;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Text;
+import javafx.scene.text.TextAlignment;
 import javafx.stage.Stage;
 import main.java.*;
 
 import java.io.File;
+import java.util.ArrayList;
 import java.util.TreeMap;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -116,6 +119,7 @@ public class PlateauStage extends Stage implements Observer {
         buttonChangeTurn.setVisible(false); // Le bouton est initialement invisible
         currentTurn = new Label("Tour 1");
         VBox buttonBox = new VBox(currentTurn,grid, buttonChangeTurn);
+        buttonBox.setAlignment(Pos.CENTER);
         // Crée la scène
         Scene scene = new Scene(buttonBox);
         this.setScene(scene);
