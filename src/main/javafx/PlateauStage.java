@@ -25,6 +25,10 @@ import java.util.ArrayList;
 import java.util.TreeMap;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+
+import javafx.application.Application;
+import javafx.scene.media.Media;
+import javafx.scene.media.MediaPlayer;
 /**
  * <p>Classe créant le plateau de jeu</p>
  * @author <a href="mailto:hocine.chebout.etu@univ-lille.fr">Hocine CHEBOUT</a>
