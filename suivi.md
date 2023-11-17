@@ -46,5 +46,7 @@ Contacts :
 
 # Manel BOUMANSOUR #
 * Ajout méthode dans Game
+* Ajoute javadoc dans Game
+* Ajout javadoc dans MonsterStrategy
 
 # Paul-Louis GOMIS #
