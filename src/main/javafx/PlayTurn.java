@@ -39,10 +39,16 @@ public class PlayTurn extends Application implements Observer{
 
 	@Override
 	public void update(Subject subj) {
-		stage = hunterView ? mv : hv;
-        Stage oldStage = hunterView ? hv : mv;
-        openModalWindow(stage,oldStage);
-        hunterView = !hunterView;
+        if (g.isFinish()){
+            mv.showPopup(g.finishGame());
+            hv.show();
+            mv.show();
+        } else {
+            stage = hunterView ? mv : hv;
+            Stage oldStage = hunterView ? hv : mv;
+            openModalWindow(stage, oldStage);
+            hunterView = !hunterView;
+        }
 	}
 
 	@Override

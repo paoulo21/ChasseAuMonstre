@@ -16,19 +16,12 @@ import javafx.scene.paint.Color;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Text;
-import javafx.scene.text.TextAlignment;
 import javafx.stage.Stage;
 import main.java.*;
 
 import java.io.File;
-import java.util.ArrayList;
 import java.util.TreeMap;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
 
-import javafx.application.Application;
-import javafx.scene.media.Media;
-import javafx.scene.media.MediaPlayer;
 /**
  * <p>Classe créant le plateau de jeu</p>
  * @author <a href="mailto:hocine.chebout.etu@univ-lille.fr">Hocine CHEBOUT</a>
@@ -123,7 +116,7 @@ public class PlateauStage extends Stage implements Observer {
     public void initializePlateau(String name) {
         grid = createGrid(sizeX,sizeY);
         buttonChangeTurn = new Button("Finir son tour");
-        buttonChangeTurn.setOnAction(event -> game.notifyMonsterMove()); // Gestionnaire d'événements pour le bouton
+        buttonChangeTurn.setOnAction(event -> game.notifyTurnChange()); // Gestionnaire d'événements pour le bouton
         buttonChangeTurn.setVisible(false); // Le bouton est initialement invisible
         currentTurn = new Label("Tour 1");
         VBox buttonBox = new VBox(currentTurn,grid, buttonChangeTurn);

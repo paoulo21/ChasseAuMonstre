@@ -282,7 +282,7 @@ public class Game extends Subject{
      * @return si le chasseur à gagné
      */
     public boolean isWinHunter(){
-        return this.hunter.getCoordinate(this.hunter.size() - 1).equals(this.monster.getCoordinate(this.monster.size() - 1));
+        return (this.hunter.getCoordinate(this.hunter.size() - 1).equals(this.monster.getCoordinate(this.monster.size() - 1))&& !isTurnHunter);
     }
 
     /**
@@ -325,7 +325,7 @@ public class Game extends Subject{
     /**
      * <p>La méthode qui permet de notifier le déplacement du monstre au chasseur</p>
      */
-    public void notifyMonsterMove(){
+    public void notifyTurnChange(){
         if (isTurnHunter) {
             isTurnHunter = false;
         }else{
@@ -333,6 +333,13 @@ public class Game extends Subject{
             incrementTurn();
         }
         notifyObservers();
+    }
+
+    public void hunterShoot(int row,int col){
+        hunter.addCoordinate(new Coordinate(row,col));
+    }
+    public void monsterMove(int row,int col){
+        monster.addCoordinate(new Coordinate(row,col));
     }
 
     /**
