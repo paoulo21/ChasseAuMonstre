@@ -1,184 +1,205 @@
 package main.javafx;
 
-import java.io.File;
-
-import javafx.beans.binding.Bindings;
-import javafx.beans.property.DoubleProperty;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.geometry.Insets;
+import javafx.scene.Node;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
 import javafx.scene.control.Spinner;
 import javafx.scene.control.TextField;
-import javafx.scene.input.MouseEvent;
-import javafx.scene.layout.AnchorPane;
-import javafx.scene.layout.StackPane;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
-import javafx.scene.media.MediaView;
-import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import main.java.Game;
-import main.java.Hunter;
-import main.java.Monster;
+import main.java.actors.Hunter;
+import main.java.actors.Monster;
+
+import java.io.File;
 
 public class Settings extends Stage {
-    /**
-     * Bouton permettant de confirmer le changement de parametre
-     */
+
     private Button confirm;
-    /**
-     * Champ de texte permettant de rentrer la longueur du plateau
-     */
     private Spinner<Integer> sizeTabX;
-    /**
-     * Champ de texte permettant de rentrer la hauteur du plateau
-     */
     private Spinner<Integer> sizeTabY;
-    /**
-     * Champ de texte permettant de rentrer le nom du joueur du monstre
-     */
+    private Spinner<String> texture;
     private TextField nameMonster;
-    /**
-     * Champ de texte permettant de rentrer le nom du joueur du chasseur
-     */
     private TextField nameHunter;
-
     private boolean isMusicOn;
-
     private boolean isImageOn;
-
     private Button music;
-
     private Button image;
-
     private Button cancel;
-
+    private Alert youSure;
     protected MediaPlayer media_player;
 
-    private static final String PATH = "src/main/resources/";
-
+    private static final String PATH = "src/main/resources/sounds/";
+    private static final String FILE_NAME = "test.mp3";
+    private static final String AUDIO_PATH = PATH + FILE_NAME;
     private static final int TITLE = 20;
-
     private static final int SUBTITLE = 13;
-
     private static final int TEXT = 10;
+    private ListView<String> list ;
 
-    /**
-     *  <p>Constructeur par défaut du menu</p>
-     */
     public Settings(Menu parent) {
         initialize(parent);
     }
 
-    private void playHitSound(String fileName){
-		String path = PATH + fileName + ".mp3";
-		Media media = new Media(new File(path).toURI().toString());
-		media_player = new MediaPlayer(media);
-		MediaView viewer = new MediaView(media_player);
+    private void playHitSound() {
+        try {
+            Media media = new Media(new File(AUDIO_PATH).toURI().toString());
 
-		StackPane root = new StackPane();
-		root.getChildren().add(viewer);
+            if (media_player != null) {
+                media_player.stop();
+                media_player.dispose();
+            }
 
-		// Création de la scène :
-		media_player.play();
-	}
+            media_player = new MediaPlayer(media);
+            media_player.play();
+        } catch (Exception e) {
+            e.printStackTrace();
+            System.out.println("Erreur lors de la lecture du fichier audio");
+        }
+    }
 
-    /**
-     * initialise le menu
-     */
     public void initialize(Menu parent) {
         initModality(Modality.WINDOW_MODAL);
         initOwner(parent);
         setTitle("Parametres");
+        setResizable(false);
 
-        AnchorPane root = new AnchorPane();
-        root.setPrefSize(250, 600);
+        GridPane root = new GridPane();
+        root.setVgap(10);
+        root.setHgap(10);
+        root.setPadding(new Insets(10));
 
         VBox content = new VBox();
-        content.setSpacing(10);
-        content.setLayoutX(5);
-        content.setLayoutY(0);
+        content.setSpacing(5);
 
         confirm = new Button("Confirmer");
+        playHitSound();
         confirm.setOnAction(event -> {
-            parent.game = new Game(sizeTabY.getValue(),sizeTabX.getValue(),new Monster(nameMonster.getText()),new Hunter(nameHunter.getText()));
+            parent.game = new Game(sizeTabY.getValue(), sizeTabX.getValue(), new Monster(nameMonster.getText()), new Hunter(nameHunter.getText()));
             hide();
             parent.hide();
         });
+
         cancel = new Button("Annuler");
+        youSure = new Alert(Alert.AlertType.INFORMATION, "Vos préférences seront sauvegardées jusqu'à la fermeture du jeu.");
+        youSure.setTitle("Retour");
+        youSure.setHeaderText("Retour au menu principal");
         cancel.setOnAction(event -> {
-            hide();
+            youSure.showAndWait().filter(response -> response == youSure.getButtonTypes().get(0)).ifPresent(response -> hide());
             parent.show();
         });
-        image = new Button("On");
-        image.setOnAction(event -> {
-            if(isImageOn){
-                isImageOn = false;
-                image.setText("Off");
-            
+        list = new ListView<>();
+        ObservableList<String> items = FXCollections.observableArrayList("Default", "Cuphead", "Undertale");
+        list.setItems(items);
 
-            }else{
+        image = new Button("Désactiver");
+        image.setOnAction(event -> {
+            if (!isImageOn) {
                 isImageOn = true;
-                image.setText("On");
-               
+                image.setText("Activer");
+                items.forEach(item -> {
+                    switch (item.toLowerCase()) {
+                        case "undertale":
+                            MonsterView.setTexture("undertale");
+                            HunterView.setTexture("undertale");
+                            break;
+                        case "cuphead":
+                            HunterView.setTexture("cuphead");
+                            break;
+                        default:
+                            HunterView.setTexture("/default/");
+                    }
+                });
+            } else {
+                isImageOn = false;
+                image.setText("Désactiver");
             }
         });
+
         music = new Button("On");
         music.setOnAction(event -> {
-            if(isMusicOn){
+            if (isMusicOn) {
                 isMusicOn = false;
                 music.setText("Off");
-                media_player.stop();
-            }else{
+                if (media_player != null) {
+                    Media media = media_player.getMedia();
+                    media_player.stop();
+                } else {
+                    System.err.println("Le lecteur multimédia n'est pas initialisé.");
+                }
+            } else {
                 isMusicOn = true;
                 music.setText("On");
-                playHitSound("test");
-                System.out.println("Chemin du fichier audio : " + media_player.getMedia().getSource());
+                playHitSound();
             }
         });
 
-        sizeTabX = new Spinner<>(PlateauStage.getSizeMin(),PlateauStage.getSizeMax(),PlateauStage.getSizeDefaut());
-        sizeTabY = new Spinner<>(PlateauStage.getSizeMin(),PlateauStage.getSizeMax(),PlateauStage.getSizeDefaut());
+        sizeTabX = new Spinner<>(PlateauStage.getSizeMin(), PlateauStage.getSizeMax(), PlateauStage.getSizeDefaut());
+        sizeTabY = new Spinner<>(PlateauStage.getSizeMin(), PlateauStage.getSizeMax(), PlateauStage.getSizeDefaut());
         nameMonster = new TextField();
         nameHunter = new TextField();
 
+        HBox buttonBox = createButtonBox(confirm, cancel);
+        buttonBox.setSpacing(10);
+
         content.getChildren().addAll(
-            createLabel("Partie personalisée", TITLE),
-            createLabel("Longueur du plateau", SUBTITLE),
-            sizeTabX,
-            createLabel("Hauteur du plateau", SUBTITLE),
-            sizeTabY,
-            createLabelAndTextField("Nom du monstre", nameMonster, SUBTITLE),
-            createLabelAndTextField("Nom du chasseur", nameHunter, SUBTITLE),
-            createLabel("Musique",SUBTITLE),
-            music,
-            confirm,
-            cancel
+                createLabelAndNode("Partie personnalisée", buttonBox, TITLE),
+                createLabelAndNode("Longueur du plateau", sizeTabX, SUBTITLE),
+                createLabelAndNode("Hauteur du plateau", sizeTabY, SUBTITLE),
+                createLabelAndNode("Nom du monstre", nameMonster, SUBTITLE),
+                createLabelAndNode("Nom du chasseur", nameHunter, SUBTITLE),
+                createNodeWithTitle("Musique", createButtonBox(music)),
+                createNodeWithTitle("Image", createButtonBox(image)),
+                createNodeWithTitle("Mode de jeu", list),
+                createNodeWithTitle("", buttonBox)
         );
 
-        root.getChildren().add(content);
+        root.add(content, 0, 0);
 
-        Scene scene = new Scene(root, 250, 600);
+        Scene scene = new Scene(root, 300, 600);
         setScene(scene);
+    }
+
+    private HBox createLabelAndNode(String labelText, Node node, int size) {
+        Label label = createLabel(labelText, size);
+        HBox container = new HBox(10);
+        container.getChildren().addAll(label, node);
+        return container;
+    }
+
+    private HBox createButtonBox(Button... buttons) {
+        HBox buttonBox = new HBox(10);
+        buttonBox.getChildren().addAll(buttons);
+        return buttonBox;
     }
 
     private Label createLabel(String text, double fontSize) {
         Label label = new Label(text);
         label.setFont(new Font(fontSize));
-        label.setPadding(new Insets(0, 0, 5, 0));
         return label;
     }
 
-    private VBox createLabelAndTextField(String labelText, TextField textField,int size) {
-        Label label = createLabel(labelText,size );
-        textField.setPrefWidth(200);
+    private VBox createNodeWithTitle(String title, Node node) {
+        Label label = new Label(title);
+        label.setFont(new Font(SUBTITLE));
+        label.setPadding(new Insets(10, 0, 0, 0));
+
         VBox container = new VBox();
-        container.setSpacing(10);
-        container.getChildren().addAll(label, textField);
+        container.getChildren().add(label);
+        container.getChildren().add(node);
+
         return container;
     }
 }

@@ -13,7 +13,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import main.java.Coordinate;
-import main.java.Hunter;
+import main.java.actors.Hunter;
 
 public class TestHunter {
 

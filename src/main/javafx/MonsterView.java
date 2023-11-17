@@ -34,8 +34,12 @@ public class MonsterView extends PlateauStage {
      * Constante qui permet de stocker le chemin vers les images
      */
     private static final String PATH_TO_IMG = "src/main/resources/textures";
-    private static String texture;
+
+    private static String texture = "/default/";
+
+
     
+    private final String[]  DIRCTION_ROWS = new String[]{"up.png","left.png","right.png","down.png"};
     /**
      * Constructeur avec un parametre Game
      * @param game le jeu
@@ -75,9 +79,14 @@ public class MonsterView extends PlateauStage {
         initializeMonsterView();
     }
 
-    public static String getTexture() {
-        return texture;
+    public String toString() {
+        return "/" + texture + "/";
     }
+
+    public String toStringPath(){
+        return PATH_TO_IMG + texture.toString();
+    }
+
     public static void setTexture(String img) {
         texture ="/" + img +"/";
     }
@@ -87,7 +96,9 @@ public class MonsterView extends PlateauStage {
      */
     private void displayMonster(boolean img){
         if(img){
-        setRecImageBis(monsterRow,monsterCol,PATH_TO_IMG + texture +"monster.png");
+            setRecImageBis(monsterRow,monsterCol,PATH_TO_IMG + this.texture.toString() +"monster.png");
+            System.out.println(PATH_TO_IMG + this.texture.toString() +"monster.png");
+            setRecImageBis(monsterRow,monsterCol,PATH_TO_IMG + this.texture.toString() +"monster.png");
         }else{
             setRecColor(monsterRow, monsterCol, Color.RED);
         }
@@ -99,7 +110,7 @@ public class MonsterView extends PlateauStage {
     public void displayWall(boolean img){
         if(img){
             for (int i = 0; i < super.game.getWallCoordinate().size(); i++) {
-                setRecImageBis(super.game.getWallCoordinate().get(i).getRow(),super.game.getWallCoordinate().get(i).getCol(),PATH_TO_IMG + texture + "wall.png");
+                setRecImageBis(super.game.getWallCoordinate().get(i).getRow(),super.game.getWallCoordinate().get(i).getCol(),PATH_TO_IMG + this.texture.toString() + "wall.png");
             }
         }else{
             for (int i = 0; i < super.game.getWallCoordinate().size(); i++) {
@@ -137,21 +148,13 @@ public class MonsterView extends PlateauStage {
     private void generateNearbyCell(boolean img){
         Coordinate[] listCoo  = super.game.generatePossibleToMove();
         if(printPossibleMove){
-            for (Coordinate coo : listCoo) {
+            for (int i = 0; i < listCoo.length ; i++) {
+                Coordinate coo = listCoo[i];
                 int adjRow = coo.getRow();
                 int adjCol = coo.getCol();
                 if (super.game.getCell(adjRow, adjCol) !=null && super.game.getCell(adjRow, adjCol).getInfoCell().equals(CellInfo.EMPTY)){
-                    if(listCoo[0].getRow() == adjRow && listCoo[0].getCol() == adjCol){
-                        super.setRecImage(listCoo[0].getRow(), listCoo[0].getCol() , PATH_TO_IMG + texture + "up.png");
-                    }
-                    if(listCoo[1].getRow() == adjRow && listCoo[1].getCol() == adjCol){
-                        super.setRecImage(listCoo[1].getRow(), listCoo[1].getCol() , PATH_TO_IMG + texture + "left.png");
-                    }
-                    if(listCoo[2].getRow() == adjRow && listCoo[2].getCol() == adjCol){
-                        super.setRecImage(listCoo[2].getRow(), listCoo[2].getCol() , PATH_TO_IMG + texture + "right.png");
-                    }
-                    if(listCoo[3].getRow() == adjRow && listCoo[3].getCol() == adjCol){
-                        super.setRecImage(listCoo[3].getRow(), listCoo[3].getCol() , PATH_TO_IMG + texture + "down.png");
+                    if(coo.getRow() == adjRow && coo.getCol() == adjCol){
+                        super.setRecImage(coo.getRow(), coo.getCol() , PATH_TO_IMG + texture + DIRCTION_ROWS[i]);
                     }
                 }
             }

@@ -15,12 +15,12 @@ Contacts :
 * Ajout des condtions de victoire
 * Ajout et modification de la javadoc
 * Mise a jour du Readme.md
-* ajout de test
+* Ajout de test
 * Résolution du probleme "code en franglais"
 * Optimization du code
-* re-écrécriture du rapport d'analyse pour envoi
-* creation des images
-* ajout des images dans le jeu (vue du monstre)
+* Re-écrécriture du rapport d'analyse pour envoi
+* Creation des images
+* Ajout des images dans le jeu (vue du monstre)
 
 # Illies DOUHAB #
 * Correction du "franglais" MonsterView 
@@ -41,10 +41,20 @@ Contacts :
 ## Semaine du 13 novembre ##
 
 # Hocine CHEBOUT #
+* Ajout de parametre supplémentaire dans les menus du jeu
+* Javadoc
+* Gestion des conflits git
+* Reorganisation du projet
+* Refactorisation du code
+* Ajout de différent pack de textures
+* Recherche sur la lecture de média (mp3, mp4, etc...)
+* Ajout de tests
 
 # Illies DOUHAB #
 
 # Manel BOUMANSOUR #
 * Ajout méthode dans Game
+* Ajoute javadoc dans Game
+* Ajout javadoc dans MonsterStrategy
 
 # Paul-Louis GOMIS #

@@ -27,7 +27,6 @@ public class HunterView extends PlateauStage {
 
     private static final String PATH_TO_IMG = "src/main/resources/textures";
     private static String texture ;
-
     /**
      * Constructeur par défaut
      */
@@ -50,13 +49,20 @@ public class HunterView extends PlateauStage {
         });
     }
 
+    public String toString() {
+        return "/" + texture + "/";
+    }
+
+    public String toStringPath(){
+        return PATH_TO_IMG + texture.toString();
+    }
+    public static void setTexture(String img) {
+        texture ="/" + img +"/";
+    }
     public static String getTexture() {
         return texture;
     }
 
-    public static void setTexture(String img) {
-        texture ="/" + img +"/";
-    }
     /**
      * Fonction gérant le clic sur une case de la grille
      * @param row la coordonnée de la ligne

@@ -1,4 +1,6 @@
-package main.java;
+package main.java.strategy;
+
+import main.java.Cell;
 
 /**
  * <p>La classe qui initialise la stratégie du chasseur.</p>

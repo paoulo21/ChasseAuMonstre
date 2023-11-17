@@ -39,18 +39,22 @@ public class Menu extends Stage {
 
         play = new Button("Partie par défaut");
         play.setOnAction(event -> playParty());
+
         Settings set = new Settings(this);
         settings = new Button("Partie personnalisée");
         settings.setOnAction(event -> set.showAndWait());
+
         confirm = new Alert(Alert.AlertType.CONFIRMATION, "Voulez-vous vraiment quitter le jeu ?");
         exit = new Button("Quitter");
         exit.setOnAction(event -> confirm.showAndWait().filter(response -> response == confirm.getButtonTypes().get(0)).ifPresent(response -> System.exit(0)));
+        rules = new Button("Règles du jeu");
         Label title = new Label("Chasse au monstre");
         title.setFont(new Font(20));
         content.getChildren().addAll(
             title,
             play,
             settings,
+            rules,
             exit
         );
 

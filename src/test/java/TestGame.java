@@ -16,8 +16,8 @@ import org.junit.jupiter.api.Test;
 
 import main.java.Coordinate;
 import main.java.Game;
-import main.java.Hunter;
-import main.java.Monster;
+import main.java.actors.Hunter;
+import main.java.actors.Monster;
 
 public class TestGame {
     Game g1;

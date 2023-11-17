@@ -1,8 +1,10 @@
-package main.java;
+package main.java.actors;
 
 import java.util.ArrayList;
 import java.util.List;
 
+import main.java.Coordinate;
+import main.java.strategy.MonsterStrategy;
 import fr.univlille.iutinfo.cam.player.perception.ICoordinate;
 
 /**
