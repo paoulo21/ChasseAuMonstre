@@ -59,6 +59,10 @@ public class MonsterView extends PlateauStage {
             hasMoved = false;
             buttonChangeTurn.setVisible(false);
         });
+        displayWall();
+        displayEmpty();
+        displayExit();
+        displayMonster();
 
         
     }
@@ -183,13 +187,7 @@ public class MonsterView extends PlateauStage {
      * Fonction qui permet d'afficher les images ou non
      *
      */
-    public void showImage(){
-        displayMonster();
-        displayWall();
-        displayEmpty();
-        displayExit();
 
-    }
 
     /**
      * Permet d'initialiser la vue du monstre
@@ -197,7 +195,6 @@ public class MonsterView extends PlateauStage {
     public void initializeMonsterView(){
         this.monsterRow = super.game.getMonsterCoordinate().getRow();
         this.monsterCol = super.game.getMonsterCoordinate().getCol();
-        showImage();
     }
 
 
@@ -210,18 +207,18 @@ public class MonsterView extends PlateauStage {
             game.setWinMonster(true);
             buttonChangeTurn.setVisible(true);
         }
+
         if (!super.game.getIsTurnHunter() && !hasMoved) {
             if (super.game.moveMonster(toRow, toCol)) {
-                setRecColor(this.monsterRow, this.monsterCol, Color.RED);
-                this.hasMoved = true;
-                this.monsterRow = toRow;
-                this.monsterCol = toCol;
-                initializePlateau("Monster");
-                initializeMonsterView();
+                if (isImage) {
+                    super.setRecImage(this.monsterRow, this.monsterCol, pathTexturePack + "empty.png");
+                    super.setRecImage(toRow, toCol, pathTexturePack + "monster.png");
+                }else{
+                    super.setRecColor(this.monsterRow, this.monsterCol, Color.WHITE);
+                    super.setRecColor(toRow, toCol, Color.RED);
+                }
                 buttonChangeTurn.setVisible(true);
-                game.monsterMove(toRow,toCol);
-
-
+                
             }
 
         }else{
