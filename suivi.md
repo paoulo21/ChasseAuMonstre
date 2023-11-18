@@ -56,6 +56,8 @@ Contacts :
 * Amelioration et Optimisation de la class Settings
 * Refactoring de code
 * Ajout son des actions monstre et chasseur
+* Ajout de Javadoc
+* Correction de bug
 
 # Manel BOUMANSOUR #
 * Ajout méthode dans Game

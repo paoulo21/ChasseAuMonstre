@@ -35,6 +35,9 @@ public class Menu extends Stage {
         initialize();
     }
 
+    /**
+     * Initilise la page du menu
+     */
     public void initialize() {
         setTitle("CHASSE AU MONSTRE");
         setResizable(false);
@@ -74,6 +77,10 @@ public class Menu extends Stage {
     }
 
 
+    /**
+     * Affiche une page de PopUp
+     * @param filePath le chemin vers un fichier texte
+     */
     private void showPopup(String filePath) {
         Stage popupStage = new Stage();
         popupStage.initModality(Modality.APPLICATION_MODAL);
@@ -97,6 +104,11 @@ public class Menu extends Stage {
 
 
 
+    /**
+     * Recupere le contenu d'un fichier texte
+     * @param filePath chemin vers le fichier texte
+     * @return le contenu du fichier
+     */
     private String readFile(String filePath) {
         StringBuilder content = new StringBuilder();
         try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
