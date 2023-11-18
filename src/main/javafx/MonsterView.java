@@ -220,6 +220,7 @@ public class MonsterView extends PlateauStage {
                 this.monsterRow = toRow;
                 this.monsterCol = toCol;
                 buttonChangeTurn.setVisible(true);
+                this.hasMoved = true;
                 
             }
 
