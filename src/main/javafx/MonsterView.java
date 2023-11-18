@@ -60,7 +60,6 @@ public class MonsterView extends PlateauStage {
             buttonChangeTurn.setVisible(false);
         });
 
-        System.out.println("chemin : " + texture + " isIage : " + this.img);
         
     }
 
@@ -107,7 +106,6 @@ public class MonsterView extends PlateauStage {
     private void displayMonster(){
         if(img){
             setRecImageBis(monsterRow,monsterCol, this.getStringPathTexturePack() +"monster.png");
-            System.out.println(this.getStringPathTexturePack() +"monster.png");
             setRecImageBis(monsterRow,monsterCol,this.getStringPathTexturePack() +"monster.png");
         }else{
             setRecColor(monsterRow, monsterCol, Color.RED);
