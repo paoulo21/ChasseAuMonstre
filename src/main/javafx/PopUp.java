@@ -14,7 +14,7 @@ public class PopUp {
     public PopUp(String text){
         Stage popupStage = new Stage();
         popupStage.initModality(Modality.APPLICATION_MODAL);
-        popupStage.setTitle("Règles");
+        popupStage.setTitle("Règles du jeu");
         VBox popupVBox = new VBox(10);
 
         Label textArea = new Label(text);
