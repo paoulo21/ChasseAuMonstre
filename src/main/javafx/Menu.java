@@ -57,7 +57,7 @@ public class Menu extends Stage {
         exit = new Button("Quitter");
         exit.setOnAction(event -> confirm.showAndWait().filter(response -> response == confirm.getButtonTypes().get(0)).ifPresent(response -> System.exit(0)));
         rules = new Button("Règles du jeu");
-        rules.setOnAction(e->showPopup("src/main/resources/rules.txt"));
+        rules.setOnAction(e->new PopUp(readFile("src/main/resources/rules.txt")));
         Label title = new Label("Chasse au monstre");
         title.setFont(new Font(20));
         content.getChildren().addAll(
@@ -76,31 +76,6 @@ public class Menu extends Stage {
         hide();
     }
 
-
-    /**
-     * Affiche une page de PopUp
-     * @param filePath le chemin vers un fichier texte
-     */
-    private void showPopup(String filePath) {
-        Stage popupStage = new Stage();
-        popupStage.initModality(Modality.APPLICATION_MODAL);
-        popupStage.setTitle("Règles");
-
-        VBox popupVBox = new VBox(10);
-
-        Label textArea = new Label(readFile(filePath));
-        textArea.setWrapText(true);
-
-        Button closeButton = new Button("Fermer");
-        closeButton.setOnAction(e -> popupStage.close());
-
-        popupVBox.getChildren().addAll(textArea, closeButton);
-
-        Scene popupScene = new Scene(popupVBox, 300, 200);
-        popupStage.setScene(popupScene);
-
-        popupStage.showAndWait();
-    }
 
 
 
