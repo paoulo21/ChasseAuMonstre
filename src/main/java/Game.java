@@ -54,7 +54,7 @@ public class Game extends Subject{
     /**
      * Si c'est le tour du chasseur (par défaut c'est le tour du chasseur)
      */
-    private static boolean isTurnHunter = true;
+    private static boolean isTurnHunter = false;
     /**
      * Le tour actuel de la partie
      */

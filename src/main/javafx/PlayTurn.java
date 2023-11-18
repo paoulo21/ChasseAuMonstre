@@ -23,7 +23,7 @@ public class PlayTurn extends Application implements Observer{
     Game g;
     HunterView hv;
     MonsterView mv;
-    boolean hunterView = true;
+    boolean hunterView = false;
     Menu menu;
 
     @Override
@@ -39,7 +39,7 @@ public class PlayTurn extends Application implements Observer{
 
 	@Override
 	public void update(Subject subj) {
-        if (g.isFinish()){
+        if (g.getTurn() > 2 && g.isFinish() ){
             mv.showPopup(g.finishGame());
             hv.show();
             mv.show();
@@ -92,7 +92,7 @@ public class PlayTurn extends Application implements Observer{
         g.attach(hv);
         g.attach(mv);
         g.attach(this);
-        hv.show();
+        mv.show();
     }
 
 }
