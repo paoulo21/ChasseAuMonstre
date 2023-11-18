@@ -72,8 +72,8 @@ public class PlayTurn extends Application implements Observer{
         modalStage.setAlwaysOnTop(true);
         VBox modalLayout = new VBox(20);
         modalLayout.setAlignment(Pos.CENTER);
-        Scene modalScene = new Scene(modalLayout, 150, 70);
-        Label modalLabel = new Label("Tour "+ g.getTurn() +". Au " + (!hunterView ? "chasseur" : "monstre") + " de jouer !");
+        Scene modalScene = new Scene(modalLayout, 180, 80);
+        Label modalLabel = new Label("Tour "+ g.getTurn() +"  Au " + (!hunterView ? "chasseur" : "monstre") + " de jouer !");
         Button okButton = new Button("OK");
 
         okButton.setOnAction(event -> {

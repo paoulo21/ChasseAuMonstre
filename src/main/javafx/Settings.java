@@ -7,8 +7,10 @@ import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
+import javafx.scene.control.Slider;
 import javafx.scene.control.Spinner;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
@@ -40,26 +42,23 @@ public class Settings extends Stage {
     private Button image;
     private Button cancel;
     private Alert youSure;
-    protected MediaPlayer media_player;
+    private MediaPlayer mediaPlayer;
+    private Slider volumeChoice ;
 
     private static final String PATH = "src/main/resources/sounds/";
-    private static final String FILE_NAME = "test.mp3";
-    private static final String AUDIO_PATH = PATH + FILE_NAME;
     private static final int TITLE = 20;
     private static final int SUBTITLE = 13;
     private static final int TEXT = 10;
-    private ListView<String> list ;
+    private ListView<String> list;
     private String texturePack;
+
+    // Volume initial
+    private double initialVolume = 50.0;
 
     public Settings(Menu parent) {
         initialize(parent);
     }
 
-
-    /**
-     * Initialise la page des parametres
-     * @param parent
-     */
     public void initialize(Menu parent) {
         initModality(Modality.WINDOW_MODAL);
         initOwner(parent);
@@ -81,19 +80,26 @@ public class Settings extends Stage {
             parent.hide();
         });
 
+        
+        youSure = new Alert(Alert.AlertType.INFORMATION, "Préférences seront sauvegardées jusqu'à fermeture du jeu.");
+        youSure.initModality(Modality.APPLICATION_MODAL);
+        youSure.setTitle("Retour au menu principal ?");
+        youSure.setHeaderText("Retourner au menu principal");
+        youSure.getButtonTypes().setAll(new ButtonType("Oui"), new ButtonType("Non"));
         cancel = new Button("Annuler");
-        youSure = new Alert(Alert.AlertType.INFORMATION, "Vos préférences seront sauvegardées jusqu'à la fermeture du jeu.");
-        youSure.setTitle("Retour");
-        youSure.setHeaderText("Retour au menu principal");
         cancel.setOnAction(event -> {
             youSure.showAndWait().filter(response -> response == youSure.getButtonTypes().get(0)).ifPresent(response -> hide());
             parent.show();
+            music.setText("On");
+                isMusicOn = false;
+                mediaPlayer.stop();
+                volumeChoice.setDisable(true);
+
         });
 
         image = new Button("Désactiver");
 
-
-        // Choix Pack Texture : 
+        // Choix Pack Texture :
         String directoryPath = "src/main/resources/textures";
         File directory = new File(directoryPath);
         File[] directories = directory.listFiles(File::isDirectory);
@@ -101,17 +107,45 @@ public class Settings extends Stage {
         if (directories != null) {
             items.add("default");
             Arrays.stream(directories).forEach(file -> items.add(file.getName()));
-            
         }
         ListView listView = new ListView<>(items);
         listView.getSelectionModel().selectFirst();
-        listView.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {PlateauStage.setTexturePackName(newValue.toString());});
-        // Fin CHoix Pack Texture
+        listView.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
+            PlateauStage.setTexturePackName(newValue.toString());
+        });
+        // Fin Choix Pack Texture
 
+        volumeChoice = new Slider(0, 100, initialVolume);
+        volumeChoice.setShowTickLabels(true);
+
+        mediaPlayer = new MediaPlayer(new Media(new File(PATH + "test.mp3").toURI().toString()));
+        mediaPlayer.setVolume(initialVolume);
+        volumeChoice.setDisable(true);
         music = new Button("On");
         music.setOnAction(event -> {
-            Sound s = new Sound("src/main/resources/sounds/test.mp3");
-            s.runSong();
+            if (isMusicOn) {
+                music.setText("On");
+                isMusicOn = false;
+                mediaPlayer.stop();
+                volumeChoice.setDisable(true);
+                
+            } else {
+                music.setText("Off");
+                volumeChoice.setDisable(false);
+                isMusicOn = true;
+
+                // Set initial volume
+                mediaPlayer.setVolume(initialVolume);
+
+                volumeChoice.valueProperty().addListener((observable, oldValue, newValue) -> {
+                    int newVolume = newValue.intValue();
+                    mediaPlayer.setVolume(newVolume / 100.0);
+                    System.out.println(newVolume);
+                });
+
+                mediaPlayer.play();
+                System.out.println(initialVolume);
+            }
         });
 
         sizeTabX = new Spinner<>(PlateauStage.getSizeMin(), PlateauStage.getSizeMax(), PlateauStage.getSizeDefaut());
@@ -129,6 +163,7 @@ public class Settings extends Stage {
                 createLabelAndNode("Nom du monstre", nameMonster, SUBTITLE),
                 createLabelAndNode("Nom du chasseur", nameHunter, SUBTITLE),
                 createNodeWithTitle("Musique", createButtonBox(music)),
+                createNodeWithTitle("Volume", volumeChoice),
                 createNodeWithTitle("Mode de jeu", listView),
                 createNodeWithTitle("", buttonBox)
         );
@@ -139,7 +174,6 @@ public class Settings extends Stage {
         setScene(scene);
     }
 
-    
     private HBox createLabelAndNode(String labelText, Node node, int size) {
         Label label = createLabel(labelText, size);
         HBox container = new HBox(10);
