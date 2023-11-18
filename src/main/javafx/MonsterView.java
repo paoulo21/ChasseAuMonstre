@@ -217,6 +217,8 @@ public class MonsterView extends PlateauStage {
                     super.setRecColor(this.monsterRow, this.monsterCol, Color.WHITE);
                     super.setRecColor(toRow, toCol, Color.RED);
                 }
+                this.monsterRow = toRow;
+                this.monsterCol = toCol;
                 buttonChangeTurn.setVisible(true);
                 
             }
