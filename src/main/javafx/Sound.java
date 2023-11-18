@@ -13,6 +13,10 @@ public class Sound extends Application {
     private MediaPlayer mediaPlayer;
     private boolean songFinished;
 
+    /**
+     * Constructeur de la class Sound
+     * @param path le chemin jusqu'au fichier audio
+     */
     public Sound(String path) {
         this.path = path;
         media = new Media(new File(path).toURI().toString());
@@ -33,6 +37,8 @@ public class Sound extends Application {
         mediaPlayer.stop();
     }
 
+    /**
+     * Joue le son j'jusqu'a la fin */    
     public void runSong() {
         songFinished = false;
 

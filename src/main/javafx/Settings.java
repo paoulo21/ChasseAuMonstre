@@ -56,7 +56,10 @@ public class Settings extends Stage {
     }
 
 
-
+    /**
+     * Initialise la page des parametres
+     * @param parent
+     */
     public void initialize(Menu parent) {
         initModality(Modality.WINDOW_MODAL);
         initOwner(parent);
@@ -136,6 +139,7 @@ public class Settings extends Stage {
         setScene(scene);
     }
 
+    
     private HBox createLabelAndNode(String labelText, Node node, int size) {
         Label label = createLabel(labelText, size);
         HBox container = new HBox(10);

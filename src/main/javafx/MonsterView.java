@@ -48,7 +48,7 @@ public class MonsterView extends PlateauStage {
      */
     public MonsterView(Game game) {
         super(game);
-        pathTexturePack();
+        setPathTexturePack();
         this.img = PlateauStage.getIsImg();
         this.monsterCol = game.getMonsterCoordinate().getCol();
         this.monsterRow = game.getMonsterCoordinate().getRow();
@@ -86,12 +86,18 @@ public class MonsterView extends PlateauStage {
         initializeMonsterView();
     }
 
-
-    public void pathTexturePack(){
+    /**
+     * Configure le chemin vers le TexturePack
+     */
+    private void setPathTexturePack(){
         texture = PlateauStage.getPathTexturePack();
     }
 
-    public String getStringPathTexturePack(){
+    /**
+     * Obtenir le chemin du TexturPack
+     * @return
+     */
+    private String getStringPathTexturePack(){
         return this.texture;
     }
 
@@ -110,8 +116,10 @@ public class MonsterView extends PlateauStage {
     }
 
     
-
-    public void displayWall(){
+    /**
+     * Affiche les murs
+     */
+    private void displayWall(){
         if(img){
             for (int i = 0; i < super.game.getWallCoordinate().size(); i++) {
                 setRecImageBis(super.game.getWallCoordinate().get(i).getRow(),super.game.getWallCoordinate().get(i).getCol(),this.getStringPathTexturePack() + "wall.png");
@@ -124,6 +132,9 @@ public class MonsterView extends PlateauStage {
 
     }
 
+    /**
+     * Affiche la sortie
+     */
     private void displayExit( ){
         Coordinate c = new Coordinate(super.game.getCoordinateCellInfo(CellInfo.EXIT).getRow(),super.game.getCoordinateCellInfo(CellInfo.EXIT).getCol());
         if(img){
@@ -133,6 +144,9 @@ public class MonsterView extends PlateauStage {
         }
     }
 
+    /**
+     * Affiche les cellules vide
+     */
     private void displayEmpty(){
         List<Coordinate> coo = super.game.getEmpty();
         for (int i = 0; i < coo.size(); i++) {
@@ -189,15 +203,15 @@ public class MonsterView extends PlateauStage {
     }
 
 
-        /**
-         * @param toRow La ligne de la cellule de destination du monstre
-         * @param toCol La colonne de la cellule de destination du monstre
-         */
-        public void moveMonster(int toRow,int toCol){
-            if (Objects.equals(game.whereExit(), new Coordinate(toRow, toCol))) {
-                game.setWinMonster(true);
-                buttonChangeTurn.setVisible(true);
-            }
+    /**
+     * @param toRow La ligne de la cellule de destination du monstre
+     * @param toCol La colonne de la cellule de destination du monstre
+     */
+    public void moveMonster(int toRow,int toCol){
+        if (Objects.equals(game.whereExit(), new Coordinate(toRow, toCol))) {
+            game.setWinMonster(true);
+            buttonChangeTurn.setVisible(true);
+        }
         if (!super.game.getIsTurnHunter() && !hasMoved) {
             if (super.game.moveMonster(toRow, toCol)) {
                 setRecColor(this.monsterRow, this.monsterCol, Color.RED);
