@@ -134,9 +134,6 @@ public class Settings extends Stage {
                 volumeChoice.setDisable(false);
                 isMusicOn = true;
 
-                // Set initial volume
-                mediaPlayer.setVolume(initialVolume);
-
                 volumeChoice.valueProperty().addListener((observable, oldValue, newValue) -> {
                     int newVolume = newValue.intValue();
                     mediaPlayer.setVolume(newVolume / 100.0);
@@ -144,7 +141,6 @@ public class Settings extends Stage {
                 });
 
                 mediaPlayer.play();
-                System.out.println(initialVolume);
             }
         });
 
