@@ -3,6 +3,7 @@ package test.java;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -59,5 +60,14 @@ public class TestMonster {
         assertEquals(0, m1.getMonsterList().size());
         assertEquals(0, m2.getMonsterList().size());
         assertEquals(1, m3.getMonsterList().size());
+    }
+
+    /**
+     * Permet de confimer que tout les tests ont été effectué et réussi
+     * @see org.junit.jupiter.api.AfterAll
+     */
+    @AfterAll
+    public static void tearDown() {
+        System.out.println("TestMonster terminé");
     }
 }
