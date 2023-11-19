@@ -61,7 +61,8 @@ Contacts :
 
 # Manel BOUMANSOUR #
 * Ajout méthode dans Game
-* Ajoute javadoc dans Game
+* Ajout javadoc dans Game
 * Ajout javadoc dans MonsterStrategy
+* Début d'Implementation de l'IA du monstre
 
 # Paul-Louis GOMIS #
