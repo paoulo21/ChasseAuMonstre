@@ -16,19 +16,21 @@ public class PopUp {
         popupStage.initModality(Modality.APPLICATION_MODAL);
         popupStage.setTitle("Règles du jeu");
         VBox popupVBox = new VBox(10);
+        popupStage.setResizable(false);
+        popupStage.setWidth(600);
+        popupStage.setHeight(500);
 
         Label textArea = new Label(text);
         textArea.setWrapText(true);
 
         closeButton = new Button("Fermer");
         closeButton.setOnAction(e -> popupStage.close());
-        popupVBox.setSpacing(50);
+        popupVBox.setSpacing(20);
         popupVBox.setAlignment(Pos.CENTER);
         popupVBox.getChildren().addAll(textArea, closeButton);
 
         Scene popupScene = new Scene(popupVBox, 300, 200);
         popupStage.setScene(popupScene);
-
         popupStage.showAndWait();
     }
 
