@@ -85,9 +85,10 @@ public class TestHunter {
 
     /**
      * Permet de confimer que tout les tests ont été effectué et réussi
+     * @see org.junit.jupiter.api.AfterAll
      */
     @AfterAll
-    public static void testFin() {
+    public static void tearDown() {
         System.out.println("TestHunter terminé");
     }
 }
