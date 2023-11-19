@@ -91,9 +91,9 @@ public class Settings extends Stage {
             youSure.showAndWait().filter(response -> response == youSure.getButtonTypes().get(0)).ifPresent(response -> hide());
             parent.show();
             music.setText("On");
-                isMusicOn = false;
-                mediaPlayer.stop();
-                volumeChoice.setDisable(true);
+            isMusicOn = false;
+            mediaPlayer.stop();
+            volumeChoice.setDisable(true);
 
         });
 
@@ -118,7 +118,7 @@ public class Settings extends Stage {
         volumeChoice = new Slider(0, 100, initialVolume);
         volumeChoice.setShowTickLabels(true);
 
-        mediaPlayer = new MediaPlayer(new Media(new File(PATH + "test.mp3").toURI().toString()));
+        mediaPlayer = new MediaPlayer(new Media(new File(PATH + "song.mp3").toURI().toString()));
         mediaPlayer.setVolume(initialVolume);
         volumeChoice.setDisable(true);
         music = new Button("On");
