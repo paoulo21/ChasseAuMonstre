@@ -31,13 +31,35 @@ public class TestGame {
     public void setUp() {
         m = new Monster("Monster");
         h = new Hunter("Hunter");
-        g1 = new Game(5, 5, m, h);
+        g1 = new Game(5, 4, m, h);
         g2 = new Game(m, h);
         g3 = new Game(6);
         g4 = new Game();
     }
 
     @Test
-    public void testisMonster(){
+    public void testgetSizeX(){
+        assertEquals(5, g1.getSizeX());
+        assertEquals(5, g2.getSizeX());
+        assertEquals(6, g3.getSizeX());
+        assertEquals(5, g4.getSizeX());
+    }
+
+    @Test
+    public void testgetSizeY(){
+        assertEquals(4, g1.getSizeY());
+        assertEquals(5, g2.getSizeY());
+        assertEquals(6, g3.getSizeY());
+        assertEquals(5, g4.getSizeY());
+    }
+
+
+    /**
+     * Permet de confimer que tout les tests ont été effectué et réussi
+     * @see org.junit.jupiter.api.AfterAll
+     */
+    @AfterAll
+    public static void tearDown() {
+        System.out.println("TestGame terminé");
     }
 }
