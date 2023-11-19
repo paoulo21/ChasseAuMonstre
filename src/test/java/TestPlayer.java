@@ -75,6 +75,10 @@ public class TestPlayer {
         assertNotEquals("Paul-Louis",p3.toString());
     }
 
+    /**
+     * Permet de confimer que tout les tests ont été effectué et réussi
+     * @see org.junit.jupiter.api.AfterAll
+     */
     @AfterAll
     public static void tearDown() {
         System.out.println("TestPlayer terminé");

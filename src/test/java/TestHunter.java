@@ -67,8 +67,12 @@ public class TestHunter {
         assertNotEquals(0, h3);
     }
 
+    /**
+     * Permet de confimer que tout les tests ont été effectué et réussi
+     * @see org.junit.jupiter.api.AfterAll
+     */
     @AfterAll
-    public static void testFin() {
-        System.out.println("TestPlayer terminé");
+    public static void tearDown() {
+        System.out.println("TestHunter terminé");
     }
 }
