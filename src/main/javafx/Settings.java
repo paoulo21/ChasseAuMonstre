@@ -121,16 +121,16 @@ public class Settings extends Stage {
         mediaPlayer = new MediaPlayer(new Media(new File(PATH + "song.mp3").toURI().toString()));
         mediaPlayer.setVolume(initialVolume);
         volumeChoice.setDisable(true);
-        music = new Button("On");
+        music = new Button("Off");
         music.setOnAction(event -> {
             if (isMusicOn) {
-                music.setText("On");
+                music.setText("Off");
                 isMusicOn = false;
                 mediaPlayer.stop();
                 volumeChoice.setDisable(true);
                 
             } else {
-                music.setText("Off");
+                music.setText("On");
                 volumeChoice.setDisable(false);
                 isMusicOn = true;
 
