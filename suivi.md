@@ -42,13 +42,15 @@ Contacts :
 
 # Hocine CHEBOUT #
 * Ajout de parametre supplémentaire dans les menus du jeu
+* "Listing" des exceptions, erreurs et autres problemes de conceptions / implementaions 
 * Javadoc
 * Gestion des conflits git
 * Reorganisation du projet
 * Refactorisation du code
 * Ajout de différent pack de textures
-* Recherche sur la lecture de média (mp3, mp4, etc...)
+* Recherche sur la lecture de média (mp3, mp4, etc...) et tentative d'impléméntation
 * Ajout de tests
+* Ajout des explications des régles du jeu
 
 # Illies DOUHAB #
 * Creation de la class Sound
