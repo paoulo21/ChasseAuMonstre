@@ -1,0 +1,21 @@
+Le monstre evolue dans une grille decoupee en cases, le chasseur interagit avec sans pour autant y etre. 
+Le monstre connait la sortie et partiellement ou totalement les murs du labyrinthe.
+Les murs occupent une case du labyrinthe qui ne peut etre traversee. 
+
+Le but du jeu pour le chasseur est de trouver le monstre.
+Le but monstre de reussir a sortir du labyrinthe sans se faire attraper par le chasseur.
+Un tour de jeu consiste en un coup du monstre suivi du coup du chasseur.
+
+Tour de jeu : phase monstre
+Au debut de la partie : lors du tour 1, le monstre prend position sur le labyrinthe et marque sa case avec un 1.
+A chaque tour, le monstre se deplace sur une case voisine disponible et marque la case avec le chiffre du tour.
+Une case voisine se situe autour de la case du monstre (haut, bas, droite, gauche, diagonale selon les regles).
+
+Tour de jeu : phase chasseur
+Le chasseur choisit une des cases et tire dessus. 
+Il apprend le contenu de la case : pas exploree ou exploree au X tour, contient le monstre ou contient un mur.
+Si la case est la sortie, le chasseur ne sera pas informee.
+Le chasseur peut ainsi, peu a peu, retracer la route du monstre et le debusquer.
+A son tour, le monstre est informe de la case sur laquelle le chasseur a tire.
+Le chasseur a gagne lorsque le monstre est trouvee.
+Il perd si le monstre atteint la sortie sans avoir ete trouve.

@@ -1,9 +1,15 @@
 package main.java;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 import java.util.Scanner;
 import java.util.TreeMap;
 
+import main.java.Exception.HunterWonException;
+import main.java.Exception.MonsterWonException;
+import main.java.actors.Hunter;
+import main.java.actors.Monster;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
 
 /**
@@ -35,11 +41,11 @@ public class Game extends Subject{
     /**
      * La taille X par défaut du plateau
      */
-    private static final int DEFAULT_X = 3;
+    private static final int DEF_SIZE_X = 5;
     /**
      * La taille Y par défaut du plateau
      */
-    private static final int DEFAULT_Y= 3;
+    private static final int DEF_SIZE_Y= 5;
     /**
      * La taille X du plateau
      */
@@ -51,7 +57,12 @@ public class Game extends Subject{
     /**
      * Si c'est le tour du chasseur (par défaut c'est le tour du chasseur)
      */
-    private static boolean isTurnHunter = true;
+    private static boolean isTurnHunter = false;
+    /**
+     * Le tour actuel de la partie
+     */
+    private int turn;
+    private boolean winMonster = false;
 
     /**
      * Constructeur avec des paramètres
@@ -61,18 +72,19 @@ public class Game extends Subject{
      * @param hunter le chasseur
      */
     public Game(int x, int y, Monster monster, Hunter hunter) {
-        if(x < DEFAULT_X){
-            this.sizeX = DEFAULT_X;
+        if(x < DEF_SIZE_X){
+            this.sizeX = DEF_SIZE_X;
         }else{
             this.sizeX = x;
         }
-        if(x < DEFAULT_X){
-            this.sizeY = DEFAULT_Y;
+        if(x < DEF_SIZE_X){
+            this.sizeY = DEF_SIZE_Y;
         }else{
             this.sizeY = y;
         }
         this.monster = monster;
         this.hunter = hunter;
+        turn = 1;
     }
 
     /**
@@ -81,14 +93,14 @@ public class Game extends Subject{
      * @param hunter le chasseur
      */
     public Game(Monster monster, Hunter hunter) {
-        this(DEFAULT_X,DEFAULT_Y,monster,hunter);
+        this(DEF_SIZE_X,DEF_SIZE_Y,monster,hunter);
     }
 
     /**
      * Constructeur par défaut
      */
     public Game() {
-        this(DEFAULT_X,DEFAULT_Y,new Monster(), new Hunter());
+        this(DEF_SIZE_X,DEF_SIZE_Y,new Monster(), new Hunter());
     }
 
     /** 
@@ -164,6 +176,17 @@ public class Game extends Subject{
         Game.isTurnHunter = isTurnHunter;
     }
 
+    public int getTurn() {
+        return turn;
+    }
+
+    public void setTurn(int turn) {
+        this.turn = turn;
+    }
+    public void incrementTurn() {
+        setTurn(turn+1);
+    }
+
     /**
      * Permet d'intialiser le plateau
      */
@@ -201,7 +224,7 @@ public class Game extends Subject{
     }
 
     /**
-     * <p>La méthode qui permet de savoir si le monstre est présent sur le plateau</p>
+     * <p>La méthode qui permet de connaître la coordonée du monstre sur le plateau</p>
      * @return la coordonnée du monstre
      */
     public Coordinate isMonster(){
@@ -218,6 +241,9 @@ public class Game extends Subject{
                 x++;
             }
         }
+    }
+    public boolean isWall(int x, int y){
+        return this.gameTreeMap.get(new Coordinate(x, y)).isWall();
     }
 
     /**
@@ -251,16 +277,19 @@ public class Game extends Subject{
      * @return si le monstre à gagné
      */
     public boolean isWinMonster(){
-        return this.getCoordinateCellInfo(CellInfo.MONSTER).equals(CellInfo.EXIT);
+        return (this.getCoordinateCellInfo(CellInfo.MONSTER).equals(CellInfo.EXIT)||winMonster);
     }
 
+    public void setWinMonster(boolean winMonster) {
+        this.winMonster = winMonster;
+    }
 
     /**
      * <p>La méthode qui permet de savoir si le chasseur à gagné</p>
      * @return si le chasseur à gagné
      */
     public boolean isWinHunter(){
-        return this.hunter.getCoordinate(this.hunter.size() - 1).equals(this.monster.getCoordinate(this.monster.size() - 1));
+        return (this.hunter.getCoordinate(this.hunter.size() - 1).equals(this.monster.getCoordinate(this.monster.size() - 1))&& !isTurnHunter);
     }
 
     /**
@@ -287,12 +316,16 @@ public class Game extends Subject{
 
     /**
      * <p>La méthode qui permet de jouer le monstre</p>
+     * @throws MonsterWonException
      */
-    public void playMonster(){
+    public void playMonster() throws MonsterWonException{
         boolean move = false;
         while(!move){
             Coordinate iCoord = this.monster.getMonsterStrategy().play();
             if(this.gameTreeMap.get(iCoord) != null && this.gameTreeMap.get(iCoord).getInfoCell() != CellInfo.WALL){
+                if (this.gameTreeMap.get(iCoord).getInfoCell() != CellInfo.EXIT) {
+                    throw new MonsterWonException();
+                }
                 this.gameTreeMap.get(this.isMonster()).set('E', CellInfo.EMPTY);
                 this.gameTreeMap.get(iCoord).set('M', CellInfo.MONSTER);
                 this.monster.addCoordinate(iCoord);
@@ -303,20 +336,29 @@ public class Game extends Subject{
     /**
      * <p>La méthode qui permet de notifier le déplacement du monstre au chasseur</p>
      */
-    public void notifyMonsterMove(){
-        notifyObservers();
+    public void notifyTurnChange(){
         if (isTurnHunter) {
             isTurnHunter = false;
         }else{
             isTurnHunter = true;
+            incrementTurn();
         }
+        notifyObservers();
+    }
+
+    public void hunterShoot(int row,int col){
+        hunter.addCoordinate(new Coordinate(row,col));
+    }
+    public void monsterMove(int row,int col){
+        monster.addCoordinate(new Coordinate(row,col));
     }
 
     /**
      * <p>La méthode qui permet de jouer</p>
      * Cette méthode permet de jouer en demandant au joueur de saisir le nombre de ligne et de colonne pour initialiser le plateau
+     * @throws MonsterWonException
      */
-    public void play(){
+    public void play() throws MonsterWonException{
         Scanner sc = new Scanner(System.in);
         System.out.println("Saisissez le nombre de ligne : ");
         int xP = sc.nextInt();
@@ -377,7 +419,7 @@ public class Game extends Subject{
         Coordinate[] listCoo  = this.generatePossibleToMove();
 
         for (int i = 0; i < listCoo.length; i++) {
-            if (listCoo[i].equals(coo) && this.gameTreeMap.get(listCoo[i]).getInfoCell() != CellInfo.WALL &&  this.gameTreeMap.get(listCoo[i]).getInfoCell() != CellInfo.EXIT) {
+            if (listCoo[i].equals(coo) && this.gameTreeMap.get(listCoo[i]).getInfoCell() != CellInfo.WALL ) {
                 return true;        
             }
         }
@@ -402,6 +444,8 @@ public class Game extends Subject{
                 this.gameTreeMap.replace(this.monster.getCoordinate(this.monster.getMonsterList().size()), new Cell('M', new CellEvent(new Coordinate(toRow,toCol), CellInfo.MONSTER)));
                 this.gameTreeMap.replace(this.monster.getCoordinate(this.monster.getMonsterList().size()-1), new Cell('E', new CellEvent(new Coordinate(toRow,toCol), CellInfo.EMPTY)));
                 return true;
+            }else if (gameTreeMap.get(new Coordinate(toRow,toCol)).getInfoCell()==CellInfo.EXIT){
+                System.out.println("Sortie trouvé !");
             }else{
                 System.out.println("Déplacement impossible !");
             }
@@ -410,10 +454,51 @@ public class Game extends Subject{
     }
 
     /**
+     * <p>La méthode qui permet d'obtenir une liste de Coordinate </p>
+     * Cette méthode permet de retourner la liste de coordonées des murs présent sur le plateau
+     */
+    public List<Coordinate> getWallCoordinate(){
+        List<Coordinate> tab = new ArrayList<>();
+        for(int x = 0; x<this.sizeX; x++){
+            for (int y=0; y< this.sizeY; y++){
+                if(isWall(x, y)){
+                    tab.add(new Coordinate(x, y));
+                }
+            }
+        }
+        return tab;
+    }
+
+    /**
+     * <p>La méthode qui permet d'obtenir une liste de Coordinate </p>
+     * Cette méthode permet de retourner la liste de coordonées des cases vides du plateau
+     */
+    public List<Coordinate> getEmpty(){
+        List<Coordinate> tab = new ArrayList<>();
+        for(int x = 0; x<this.sizeX; x++){
+            for (int y=0; y< this.sizeY; y++){
+                if(this.gameTreeMap.get(new Coordinate(x, y)).isEmpty()){
+                    tab.add(new Coordinate(x, y));
+                }
+            }
+        }
+        return tab;
+    }
+
+    /**
+     * <p>La méthode qui permet d'obtenir une Coordinate </p>
+     * Cette méthode permet de retourner la coordonée de la sortie sur le plateau
+     */
+    public Coordinate whereExit(){
+        return this.getCoordinateCellInfo(CellInfo.EXIT);
+    }
+
+    /**
      * <p>Programme principal</p>
      * @param args les arguments
+     * @throws MonsterWonException
      */
-    public static void main(String[] args) {
+    public static void main(String[] args) throws MonsterWonException {
         Monster j1 = new Monster("Illies");
         Hunter j2 = new Hunter("Hocine");
         Game g1 = new Game(j1, j2);

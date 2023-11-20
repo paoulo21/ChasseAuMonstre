@@ -1,7 +1,6 @@
 package main.javafx;
 
 import javafx.application.Application;
-import javafx.geometry.HPos;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -24,7 +23,7 @@ public class PlayTurn extends Application implements Observer{
     Game g;
     HunterView hv;
     MonsterView mv;
-    boolean hunterView = true;
+    boolean hunterView = false;
     Menu menu;
 
     @Override
@@ -32,7 +31,6 @@ public class PlayTurn extends Application implements Observer{
         menu = new Menu();
         menu.setOnHiding(e -> startGame());
         menu.show();
-        //startGame();
     }
 
     public static void main(String[] args) {
@@ -41,10 +39,16 @@ public class PlayTurn extends Application implements Observer{
 
 	@Override
 	public void update(Subject subj) {
-		stage = hunterView ? mv : hv;
-        Stage oldStage = hunterView ? hv : mv;
-        openModalWindow(stage,oldStage);
-        hunterView = !hunterView;
+        if (g.getTurn() > 2 && g.isFinish() ){
+            mv.showPopup(g.finishGame());
+            hv.show();
+            mv.show();
+        } else {
+            stage = hunterView ? mv : hv;
+            Stage oldStage = hunterView ? hv : mv;
+            openModalWindow(stage, oldStage);
+            hunterView = !hunterView;
+        }
 	}
 
 	@Override
@@ -65,11 +69,11 @@ public class PlayTurn extends Application implements Observer{
         Stage modalStage = new Stage();
         modalStage.initModality(Modality.APPLICATION_MODAL);
         modalStage.initStyle(StageStyle.UTILITY);
-
+        modalStage.setAlwaysOnTop(true);
         VBox modalLayout = new VBox(20);
         modalLayout.setAlignment(Pos.CENTER);
-        Scene modalScene = new Scene(modalLayout, 150, 70);
-        Label modalLabel = new Label("Au " + (!hunterView ? "chasseur" : "monstre") + " de jouer !");
+        Scene modalScene = new Scene(modalLayout, 180, 80);
+        Label modalLabel = new Label("Tour "+ g.getTurn() +"  Au " + (!hunterView ? "chasseur" : "monstre") + " de jouer !");
         Button okButton = new Button("OK");
 
         okButton.setOnAction(event -> {
@@ -82,13 +86,13 @@ public class PlayTurn extends Application implements Observer{
         modalStage.showAndWait();
     }
     public void startGame(){
-        g = new Game(5);
+        g = menu.game;
         hv = new HunterView(g);
         mv = new MonsterView(g);
         g.attach(hv);
         g.attach(mv);
         g.attach(this);
-        hv.show();
+        mv.show();
     }
 
 }

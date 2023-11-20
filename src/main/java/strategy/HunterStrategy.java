@@ -1,7 +1,6 @@
-package main.java;
+package main.java.strategy;
 
-import fr.univlille.iutinfo.cam.player.perception.ICellEvent;
-import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
+import main.java.Cell;
 
 /**
  * <p>La classe qui initialise la stratégie du chasseur.</p>
@@ -64,6 +63,14 @@ public class HunterStrategy {
      */
     public HunterStrategy() {
         this(DEFAULT,DEFAULT);
+    }
+
+    public Cell[][] getGrid() {
+        return this.grid;
+    }
+
+    public void setGrid(Cell[][] grid) {
+        this.grid = grid;
     }
 
     /**
