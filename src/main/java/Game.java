@@ -5,6 +5,9 @@ import java.util.List;
 import java.util.Random;
 import java.util.Scanner;
 import java.util.TreeMap;
+
+import main.java.Exception.HunterWonException;
+import main.java.Exception.MonsterWonException;
 import main.java.actors.Hunter;
 import main.java.actors.Monster;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
@@ -313,12 +316,16 @@ public class Game extends Subject{
 
     /**
      * <p>La méthode qui permet de jouer le monstre</p>
+     * @throws MonsterWonException
      */
-    public void playMonster(){
+    public void playMonster() throws MonsterWonException{
         boolean move = false;
         while(!move){
             Coordinate iCoord = this.monster.getMonsterStrategy().play();
             if(this.gameTreeMap.get(iCoord) != null && this.gameTreeMap.get(iCoord).getInfoCell() != CellInfo.WALL){
+                if (this.gameTreeMap.get(iCoord).getInfoCell() != CellInfo.EXIT) {
+                    throw new MonsterWonException();
+                }
                 this.gameTreeMap.get(this.isMonster()).set('E', CellInfo.EMPTY);
                 this.gameTreeMap.get(iCoord).set('M', CellInfo.MONSTER);
                 this.monster.addCoordinate(iCoord);
@@ -339,7 +346,11 @@ public class Game extends Subject{
         notifyObservers();
     }
 
-    public void hunterShoot(int row,int col){
+    public void hunterShoot(int row,int col) throws HunterWonException{
+        Coordinate coo = new Coordinate(row,col);
+        if (coo.equals(getCoordinateCellInfo(CellInfo.MONSTER))) {
+            throw new HunterWonException();
+        }
         hunter.addCoordinate(new Coordinate(row,col));
     }
     public void monsterMove(int row,int col){
@@ -349,8 +360,9 @@ public class Game extends Subject{
     /**
      * <p>La méthode qui permet de jouer</p>
      * Cette méthode permet de jouer en demandant au joueur de saisir le nombre de ligne et de colonne pour initialiser le plateau
+     * @throws MonsterWonException
      */
-    public void play(){
+    public void play() throws MonsterWonException{
         Scanner sc = new Scanner(System.in);
         System.out.println("Saisissez le nombre de ligne : ");
         int xP = sc.nextInt();
@@ -488,8 +500,9 @@ public class Game extends Subject{
     /**
      * <p>Programme principal</p>
      * @param args les arguments
+     * @throws MonsterWonException
      */
-    public static void main(String[] args) {
+    public static void main(String[] args) throws MonsterWonException {
         Monster j1 = new Monster("Illies");
         Hunter j2 = new Hunter("Hocine");
         Game g1 = new Game(j1, j2);
