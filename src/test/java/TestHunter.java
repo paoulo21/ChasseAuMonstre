@@ -13,7 +13,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import main.java.Coordinate;
-import main.java.Hunter;
+import main.java.actors.Hunter;
 
 public class TestHunter {
 
@@ -29,6 +29,12 @@ public class TestHunter {
         h3 = new Hunter();
     }
 
+    /**
+     * Permets de tester la méthode addCoordinate
+     * @see Hunter#addCoordinate(Coordinate)
+     * @see Coordinate#isValid()
+     * @throws IllegalArgumentException si la coordonnée n'est pas valide
+     */
     @Test
     public void testAddCoordinate(){
         assertTrue(h1.addCoordinate(new Coordinate(1,1)));
@@ -39,6 +45,10 @@ public class TestHunter {
         assertThrows(IllegalArgumentException.class, () -> h3.addCoordinate(new Coordinate(3,-1)));
     }
 
+    /**
+     * Permets de tester la méthode toString
+     * @see Hunter#toString()
+     */
     @Test
     public void testToString() {
         assertEquals("Hocine the Hunter", h1.toString());
@@ -51,6 +61,12 @@ public class TestHunter {
         assertNotEquals("Invité", h3.toString());
     }
 
+    /**
+     * Permets de tester la méthode getHunter
+     * @see Hunter#getHunter()
+     * @see Hunter#addCoordinate(Coordinate)
+     * @see Hunter#resetHunter()
+     */
     @Test
     public void testResetHunter(){
         h1.addCoordinate(new Coordinate(1,1));
@@ -59,16 +75,20 @@ public class TestHunter {
         h3.addCoordinate(new Coordinate(3,3));
         h1.resetHunter();
         h2.resetHunter();
-        assertEquals(0, h1.gethunter().size());
-        assertEquals(0, h2.gethunter().size());
-        assertEquals(1, h3.gethunter().size());
+        assertEquals(0, h1.getHunter().size());
+        assertEquals(0, h2.getHunter().size());
+        assertEquals(1, h3.getHunter().size());
         assertNotEquals(1, h1);
         assertNotEquals(-1, h2);
         assertNotEquals(0, h3);
     }
 
+    /**
+     * Permet de confimer que tout les tests ont été effectué et réussi
+     * @see org.junit.jupiter.api.AfterAll
+     */
     @AfterAll
-    public static void testFin() {
-        System.out.println("TestPlayer terminé");
+    public static void tearDown() {
+        System.out.println("TestHunter terminé");
     }
 }

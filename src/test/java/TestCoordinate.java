@@ -81,5 +81,14 @@ public class TestCoordinate {
         assertEquals("Coordinate : 3/4 | X = 3 | Y = 4", c3.toString());
         assertEquals("INVALID Coordinate : -1/-1 | X = -1 | Y = -1", c4.toString());
     }
+
+    /**
+     * Permet de confimer que tout les tests ont été effectué et réussi
+     * @see org.junit.jupiter.api.AfterAll
+     */
+    @AfterAll
+    public static void tearDown() {
+        System.out.println("TestCoordinate terminé");
+    }
     
 }
