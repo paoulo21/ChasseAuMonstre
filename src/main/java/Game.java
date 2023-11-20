@@ -446,6 +446,7 @@ public class Game extends Subject{
                 return true;
             }else if (gameTreeMap.get(new Coordinate(toRow,toCol)).getInfoCell()==CellInfo.EXIT){
                 System.out.println("Sortie trouvé !");
+                return true;
             }else{
                 System.out.println("Déplacement impossible !");
             }
