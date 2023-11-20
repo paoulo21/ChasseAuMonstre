@@ -1,10 +1,11 @@
-package main.java;
+package main.java.actors;
 
 import java.util.ArrayList;
 import java.util.List;
 
+import main.java.Coordinate;
+import main.java.strategy.MonsterStrategy;
 import fr.univlille.iutinfo.cam.player.perception.ICoordinate;
-
 
 /**
  * <p>La classe qui initialise un monstre.</p>
@@ -22,7 +23,7 @@ public class Monster extends Player{
      * @see List
      * @see ArrayList
      */
-    private List<Coordinate> monster = new ArrayList<>();
+    private List<Coordinate> history = new ArrayList<>();
     /**
      * La stratégie du chasseur
      */
@@ -50,7 +51,7 @@ public class Monster extends Player{
      * @return La liste des coordonnées des déplacements du monstre
      */
     public List<Coordinate> getMonsterList(){
-        return this.monster;
+        return this.history;
     }
 
     /**
@@ -64,7 +65,7 @@ public class Monster extends Player{
      * @return la taille de la liste des coordonées
      */
     public int size(){
-        return this.monster.size();
+        return this.history.size();
     }
 
     /**
@@ -74,10 +75,10 @@ public class Monster extends Player{
      */
     public Coordinate getCoordinate(int index){
         try {
-            return this.monster.get(index - 1);
+            return this.history.get(index - 1);
         }catch (IndexOutOfBoundsException oe){
             System.out.println("L'index donné est en dehors de la liste des coordonnées tirées par le chasseur, voici la derniere coordonnée tirée :");
-            return this.monster.get(size());
+            return this.history.get(size());
         }
     }
 
@@ -86,7 +87,7 @@ public class Monster extends Player{
      * @param c la coordonée à ajouter
      */
     public void addCoordinate(Coordinate c){
-        this.monster.add(c);
+        this.history.add(c);
     }
 
     /**
@@ -95,7 +96,7 @@ public class Monster extends Player{
      * @param nbRows coordonée X
      */
     public void addCoordinate(int nbCols, int nbRows){
-        this.monster.add(new Coordinate(nbRows, nbCols));
+        this.history.add(new Coordinate(nbRows, nbCols));
     }
 
     /**
@@ -104,7 +105,7 @@ public class Monster extends Player{
      * @return si la case est deja dans la liste
      */
     public boolean isPass(Coordinate coordinate){
-        return this.monster.contains(coordinate);
+        return this.history.contains(coordinate);
     }
 
     /**
@@ -133,10 +134,10 @@ public class Monster extends Player{
      * Permet de reinitialisé la liste du monstre en la vidant si elle contiens des valeurs
      */
     public void resetMonster(){
-        if(this.monster.isEmpty()){
+        if(this.history.isEmpty()){
             System.out.println("La liste était déja vide");
         }
-        this.monster.clear();
+        this.history.clear();
         System.out.println("La liste est maintenant vide");
     }
     

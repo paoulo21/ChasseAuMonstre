@@ -1,4 +1,4 @@
-# **_SUIVIT_**
+# **_SUIVI_**
 
 HOCINE CHEBOUT, ILLIES DOUHAB, MANEL DOUHAB & PAUL-LOUIS GOMIS
 
@@ -8,21 +8,63 @@ Contacts :
 * <illies.douhab.etu@univ-lille.fr>
 * <paullouis.gomis.etu@univ-lille.fr>
 
-## Semaine du 6 novembre##
+## Semaine du 6 novembre ##
 
 # Hocine CHEBOUT #
 * Création du fichier suivi.md
 * Ajout des condtions de victoire
 * Ajout et modification de la javadoc
 * Mise a jour du Readme.md
-* ajout de test
+* Ajout de test
 * Résolution du probleme "code en franglais"
 * Optimization du code
-* re-écrécriture du rapport d'analyse pour envoi
-* creation des images
-* ajout des images dans le jeu (vue du monstre)
+* Re-écrécriture du rapport d'analyse pour envoi
+* Creation des images
+* Ajout des images dans le jeu (vue du monstre)
 
 # Illies DOUHAB #
-* Correction du franglais MonsterView 
+* Correction du "franglais" MonsterView 
 * Optimisation de la vue du monstre 
-* separation de la vue et model (mouvement du monstre)
+* Separation de la vue et model (mouvement du monstre)
+* Selection des images
+* Ajout fontion pour implementer les images dans le plateau
+
+# Manel BOUMANSOUR #
+* Optimisation de la classe Game
+* Separation de la vue et model (mouvement du monstre)
+* Edition du nouvel UML (rendu d'analyse)
+
+# Paul-Louis GOMIS #
+* Passage des vues de simultanée a alternée
+* Ajout du menu avant la partie
+
+## Semaine du 13 novembre ##
+
+# Hocine CHEBOUT #
+* Ajout de parametre supplémentaire dans les menus du jeu
+* "Listing" des exceptions, erreurs et autres problemes de conceptions / implementaions 
+* Javadoc
+* Gestion des conflits git
+* Reorganisation du projet
+* Refactorisation du code
+* Ajout de différent pack de textures
+* Recherche sur la lecture de média (mp3, mp4, etc...) et tentative d'impléméntation
+* Ajout de tests
+* Ajout des explications des régles du jeu
+
+# Illies DOUHAB #
+* Creation de la class Sound
+* Implementation des TexturePack
+* Amelioration et Optimisation de la class Settings
+* Refactoring de code
+* Ajout son des actions monstre et chasseur
+* Ajout de Javadoc
+* Correction de bug
+
+# Manel BOUMANSOUR #
+* Ajout méthode dans Game
+* Ajout javadoc dans Game
+* Ajout javadoc dans MonsterStrategy
+* Début d'Implementation de l'IA du monstre
+
+# Paul-Louis GOMIS #

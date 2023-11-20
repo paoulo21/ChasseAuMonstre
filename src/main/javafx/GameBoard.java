@@ -223,13 +223,7 @@ public class GameBoard extends Application implements Observer {
      * @param message les message qui va s'afficher sur la page
      */
     protected void showPopup(String message) {
-        Alert alert = new Alert(AlertType.INFORMATION);
-        alert.setTitle("Information");
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        alert.initOwner(this.grid.getScene().getWindow()); // Assure que la fenêtre pop-up est liée à la scène principale
-        Stage popupStage = (Stage) alert.getDialogPane().getScene().getWindow();
-        alert.showAndWait();
+        PopUp popUp = new PopUp(message);
     }
 
     @Override

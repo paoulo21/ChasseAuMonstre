@@ -8,7 +8,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import main.java.Coordinate;
-import main.java.Monster;
+import main.java.actors.Monster;
 
 public class TestMonster {
     

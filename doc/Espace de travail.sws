@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?PowerDesigner signature="Workspace" version="15.0.0.2613"?>
+<!-- Veuillez ne pas modifier ce fichier -->
+
+<Workspace>
+	<Local Expanded="Yes">
+		<Model Expanded="Yes" ID="{C1DE4939-06A1-4418-9A30-EBCB55703DAB}" Name="UML" Selected="Yes" Type="{18112060-1A4B-11D1-83D9-444553540000}" URL="UML.moo"/>
+	</Local>
+	<BrowserModule Name="Référentiel"/>
+</Workspace>

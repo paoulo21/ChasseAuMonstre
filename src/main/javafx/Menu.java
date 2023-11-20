@@ -1,114 +1,100 @@
 package main.javafx;
 
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+
+import org.junit.jupiter.engine.Constants;
+
 import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ProgressBar;
+import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
+import main.java.Game;
+import javafx.geometry.Pos;
 
-/**
- * <p>La classe qui initialise le menu du jeu.</p>
- * @see Stage
- * @author <a href="mailto:hocine.chebout.etu@univ-lille.fr">Hocine CHEBOUT</a>
- * @author <a href="mailto:manel.boumansour.etu@univ-lille.fr">Manel BOUMANSOUR</a>
- * @author <a href="mailto:illies.douhab.etu@univ-lille.fr">Illies DOUHAB</a>
- * @author <a href="mailto:paullouis.gomis.etu@univ-lille.fr">Paul-Louis GOMIS</a>
- */
 public class Menu extends Stage {
-    /**
-     * Bouton permettant de lancer la partie
-     */
     private Button play;
-    /**
-     * Champ de texte permettant de rentrer la taille du plateau
-     */
-    private TextField sizeTab;
-    /**
-     * Champ de texte permettant de rentrer le nombre de mur
-     */
-    private TextField nbWall;
-    /**
-     * Champ de texte permettant de rentrer le nom du joueur du monstre
-     */
-    private TextField nameMonster;
-    /**
-     * Champ de texte permettant de rentrer le nom du joueur du chasseur
-     */
-    private TextField nameHunter;
+    private Button settings;
+    private Button rules;
+    public Game game = new Game();
+    private Button exit;
+    private Alert confirm;
 
-    /**
-     *  <p>Constructeur par défaut du menu</p>
-     */
     public Menu() {
         initialize();
     }
 
     /**
-     * initialise le menu
+     * Initilise la page du menu
      */
     public void initialize() {
         setTitle("CHASSE AU MONSTRE");
-
-        AnchorPane root = new AnchorPane();
-        root.setPrefSize(250, 800);
+        setResizable(false);
 
         VBox content = new VBox();
-        content.setSpacing(10);
-        content.setLayoutX(3);
-        content.setLayoutY(0);
+        content.setSpacing(20);
+        content.setAlignment(Pos.CENTER);
 
-        play = new Button("Jouer");
+        play = new Button("Partie par défaut");
         play.setOnAction(event -> playParty());
 
-        sizeTab = new TextField();
-        nbWall = new TextField();
-        nameMonster = new TextField();
-        nameHunter = new TextField();
+        Settings set = new Settings(this);
+        settings = new Button("Partie personnalisée");
+        settings.setOnAction(event -> set.showAndWait());
 
+        confirm = new Alert(Alert.AlertType.CONFIRMATION, "Voulez-vous vraiment quitter le jeu ?");
+        exit = new Button("Quitter");
+        exit.setOnAction(event -> confirm.showAndWait().filter(response -> response == confirm.getButtonTypes().get(0)).ifPresent(response -> System.exit(0)));
+        rules = new Button("Règles du jeu");
+        rules.setOnAction(e->new PopUp(readFile("src/main/resources/rules.txt")));
+        Label title = new Label("Chasse au monstre");
+        title.setFont(new Font(20));
         content.getChildren().addAll(
-                createLabel("Chasse au Monstre", 20),
-                createLabel("Plateau"),
-                createLabelAndTextField("Taille du plateau", sizeTab),
-                createLabelAndTextField("Nombre de mur(s)", nbWall),
-                createLabel("Monstre"),
-                createLabelAndTextField("Nom", nameMonster),
-                createLabel("Chasseur"),
-                createLabelAndTextField("Nom", nameHunter),
-                play
+            title,
+            play,
+            settings,
+            rules,
+            exit
         );
 
-        root.getChildren().add(content);
-
-        Scene scene = new Scene(root, 250, 600);
+        Scene scene = new Scene(content, 300, 300);
         setScene(scene);
-    }
-
-    private Label createLabel(String text, double fontSize) {
-        Label label = new Label(text);
-        label.setFont(new Font(fontSize));
-        label.setPadding(new Insets(0, 0, 20, 0));
-        return label;
-    }
-
-    private Label createLabel(String text) {
-        return createLabel(text, 10);
-    }
-
-    private VBox createLabelAndTextField(String labelText, TextField textField) {
-        Label label = createLabel(labelText);
-        textField.setPrefWidth(200);
-        VBox container = new VBox();
-        container.setSpacing(10);
-        container.getChildren().addAll(label, textField);
-        return container;
     }
 
     public void playParty() {
         hide();
     }
+
+
+
+
+    /**
+     * Recupere le contenu d'un fichier texte
+     * @param filePath chemin vers le fichier texte
+     * @return le contenu du fichier
+     */
+    private String readFile(String filePath) {
+        StringBuilder content = new StringBuilder();
+        try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                content.append(line).append("\n");
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return content.toString();
+    }
+
 }
