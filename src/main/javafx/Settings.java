@@ -8,6 +8,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.Slider;
@@ -44,15 +45,13 @@ public class Settings extends Stage {
     private Alert youSure;
     private MediaPlayer mediaPlayer;
     private Slider volumeChoice ;
-
+    private CheckBox moreMove;
+    private ListView<String> list;
+    private String texturePack;
     private static final String PATH = "src/main/resources/sounds/";
     private static final int TITLE = 20;
     private static final int SUBTITLE = 13;
     private static final int TEXT = 10;
-    private ListView<String> list;
-    private String texturePack;
-
-    // Volume initial
     private double initialVolume = 50.0;
 
     public Settings(Menu parent) {
@@ -80,7 +79,7 @@ public class Settings extends Stage {
             parent.hide();
         });
 
-        
+        moreMove = new CheckBox("désactivé");
         youSure = new Alert(Alert.AlertType.INFORMATION, "Préférences seront sauvegardées jusqu'à fermeture du jeu.");
         youSure.initModality(Modality.APPLICATION_MODAL);
         youSure.setTitle("Retour au menu principal ?");
@@ -114,6 +113,15 @@ public class Settings extends Stage {
             PlateauStage.setTexturePackName(newValue.toString());
         });
         // Fin Choix Pack Texture
+
+        moreMove.setOnAction(event -> {
+            if (moreMove.isSelected()) {
+                moreMove.setText("activé");
+            } else {
+                moreMove.setText("désactivé");
+            
+            }
+        });
 
         volumeChoice = new Slider(0, 100, initialVolume);
         volumeChoice.setShowTickLabels(true);
@@ -158,6 +166,7 @@ public class Settings extends Stage {
                 createLabelAndNode("Hauteur du plateau", sizeTabY, SUBTITLE),
                 createLabelAndNode("Nom du monstre", nameMonster, SUBTITLE),
                 createLabelAndNode("Nom du chasseur", nameHunter, SUBTITLE),
+                createLabelAndNode("Déplacement diagonal", moreMove, SUBTITLE),
                 createNodeWithTitle("Musique", createButtonBox(music)),
                 createNodeWithTitle("Volume", volumeChoice),
                 createNodeWithTitle("Mode de jeu", listView),
