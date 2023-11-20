@@ -346,11 +346,7 @@ public class Game extends Subject{
         notifyObservers();
     }
 
-    public void hunterShoot(int row,int col) throws HunterWonException{
-        Coordinate coo = new Coordinate(row,col);
-        if (coo.equals(getCoordinateCellInfo(CellInfo.MONSTER))) {
-            throw new HunterWonException();
-        }
+    public void hunterShoot(int row,int col){
         hunter.addCoordinate(new Coordinate(row,col));
     }
     public void monsterMove(int row,int col){
