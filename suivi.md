@@ -68,3 +68,6 @@ Contacts :
 * Début d'Implementation de l'IA du monstre
 
 # Paul-Louis GOMIS #
+* Ajout tour de la partie
+* Ajout victoire du chasseur
+* Ajout de partie avec parametre personalisé dans le menu
