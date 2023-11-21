@@ -1,4 +1,4 @@
-package main.javafx;
+package main.javafx.visual;
 
 import javafx.geometry.Pos;
 import javafx.scene.Scene;

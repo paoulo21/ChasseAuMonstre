@@ -1,4 +1,4 @@
-package main.javafx;
+package main.javafx.view;
 
 import java.util.List;
 import java.util.Objects;
@@ -7,6 +7,7 @@ import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 import main.java.*;
+import main.javafx.party.PlateauStage;
 
 /**
  * <p>La classe qui initialise la vue du monstre.</p>
@@ -139,7 +140,7 @@ public class MonsterView extends PlateauStage {
     private void displayExit() {
         Coordinate c = new Coordinate(super.game.getCoordinateCellInfo(CellInfo.EXIT).getRow(), super.game.getCoordinateCellInfo(CellInfo.EXIT).getCol());
         if(img){
-            setRecImageBis(c.getRow(), c.getCol(),this.getStringPathTexturePack() + "exit.png");
+            setRecImageBis(c.getRow(), c.getCol(),this.getStringPathTexturePack() + "exit.gif");
         }else{
             super.setRecColor(c.getRow(), c.getCol(), Color.BLUE);
         }

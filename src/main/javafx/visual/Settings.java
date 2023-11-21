@@ -1,4 +1,4 @@
-package main.javafx;
+package main.javafx.visual;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -25,6 +25,7 @@ import javafx.stage.Stage;
 import main.java.Game;
 import main.java.actors.Hunter;
 import main.java.actors.Monster;
+import main.javafx.party.PlateauStage;
 
 import java.io.File;
 import java.util.Arrays;

@@ -1,4 +1,4 @@
-package main.javafx;
+package main.javafx.party;
 
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
 import javafx.geometry.Pos;

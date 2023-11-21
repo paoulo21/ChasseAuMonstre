@@ -1,6 +1,7 @@
-package main.javafx;
+package main.javafx.view;
 
 import main.java.*;
+import main.javafx.party.PlateauStage;
 
 import java.util.ArrayList;
 import java.util.List;

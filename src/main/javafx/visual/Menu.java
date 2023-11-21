@@ -1,4 +1,4 @@
-package main.javafx;
+package main.javafx.visual;
 
 import java.io.BufferedReader;
 import java.io.FileReader;

@@ -1,8 +1,10 @@
-package main.javafx;
+package main.javafx.party;
 
 import javafx.application.Application;
 import javafx.stage.Stage;
 import main.java.Game;
+import main.javafx.view.HunterView;
+import main.javafx.view.MonsterView;
 
 /**
  * <p>La class permet de jouer au jeu</p>

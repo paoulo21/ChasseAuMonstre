@@ -1,4 +1,4 @@
-package main.javafx;
+package main.javafx.party;
 
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
 import javafx.application.Application;
@@ -15,6 +15,7 @@ import javafx.scene.text.Text;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import main.java.*;
+import main.javafx.visual.PopUp;
 
 import java.util.ArrayList;
 import java.util.List;
