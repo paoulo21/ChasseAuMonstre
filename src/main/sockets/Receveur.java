@@ -1,4 +1,4 @@
-package main.Sockets;
+package main.sockets;
 import java.io.*;
 import java.net.*;
 import java.util.*;
@@ -6,11 +6,11 @@ import java.util.*;
 import main.java.Cell;
 import main.java.Coordinate;
 
-public class Receverur {
+public class Receveur {
     private Socket clientSocket;
     private ObjectInputStream in;
 
-    public Receverur(String serverAddress, int serverPort) {
+    public Receveur(String serverAddress, int serverPort) {
         try {
             clientSocket = new Socket(serverAddress, serverPort);
             in = new ObjectInputStream(clientSocket.getInputStream());
@@ -43,7 +43,7 @@ public class Receverur {
         String serverAddress = "127.0.0.1";  
         int serverPort = 25000;            
 
-        Receverur receiver = new Receverur(serverAddress, serverPort);
+        Receveur receiver = new Receveur(serverAddress, serverPort);
 
         TreeMap<Coordinate, Cell> receivedTreeMap = receiver.receiveTreeMap();
         if (receivedTreeMap != null) {

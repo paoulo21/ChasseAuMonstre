@@ -1,4 +1,4 @@
-package main.Sockets;
+package main.sockets;
 
 import java.io.*;
 import java.net.*;
