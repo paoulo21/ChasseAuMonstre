@@ -5,7 +5,6 @@ import java.util.Objects;
 
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
 import javafx.scene.paint.Color;
-import javafx.stage.Stage;
 import main.java.*;
 import main.javafx.party.PlateauStage;
 
@@ -30,19 +29,25 @@ public class MonsterView extends PlateauStage {
      * Attribut permettant de savoir si le monstre a bougé
      */
     private boolean hasMoved; 
-    private boolean printPossibleMove = false;
-
     /**
-     * Constante qui permet de stocker le chemin vers les images
+     * Attribut permettant de savoir si le monstre peut bouger
      */
-
-    private static String texture = "";
-
+    private boolean printPossibleMove = false;
+    /**
+     * Attribut permettant de stocker le chemin vers les images
+     */
+    private String texture;
+    /**
+     * Attribut permettant de savoir si on affiche les images ou non
+     */
     private boolean img;
+    /**
+     * Constante permettant de stocker le nom des images des directions
+     */
+    private static final String[] DIRECTION = new String[]{"up.png", "left.png", "right.png", "down.png"};
 
+    private static final String MON = "Monster";
 
-    
-    private final String[]  DIRCTION_ROWS = new String[]{"up.png", "left.png", "right.png", "down.png"};
     /**
      * Constructeur avec un parametre Game
      * @param game le jeu
@@ -53,9 +58,8 @@ public class MonsterView extends PlateauStage {
         this.img = PlateauStage.getIsImg();
         this.monsterCol = game.getMonsterCoordinate().getCol();
         this.monsterRow = game.getMonsterCoordinate().getRow();
-        initializePlateau("Monster");
+        initializePlateau(MON);
         initializeMonsterView();
-        boolean show = true;
         this.setOnShown(e -> {
             hasMoved = false;
             buttonChangeTurn.setVisible(false);
@@ -64,8 +68,6 @@ public class MonsterView extends PlateauStage {
         displayEmpty();
         displayExit();
         displayMonster();
-
-        
     }
 
     /**
@@ -76,7 +78,7 @@ public class MonsterView extends PlateauStage {
     public MonsterView(int monsterRow, int monsterCol) {
         this.monsterCol = monsterCol;
         this.monsterRow = monsterRow;
-        initializePlateau("Monster");
+        initializePlateau(MON);
         initializeMonsterView();
     }
     /**
@@ -86,7 +88,7 @@ public class MonsterView extends PlateauStage {
         super();
         this.monsterRow = super.game.getMonsterCoordinate().getRow();
         this.monsterCol = super.game.getMonsterCoordinate().getCol();
-        initializePlateau("Monster");
+        initializePlateau(MON);
         initializeMonsterView();
     }
 
@@ -94,7 +96,7 @@ public class MonsterView extends PlateauStage {
      * Configure le chemin vers le TexturePack
      */
     private void setPathTexturePack() {
-        texture = PlateauStage.getPathTexturePack();
+        this.texture = PlateauStage.getPathTexturePack();
     }
 
     /**
@@ -174,7 +176,7 @@ public class MonsterView extends PlateauStage {
                 int adjCol = coo.getCol();
                 if (super.game.getCell(adjRow, adjCol) != null && super.game.getCell(adjRow, adjCol).getInfoCell().equals(CellInfo.EMPTY)){
                     if(coo.getRow() == adjRow && coo.getCol() == adjCol){
-                        super.setRecImage(coo.getRow(), coo.getCol(), this.getStringPathTexturePack() +  DIRCTION_ROWS[i]);
+                        super.setRecImage(coo.getRow(), coo.getCol(), this.getStringPathTexturePack() +  DIRECTION[i]);
                     }
                 }
             }
