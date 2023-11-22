@@ -168,7 +168,7 @@ public class MonsterView extends PlateauStage {
      * 
      */
     private void generateNearbyCell() {
-        Coordinate[] listCoo  = super.game.generatePossibleToMove();
+        Coordinate[] listCoo  = super.game.generatePossibleMove();
         if(printPossibleMove){
             for (int i = 0; i < listCoo.length ; i++) {
                 Coordinate coo = listCoo[i];

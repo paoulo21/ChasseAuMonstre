@@ -37,7 +37,6 @@ public class Settings extends Stage {
     private TextField nameMonster;
     private TextField nameHunter;
     private boolean isMusicOn;
-    private Button music;
     private MediaPlayer mediaPlayer;
     private Slider volumeChoice ;
     private static final String PATH = "src/main/resources/sounds/";
@@ -46,7 +45,7 @@ public class Settings extends Stage {
     private static final int TITLE = 20;
     private static final int SUBTITLE = 13;
     private static final int DEFAULT_SIZE = 10;
-    private double initialVolume = 50.0;
+    private int initialVolume = 50;
 
     private HBox createLabelAndNode(String labelText, Node node, int size) {
         Label label = createLabel(labelText, size);
@@ -101,6 +100,34 @@ public class Settings extends Stage {
             parent.hide();
         });
 
+        Button music = new Button(OFF);
+        music.setOnAction(event -> {
+            if (isMusicOn) {
+                music.setText(OFF);
+                isMusicOn = false;
+                mediaPlayer.stop();
+                volumeChoice.setDisable(true);
+            } else {
+                music.setText(ON);
+                volumeChoice.setDisable(false);
+                isMusicOn = true;
+                volumeChoice.valueProperty().addListener((observable, oldValue, newValue) -> {
+                    int newVolume = newValue.intValue();
+                    mediaPlayer.setVolume(newVolume / 100.0);
+                });
+                mediaPlayer.play();
+            }
+        });
+
+        Alert notYet = new Alert(Alert.AlertType.INFORMATION, "Fonctionnalité pas encore implémentée.");
+
+        Button login = new Button("Se connecter");
+        login.setOnAction(event -> { 
+            notYet.setHeaderText("Dans une prochaine version :)");
+            notYet.setTitle("Non fonctionnel");
+            notYet.showAndWait(); 
+        });
+
         CheckBox moreMove = new CheckBox("désactivé");
 
         Alert youSure = new Alert(Alert.AlertType.INFORMATION, "Préférences seront sauvegardées jusqu'à fermeture du jeu.");
@@ -126,7 +153,7 @@ public class Settings extends Stage {
         File[] directories = directory.listFiles(File::isDirectory);
         ObservableList<String> items = FXCollections.observableArrayList();
         if (directories != null) {
-            items.add("default");
+            items.add("Couleur");
             Arrays.stream(directories).forEach(file -> items.add(file.getName()));
         }
         ListView listView = new ListView<>(items);
@@ -139,8 +166,10 @@ public class Settings extends Stage {
         moreMove.setOnAction(event -> {
             if (moreMove.isSelected()) {
                 moreMove.setText(ON);
+                Game.setExtraMove(true);
             } else {
                 moreMove.setText(OFF);
+                Game.setExtraMove(false);
             }
         });
 
@@ -152,26 +181,6 @@ public class Settings extends Stage {
 
         mediaPlayer = new MediaPlayer(new Media(new File(PATH + "song.mp3").toURI().toString()));
         mediaPlayer.setVolume(2);
-        
-        music = new Button(OFF);
-        music.setOnAction(event -> {
-            if (isMusicOn) {
-                music.setText(OFF);
-                isMusicOn = false;
-                mediaPlayer.stop();
-                volumeChoice.setDisable(true);
-            } else {
-                music.setText(ON);
-                volumeChoice.setDisable(false);
-                isMusicOn = true;
-                volumeChoice.valueProperty().addListener((observable, oldValue, newValue) -> {
-                    int newVolume = newValue.intValue();
-                    mediaPlayer.setVolume(newVolume / 100.0);
-                    System.out.println(newVolume);
-                });
-                mediaPlayer.play();
-            }
-        });
 
         sizeTabX = new Spinner<>(PlateauStage.getSizeMin(), PlateauStage.getSizeMax(), PlateauStage.getSizeDefaut());
         sizeTabY = new Spinner<>(PlateauStage.getSizeMin(), PlateauStage.getSizeMax(), PlateauStage.getSizeDefaut());
@@ -183,6 +192,7 @@ public class Settings extends Stage {
 
         content.getChildren().addAll(
             createLabelAndNode("Partie personnalisée", buttonBox, TITLE),
+            createNodeWithTitle("Connexion", login),
             createLabelAndNode("Longueur du plateau", sizeTabX, SUBTITLE),
             createLabelAndNode("Hauteur du plateau", sizeTabY, SUBTITLE),
             createLabelAndNode("Nom du monstre", nameMonster, SUBTITLE),
@@ -196,7 +206,7 @@ public class Settings extends Stage {
 
         root.add(content, 0, 0);
 
-        Scene scene = new Scene(root, 300, 600);
+        Scene scene = new Scene(root, 300, 800);
         setScene(scene);
     }
 

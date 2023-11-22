@@ -63,6 +63,7 @@ public class Game extends Subject{
      */
     private int turn;
     private boolean winMonster = false;
+    protected static boolean extraMove;
 
     /**
      * Constructeur avec des paramètres
@@ -166,6 +167,14 @@ public class Game extends Subject{
      */
     public static boolean getIsTurnHunter() {
         return Game.isTurnHunter;
+    }
+
+    public static boolean getExtraMove() {
+        return extraMove;
+    }
+
+    public static void setExtraMove(boolean extraMove) {
+        extraMove = extraMove;
     }
 
     /**
@@ -385,17 +394,26 @@ public class Game extends Subject{
      * @return la liste des coordonnées possibles pour le monstre
      * @see Coordinate
      */
-    public Coordinate[] generatePossibleToMove(){
+    public Coordinate[] generatePossibleMove(){
         int monsterRow = this.monster.getMonsterList().get(this.monster.size() - 1).getRow();
         int monsterCol = this.monster.getMonsterList().get(this.monster.size() - 1).getCol();
-
         Coordinate[] listCoo = {
-            new Coordinate(monsterRow - 1, monsterCol),
-            new Coordinate(monsterRow, monsterCol - 1),
-            new Coordinate(monsterRow, monsterCol + 1),
-            new Coordinate(monsterRow + 1, monsterCol)
+            new Coordinate(monsterRow - 1, monsterCol), // La coordonnée du gauche
+            new Coordinate(monsterRow, monsterCol - 1), // La coordonnée de bas
+            new Coordinate(monsterRow, monsterCol + 1), // La coordonnée de haut
+            new Coordinate(monsterRow + 1, monsterCol), // La coordonnée du droite
         };
-        return listCoo;
+        Coordinate[] listCooMore = {
+            new Coordinate(monsterRow - 1, monsterCol), // La coordonnée du gauche
+            new Coordinate(monsterRow, monsterCol - 1), // La coordonnée de bas
+            new Coordinate(monsterRow, monsterCol + 1), // La coordonnée de haut
+            new Coordinate(monsterRow + 1, monsterCol), // La coordonnée du droite
+            new Coordinate(monsterRow - 1, monsterCol - 1), // La coordonnée du bas gauche
+            new Coordinate(monsterRow - 1, monsterCol + 1), // La coordonnée du haut gauche
+            new Coordinate(monsterRow + 1, monsterCol - 1), // La coordonnée du bas droite
+            new Coordinate(monsterRow + 1, monsterCol + 1), // La coordonnée du haut droite
+        };
+        return this.extraMove ? listCooMore : listCoo;
     }
 
     /**
@@ -405,7 +423,7 @@ public class Game extends Subject{
      * @see Coordinate
      */
     public Coordinate getCoordinateToMove(int index){
-        return this.generatePossibleToMove()[index];
+        return this.generatePossibleMove()[index];
     }
 
     /**
@@ -416,7 +434,7 @@ public class Game extends Subject{
      */
     private boolean isMoveValid(int rows, int cols){
         Coordinate coo = new Coordinate(rows,cols);
-        Coordinate[] listCoo  = this.generatePossibleToMove();
+        Coordinate[] listCoo  = this.generatePossibleMove();
 
         for (int i = 0; i < listCoo.length; i++) {
             if (listCoo[i].equals(coo) && this.gameTreeMap.get(listCoo[i]).getInfoCell() != CellInfo.WALL ) {
