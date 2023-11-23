@@ -71,3 +71,16 @@ Contacts :
 * Ajout tour de la partie
 * Ajout victoire du chasseur
 * Ajout de partie avec parametre personalisé dans le menu
+
+## Semaine du 20 novembre ##
+
+# Hocine CHEBOUT #
+
+# Illies DOUHAB #
+
+# Manel BOUMANSOUR #
+* Mise en place suivi de cette semaine 
+* Création image de victoire du monstre
+* Amélioration de l'IA de monstre
+
+# Paul-Louis GOMIS #
