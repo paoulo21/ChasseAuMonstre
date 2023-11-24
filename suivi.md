@@ -77,7 +77,8 @@ Contacts :
 # Hocine CHEBOUT #
 
 # Illies DOUHAB #
-
+* Ecriture de javadoc 
+* Recherche et debut de creation d'un plateau avec au moins un chemin possible pour le monstre 
 # Manel BOUMANSOUR #
 * Mise en place suivi de cette semaine 
 * Création image de victoire du monstre
