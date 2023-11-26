@@ -8,7 +8,7 @@ Contacts :
 * <illies.douhab.etu@univ-lille.fr>
 * <paullouis.gomis.etu@univ-lille.fr>
 
-## Semaine du 6 novembre ##
+## Semaine du 6 Novembre ##
 
 # Hocine CHEBOUT #
 * Création du fichier suivi.md
@@ -38,7 +38,7 @@ Contacts :
 * Passage des vues de simultanée a alternée
 * Ajout du menu avant la partie
 
-## Semaine du 13 novembre ##
+## Semaine du 13 Novembre ##
 
 # Hocine CHEBOUT #
 * Ajout de parametre supplémentaire dans les menus du jeu
@@ -72,16 +72,25 @@ Contacts :
 * Ajout victoire du chasseur
 * Ajout de partie avec parametre personalisé dans le menu
 
-## Semaine du 20 novembre ##
+## Semaine du 20 Novembre ##
 
 # Hocine CHEBOUT #
+* Ajout de pack de texture
+* Refactorisation du code
+* Reorganisation du projet
+* Début de l'implémentation de la gestion de connexion / sauvegarde
+* Javadoc
 
 # Illies DOUHAB #
 * Ecriture de javadoc 
 * Recherche et debut de creation d'un plateau avec au moins un chemin possible pour le monstre 
+
 # Manel BOUMANSOUR #
 * Mise en place suivi de cette semaine 
 * Création image de victoire du monstre
 * Amélioration de l'IA de monstre
 
 # Paul-Louis GOMIS #
+
+
+## Semaine du 27 Novembre ##
