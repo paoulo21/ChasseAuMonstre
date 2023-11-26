@@ -21,13 +21,22 @@ public class HunterView extends PlateauStage {
      * Attribut permettant de savoir si le chasseur a tiré
      */
     private boolean hasshot = false;
+
     /**
      * Attribut permettant de stocker les coordonnées des cases découvertes
      */
     private List<Coordinate> discover;
 
+    /**
+     * Chemin vers les images
+     */
     private static final String PATH_TO_IMG = "src/main/resources/textures/";
+
+    /**
+     * le pack de texture
+     */
     private static String texture ;
+
     /**
      * Constructeur par défaut
      */
@@ -36,6 +45,7 @@ public class HunterView extends PlateauStage {
         this.discover = new ArrayList<>();
         initializePlateau("Hunter");
     }
+
     /**
      * Constructeur avec un parametre Game
      * @param game le jeu
@@ -54,12 +64,26 @@ public class HunterView extends PlateauStage {
         return "/" + texture + "/";
     }
 
+    /**
+     * Permet de récupérer le chemin vers les images du pack de texture
+     * @return le chemin vers les images du pack de texture
+     */
     public String toStringPath(){
-        return PATH_TO_IMG + texture.toString();
+        return PATH_TO_IMG + texture;
     }
+
+    /**
+     * Permet de changer le pack de texture
+     * @param img le chemin vers les images du nouveau pack de texture
+     */
     public static void setTexture(String img) {
         texture ="/" + img +"/";
     }
+
+    /**
+     * Permet de récupérer le pack de texture
+     * @return le pack de texture
+     */
     public static String getTexture() {
         return texture;
     }
@@ -89,7 +113,6 @@ public class HunterView extends PlateauStage {
             showPopup("Ce n'est pas ton tour");
         }
     }
-
 
     /**
      * Fonction permettant d'afficher la case

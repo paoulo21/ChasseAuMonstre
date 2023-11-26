@@ -165,7 +165,6 @@ public class MonsterView extends PlateauStage {
 
     /**
      * Fonction qui permet de générer les cases (pas terminer)
-     * 
      */
     private void generateNearbyCell() {
         Coordinate[] listCoo  = super.game.generatePossibleMove();
@@ -186,12 +185,6 @@ public class MonsterView extends PlateauStage {
     }
 
     /**
-     * Fonction qui permet d'afficher les images ou non
-     *
-     */
-
-
-    /**
      * Permet d'initialiser la vue du monstre
      */
     public void initializeMonsterView() {
@@ -199,12 +192,11 @@ public class MonsterView extends PlateauStage {
         this.monsterCol = super.game.getMonsterCoordinate().getCol();
     }
 
-
     /**
      * @param toRow La ligne de la cellule de destination du monstre
      * @param toCol La colonne de la cellule de destination du monstre
      */
-    public void moveMonster(int toRow,int toCol ) {
+    public void moveMonster(int toRow, int toCol) {
         if (Objects.equals(game.whereExit(), new Coordinate(toRow, toCol))) {
             game.setWinMonster(true);
             buttonChangeTurn.setVisible(true);
@@ -223,22 +215,15 @@ public class MonsterView extends PlateauStage {
                 this.monsterCol = toCol;
                 buttonChangeTurn.setVisible(true);
                 this.hasMoved = true;
-                
             }
-
         }else{
             showPopup("C'est pas ton tour !!! ");
         }
     }
 
-
-    
     protected void handleCellClick(int row, int col) {
         Coordinate clickedCoordinate = new Coordinate(row, col); 
         Cell clickedCell = gameTreeMap.get(clickedCoordinate);
         moveMonster(row, col);
     }
-
- 
-
 }
