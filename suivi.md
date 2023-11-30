@@ -94,3 +94,9 @@ Contacts :
 
 
 ## Semaine du 27 Novembre ##
+
+# Hocine CHEBOUT #
+* Ajout du parametre de taux d'apparation des murs
+* Ajout de la possibilité d'activer / désactiver les déplacement en diagonal
+* Refactorisation du code
+* Ajout de tests
