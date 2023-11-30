@@ -200,6 +200,7 @@ public class Settings extends Stage {
             createNodeWithTitle("Connexion", login),
             createLabelAndNode("Longueur du plateau", sizeTabX, SUBTITLE),
             createLabelAndNode("Hauteur du plateau", sizeTabY, SUBTITLE),
+            createLabelAndNode("Pourcentage de murs", percentWall, SUBTITLE),
             createLabelAndNode("Nom du monstre", nameMonster, SUBTITLE),
             createLabelAndNode("Nom du chasseur", nameHunter, SUBTITLE),
             createLabelAndNode("Déplacement diagonal", moreMove, SUBTITLE),
