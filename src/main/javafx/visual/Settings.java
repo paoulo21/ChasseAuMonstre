@@ -62,6 +62,12 @@ public class Settings extends Stage {
         return buttonBox;
     }
 
+    private HBox createCheBox(CheckBox... checkBoxes) {
+        HBox checkBoxBox = new HBox(DEFAULT_SIZE);
+        checkBoxBox.getChildren().addAll(checkBoxes);
+        return checkBoxBox;
+    }
+
     private Label createLabel(String text, double fontSize) {
         Label label = new Label(text);
         label.setFont(new Font(fontSize));
@@ -152,6 +158,13 @@ public class Settings extends Stage {
 
         });
 
+        CheckBox easy = new CheckBox("Facile");
+        CheckBox medium = new CheckBox("Moyen");
+        CheckBox hard = new CheckBox("Difficile");
+        //A IMPLEMENTER : Choix du niveau de difficulté de l'IA, si on choisit facile, on désactive les autres cases et ainsi de suite
+        HBox difficulty = createCheBox(easy, medium, hard);
+
+   
         // Choix Pack Texture :
         String directoryPath = "src/main/resources/textures";
         File directory = new File(directoryPath);
@@ -203,6 +216,7 @@ public class Settings extends Stage {
             createLabelAndNode("Pourcentage de murs", percentWall, SUBTITLE),
             createLabelAndNode("Nom du monstre", nameMonster, SUBTITLE),
             createLabelAndNode("Nom du chasseur", nameHunter, SUBTITLE),
+            createNodeWithTitle("Niveau Ordi", createCheBox(easy, medium, hard)),
             createLabelAndNode("Déplacement diagonal", moreMove, SUBTITLE),
             createNodeWithTitle("Musique", createButtonBox(music)),
             createNodeWithTitle("Volume", volumeChoice),
