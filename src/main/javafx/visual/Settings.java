@@ -34,6 +34,7 @@ public class Settings extends Stage {
 
     private Spinner<Integer> sizeTabX;
     private Spinner<Integer> sizeTabY;
+    private Slider percentWall;
     private TextField nameMonster;
     private TextField nameHunter;
     private boolean isMusicOn;
@@ -129,6 +130,10 @@ public class Settings extends Stage {
         });
 
         CheckBox moreMove = new CheckBox("désactivé");
+
+        percentWall = new Slider(0, 100, 50);
+        percentWall.setShowTickLabels(true);
+        percentWall.setShowTickMarks(true);
 
         Alert youSure = new Alert(Alert.AlertType.INFORMATION, "Préférences seront sauvegardées jusqu'à fermeture du jeu.");
         youSure.initModality(Modality.APPLICATION_MODAL);
