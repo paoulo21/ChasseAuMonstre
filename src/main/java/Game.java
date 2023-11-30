@@ -348,9 +348,9 @@ public class Game extends Subject{
     public void notifyTurnChange(){
         if (isTurnHunter) {
             isTurnHunter = false;
+            incrementTurn();
         }else{
             isTurnHunter = true;
-            incrementTurn();
         }
         notifyObservers();
     }
