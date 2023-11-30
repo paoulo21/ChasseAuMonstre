@@ -298,7 +298,7 @@ public class Game extends Subject{
      * @return si le chasseur à gagné
      */
     public boolean isWinHunter(){
-        return (this.hunter.getCoordinate(this.hunter.size() - 1).equals(this.monster.getCoordinate(this.monster.size() - 1))&& !isTurnHunter);
+        return (this.hunter.getCoordinate(this.hunter.size() - 1).equals(this.monster.getCoordinate(this.monster.size()))&& !isTurnHunter);
     }
 
     /**
