@@ -166,10 +166,10 @@ public class Settings extends Stage {
         moreMove.setOnAction(event -> {
             if (moreMove.isSelected()) {
                 moreMove.setText(ON);
-                Game.setExtraMove(true);
+                Game.setExtraMove();
             } else {
                 moreMove.setText(OFF);
-                Game.setExtraMove(false);
+                Game.setExtraMove();
             }
         });
 

@@ -63,25 +63,25 @@ public class Game extends Subject{
      */
     private int turn;
     private boolean winMonster = false;
-    protected static boolean extraMove;
+    protected static boolean extraMove = false;
 
     /**
      * Constructeur avec des paramètres
-     * @param x la taille X du plateau
-     * @param y la taille Y du plateau
+     * @param row la taille X du plateau
+     * @param col la taille Y du plateau
      * @param monster le monstre
      * @param hunter le chasseur
      */
-    public Game(int x, int y, Monster monster, Hunter hunter) {
-        if(x < DEF_SIZE_X){
+    public Game(int row, int col, Monster monster, Hunter hunter) {
+        if(row < DEF_SIZE_X){
             this.sizeX = DEF_SIZE_X;
         }else{
-            this.sizeX = x;
+            this.sizeX = row;
         }
-        if(x < DEF_SIZE_X){
+        if(row < DEF_SIZE_X){
             this.sizeY = DEF_SIZE_Y;
         }else{
-            this.sizeY = y;
+            this.sizeY = col;
         }
         this.monster = monster;
         this.hunter = hunter;
@@ -122,12 +122,12 @@ public class Game extends Subject{
 
     /**
      * Permet de récupérer une cellule au coordonnée x et y donnée
-     * @param x la coordonnée X
-     * @param y la coordonnée Y
+     * @param row la coordonnée X
+     * @param col la coordonnée Y
      * @return la cellule
      */
-    public Cell getCell(int x, int y){
-        return this.gameTreeMap.get(new Coordinate(x, y));
+    public Cell getCell(int row, int col){
+        return this.gameTreeMap.get(new Coordinate(row, col));
     }
 
     /**
@@ -173,8 +173,8 @@ public class Game extends Subject{
         return extraMove;
     }
 
-    public static void setExtraMove(boolean extraMove) {
-        extraMove = extraMove;
+    public static void setExtraMove() {
+        extraMove = !extraMove;
     }
 
     /**
@@ -186,7 +186,7 @@ public class Game extends Subject{
     }
 
     public int getTurn() {
-        return turn;
+        return this.turn;
     }
 
     public void setTurn(int turn) {
@@ -200,34 +200,34 @@ public class Game extends Subject{
      * Permet d'intialiser le plateau
      */
     public void initializeBoard(){
-        for(int x=0;x<this.sizeX;x++){
-            for(int y=0;y<this.sizeY;y++){
-                Coordinate coord = new Coordinate(x, y);
+        for(int row=0;row<this.sizeX;row++){
+            for(int col=0;col<this.sizeY;col++){
+                Coordinate coord = new Coordinate(row, col);
                 this.gameTreeMap.put(coord, new Cell('E', new CellEvent(coord, CellInfo.EMPTY)));
             }
         }
         Random r = new Random();
         int xx = r.nextInt(this.sizeX);
         int yy = r.nextInt(this.sizeY);
-        int i = 0;
+        int cpt = 0;
         this.gameTreeMap.get(new Coordinate(xx, yy)).set('X', CellInfo.EXIT);
         xx = r.nextInt(this.sizeX);
         yy = r.nextInt(this.sizeY);
-        while(i==0){
+        while(cpt==0){
             if(this.gameTreeMap.get(new Coordinate(xx, yy)).getInfoCell() != CellInfo.EXIT){
                 this.gameTreeMap.get(new Coordinate(xx, yy)).set('M', CellInfo.MONSTER);
                 this.monster.addCoordinate(new Coordinate(xx, yy));
-                i++;
+                cpt++;
             }
         }
-        i = 0;
-        while(i<this.sizeX){
+        cpt = 0;
+        while(cpt<this.sizeX){
             xx = r.nextInt(this.sizeX);
             yy = r.nextInt(this.sizeY);
             Coordinate c1 = new Coordinate(xx, yy);
             if(this.gameTreeMap.get(c1).getInfoCell() != CellInfo.WALL && this.gameTreeMap.get(c1).getInfoCell() != CellInfo.EXIT && this.gameTreeMap.get(c1).getInfoCell() != CellInfo.MONSTER){
                 this.gameTreeMap.get(c1).set('W', CellInfo.WALL);
-                i++;
+                cpt++;
             }
         } 
     }
@@ -237,43 +237,58 @@ public class Game extends Subject{
      * @return la coordonnée du monstre
      */
     public Coordinate isMonster(){
-        int x=0;
-        int y=0;
+        int row=0;
+        int col=0;
         while(true){
-            Coordinate coord = new Coordinate(x, y);
+            Coordinate coord = new Coordinate(row, col);
             if(this.gameTreeMap.get(coord).isMonster()){
                 return coord;
             }
-            y++;
-            if(y>3){
-                y = 0;
-                x++;
+            col++;
+            if(col>3){
+                col = 0;
+                row++;
             }
         }
     }
-    public boolean isWall(int x, int y){
-        return this.gameTreeMap.get(new Coordinate(x, y)).isWall();
+
+    /**
+     * <p>La méthode qui permet de savoir si la case est un mur</p>
+     * @param row la coordonnée X
+     * @param col la coordonnée Y
+     * @return si la case est un mur
+     */
+    public boolean isWall(int row, int col){
+        return this.gameTreeMap.get(new Coordinate(row, col)).isWall();
     }
 
     /**
      * <p>La méthode qui permet de récupérer la coordonnée du monstre</p>
      * @return la coordonnée du monstre
+     * @see Monster
+     * @see Monster#getCoordinate(int)
+     * @see Monster#size()
+     * @throws IllegalArgumentException si le monstre n'est pas sur le plateau
      */
     public Coordinate getMonsterCoordinate(){
-        return this.monster.getCoordinate(this.monster.getMonsterList().size());
-        //throw new IllegalArgumentException("Le monstre n'est pas sur le plateau");
+        try {
+            return this.monster.getCoordinate(this.monster.size());
+        } catch (Exception e) {
+            throw new IllegalArgumentException("Le monstre n'est pas sur le plateau");
+        }
+
     }
 
     /**
      * <p>La méthode qui permet de récupérer la coordonnée du monstre</p>
-     * @param c le CellInfo
+     * @param info le CellInfo
      * @return la coordonnée du CellInfo
      */
-    public Coordinate getCoordinateCellInfo(CellInfo c){
-        for (int i = 0; i < this.sizeX; i++) {
-            for (int j = 0; j < this.sizeY; j++) {
-                if (this.getCell(i, j).getInfoCell() == c) {
-                    return new Coordinate(i,j);
+    public Coordinate getCoordinateCellInfo(CellInfo info){
+        for (int row = 0; row < this.sizeX; row++) {
+            for (int col = 0; col < this.sizeY; col++) {
+                if (this.getCell(row, col).getInfoCell() == info) {
+                    return new Coordinate(row,col);
                 }
             }
         }
@@ -376,15 +391,15 @@ public class Game extends Subject{
         int yP = sc.nextInt();
         sizeY = yP;
         this.initializeBoard();
-        for(int x=0;x<xP;x++){
-            for(int y = 0; y<yP;y++){
-                System.out.println(this.gameTreeMap.get(new Coordinate(x, y)).toString());
+        for(int row=0;row<xP;row++){
+            for(int col = 0; col<yP;col++){
+                System.out.println(this.gameTreeMap.get(new Coordinate(row, col)).toString());
             }
         }
         playMonster();
-        for(int x=0;x<xP;x++){
-            for(int y = 0; y<yP;y++){
-                System.out.println(this.gameTreeMap.get(new Coordinate(x, y)).toString());
+        for(int row=0;row<xP;row++){
+            for(int col = 0; col<yP;col++){
+                System.out.println(this.gameTreeMap.get(new Coordinate(row, col)).toString());
             }
         }
     }
@@ -436,8 +451,8 @@ public class Game extends Subject{
         Coordinate coo = new Coordinate(rows,cols);
         Coordinate[] listCoo  = this.generatePossibleMove();
 
-        for (int i = 0; i < listCoo.length; i++) {
-            if (listCoo[i].equals(coo) && this.gameTreeMap.get(listCoo[i]).getInfoCell() != CellInfo.WALL ) {
+        for (int cpt = 0; cpt < listCoo.length; cpt++) {
+            if (listCoo[cpt].equals(coo) && this.gameTreeMap.get(listCoo[cpt]).getInfoCell() != CellInfo.WALL ) {
                 return true;        
             }
         }
@@ -478,10 +493,10 @@ public class Game extends Subject{
      */
     public List<Coordinate> getWallCoordinate(){
         List<Coordinate> tab = new ArrayList<>();
-        for(int x = 0; x<this.sizeX; x++){
-            for (int y=0; y< this.sizeY; y++){
-                if(isWall(x, y)){
-                    tab.add(new Coordinate(x, y));
+        for(int row = 0; row<this.sizeX; row++){
+            for (int col=0; col< this.sizeY; col++){
+                if(isWall(row, col)){
+                    tab.add(new Coordinate(row, col));
                 }
             }
         }
@@ -494,10 +509,10 @@ public class Game extends Subject{
      */
     public List<Coordinate> getEmpty(){
         List<Coordinate> tab = new ArrayList<>();
-        for(int x = 0; x<this.sizeX; x++){
-            for (int y=0; y< this.sizeY; y++){
-                if(this.gameTreeMap.get(new Coordinate(x, y)).isEmpty()){
-                    tab.add(new Coordinate(x, y));
+        for(int row = 0; row<this.sizeX; row++){
+            for (int col=0; col< this.sizeY; col++){
+                if(this.gameTreeMap.get(new Coordinate(row, col)).isEmpty()){
+                    tab.add(new Coordinate(row, col));
                 }
             }
         }
