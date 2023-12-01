@@ -13,8 +13,8 @@ public class Labyrinthe {
         this.grille = new char[hauteur][largeur];
         initialiserGrille();
         genererLabyrinthe(xEntree, yEntree, xSortie, ySortie);
-        grille[yEntree][xEntree] = 'E'; // Point d'entrée
-        grille[ySortie][xSortie] = 'S'; // Point de sortie
+        grille[xEntree][yEntree] = 'E'; // Point d'entrée
+        grille[xSortie][ySortie] = 'S'; // Point de sortie
     }
 
     private void initialiserGrille() {
