@@ -92,7 +92,7 @@ public class PlayTurn extends Application implements Observer{
 
 	@Override
 	public void update(Subject subj) {
-        if (game.getTurn() > 2 && game.isFinish() ){
+        if (game.isFinish() ){
             mv.showPopup(game.finishGame());
             hv.show();
             mv.show();
