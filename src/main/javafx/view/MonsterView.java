@@ -197,27 +197,31 @@ public class MonsterView extends PlateauStage {
      * @param toCol La colonne de la cellule de destination du monstre
      */
     public void moveMonster(int toRow, int toCol) {
-        if (Objects.equals(game.whereExit(), new Coordinate(toRow, toCol))) {
-            game.setWinMonster(true);
-            buttonChangeTurn.setVisible(true);
-        }
-
-        if (!super.game.getIsTurnHunter() && !hasMoved) {
-            if (super.game.moveMonster(toRow, toCol)) {
-                if (isImage) {
-                    super.setRecImage(this.monsterRow, this.monsterCol, pathTexturePack + "empty.png");
-                    super.setRecImage(toRow, toCol, pathTexturePack + "monster.png");
-                }else{
-                    super.setRecColor(this.monsterRow, this.monsterCol, Color.WHITE);
-                    super.setRecColor(toRow, toCol, Color.RED);
-                }
-                this.monsterRow = toRow;
-                this.monsterCol = toCol;
+        if (game.isGameOver()) {
+            showPopup("La partie est terminé !");
+        } else {
+            if (Objects.equals(game.whereExit(), new Coordinate(toRow, toCol))) {
+                game.setWinMonster(true);
                 buttonChangeTurn.setVisible(true);
-                this.hasMoved = true;
             }
-        }else{
-            showPopup("C'est pas ton tour !!! ");
+
+            if (!super.game.getIsTurnHunter() && !hasMoved) {
+                if (super.game.moveMonster(toRow, toCol)) {
+                    if (isImage) {
+                        super.setRecImage(this.monsterRow, this.monsterCol, pathTexturePack + "empty.png");
+                        super.setRecImage(toRow, toCol, pathTexturePack + "monster.png");
+                    } else {
+                        super.setRecColor(this.monsterRow, this.monsterCol, Color.WHITE);
+                        super.setRecColor(toRow, toCol, Color.RED);
+                    }
+                    this.monsterRow = toRow;
+                    this.monsterCol = toCol;
+                    buttonChangeTurn.setVisible(true);
+                    this.hasMoved = true;
+                }
+            } else {
+                showPopup("C'est pas ton tour !!! ");
+            }
         }
     }
 

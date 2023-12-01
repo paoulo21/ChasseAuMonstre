@@ -64,6 +64,7 @@ public class Game extends Subject{
     private int turn;
     private boolean winMonster = false;
     protected static boolean extraMove = false;
+    private boolean gameOver = false;
 
     /**
      * Constructeur avec des paramètres
@@ -175,6 +176,14 @@ public class Game extends Subject{
 
     public static void setExtraMove() {
         extraMove = !extraMove;
+    }
+
+    public boolean isGameOver() {
+        return gameOver;
+    }
+
+    public void setGameOver(boolean gameOver) {
+        this.gameOver = gameOver;
     }
 
     /**

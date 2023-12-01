@@ -95,22 +95,26 @@ public class HunterView extends PlateauStage {
      */
     @Override
     protected void handleCellClick(int row, int col) {
-        if (super.game.getIsTurnHunter() && !hasshot) {
-            Coordinate clickedCoordinate = new Coordinate(row , col);
-            Cell clickedCell = gameTreeMap.get(clickedCoordinate);
+        if (game.isGameOver()) {
+            showPopup("La partie est terminé !");
+        } else {
+            if (super.game.getIsTurnHunter() && !hasshot) {
+                Coordinate clickedCoordinate = new Coordinate(row, col);
+                Cell clickedCell = gameTreeMap.get(clickedCoordinate);
 
-            if (clickedCell != null) {
-                showCase(row,col);
-                this.discover.add(new Coordinate(row,col));
-                hasshot = true;
-                buttonChangeTurn.setVisible(true);
-                clickedCell.getShot(game.getTurn());
-                game.hunterShoot(row,col);
+                if (clickedCell != null) {
+                    showCase(row, col);
+                    this.discover.add(new Coordinate(row, col));
+                    hasshot = true;
+                    buttonChangeTurn.setVisible(true);
+                    clickedCell.getShot(game.getTurn());
+                    game.hunterShoot(row, col);
+                } else {
+                    System.out.println("Déplacement impossible : la case est null");
+                }
             } else {
-                System.out.println("Déplacement impossible : la case est null");
+                showPopup("Ce n'est pas ton tour");
             }
-        }else{
-            showPopup("Ce n'est pas ton tour");
         }
     }
 

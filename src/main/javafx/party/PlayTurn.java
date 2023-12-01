@@ -96,6 +96,7 @@ public class PlayTurn extends Application implements Observer{
             mv.showPopup(game.finishGame());
             hv.show();
             mv.show();
+            game.setGameOver(true);
         } else {
             stage = isHv ? mv : hv;
             Stage oldStage = isHv ? hv : mv;
