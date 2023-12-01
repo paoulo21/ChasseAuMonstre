@@ -38,6 +38,22 @@ public class TestGame {
     }
 
     @Test
+    public void testGame(){
+        assertNotNull(g1);
+        assertNotNull(g2);
+        assertNotNull(g3);
+        assertNotNull(g4);
+    }
+
+    @Test
+    public void testGetMonster(){
+        assertEquals(m, g1.getMonster());
+        assertEquals(m, g2.getMonster());
+        assertNotEquals(m, g3.getMonster());
+        assertNotEquals(m, g4.getMonster());
+    }
+
+    @Test
     public void testgetSizeX(){
         assertEquals(5, g1.getSizeX());
         assertEquals(5, g2.getSizeX());
@@ -52,6 +68,15 @@ public class TestGame {
         assertEquals(6, g3.getSizeY());
         assertEquals(5, g4.getSizeY());
     }
+    
+    @Test
+    public void testGetHunter(){
+        assertEquals(h, g1.getHunter());
+        assertEquals(h, g2.getHunter());
+        assertNotEquals(h, g3.getHunter());
+        assertNotEquals(h, g4.getHunter());
+    }
+
 
 
     /**

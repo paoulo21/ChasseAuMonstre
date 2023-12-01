@@ -34,6 +34,7 @@ public class Settings extends Stage {
 
     private Spinner<Integer> sizeTabX;
     private Spinner<Integer> sizeTabY;
+    private Slider percentWall;
     private TextField nameMonster;
     private TextField nameHunter;
     private boolean isMusicOn;
@@ -59,6 +60,12 @@ public class Settings extends Stage {
         HBox buttonBox = new HBox(DEFAULT_SIZE);
         buttonBox.getChildren().addAll(buttons);
         return buttonBox;
+    }
+
+    private HBox createCheBox(CheckBox... checkBoxes) {
+        HBox checkBoxBox = new HBox(DEFAULT_SIZE);
+        checkBoxBox.getChildren().addAll(checkBoxes);
+        return checkBoxBox;
     }
 
     private Label createLabel(String text, double fontSize) {
@@ -130,6 +137,10 @@ public class Settings extends Stage {
 
         CheckBox moreMove = new CheckBox("désactivé");
 
+        percentWall = new Slider(0, 100, 50);
+        percentWall.setShowTickLabels(true);
+        percentWall.setShowTickMarks(true);
+
         Alert youSure = new Alert(Alert.AlertType.INFORMATION, "Préférences seront sauvegardées jusqu'à fermeture du jeu.");
         youSure.initModality(Modality.APPLICATION_MODAL);
         youSure.setTitle("Retour au menu principal ?");
@@ -147,6 +158,13 @@ public class Settings extends Stage {
 
         });
 
+        CheckBox easy = new CheckBox("Facile");
+        CheckBox medium = new CheckBox("Moyen");
+        CheckBox hard = new CheckBox("Difficile");
+        //A IMPLEMENTER : Choix du niveau de difficulté de l'IA, si on choisit facile, on désactive les autres cases et ainsi de suite
+        HBox difficulty = createCheBox(easy, medium, hard);
+
+   
         // Choix Pack Texture :
         String directoryPath = "src/main/resources/textures";
         File directory = new File(directoryPath);
@@ -166,10 +184,10 @@ public class Settings extends Stage {
         moreMove.setOnAction(event -> {
             if (moreMove.isSelected()) {
                 moreMove.setText(ON);
-                Game.setExtraMove(true);
+                Game.setExtraMove();
             } else {
                 moreMove.setText(OFF);
-                Game.setExtraMove(false);
+                Game.setExtraMove();
             }
         });
 
@@ -195,8 +213,10 @@ public class Settings extends Stage {
             createNodeWithTitle("Connexion", login),
             createLabelAndNode("Longueur du plateau", sizeTabX, SUBTITLE),
             createLabelAndNode("Hauteur du plateau", sizeTabY, SUBTITLE),
+            createLabelAndNode("Pourcentage de murs", percentWall, SUBTITLE),
             createLabelAndNode("Nom du monstre", nameMonster, SUBTITLE),
             createLabelAndNode("Nom du chasseur", nameHunter, SUBTITLE),
+            createNodeWithTitle("Niveau Ordi", createCheBox(easy, medium, hard)),
             createLabelAndNode("Déplacement diagonal", moreMove, SUBTITLE),
             createNodeWithTitle("Musique", createButtonBox(music)),
             createNodeWithTitle("Volume", volumeChoice),

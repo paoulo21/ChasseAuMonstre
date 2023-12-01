@@ -1,26 +1,22 @@
 package main.javafx.party;
 
+import java.util.TreeMap;
+
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
 import javafx.application.Application;
 import javafx.scene.Node;
 import javafx.scene.Scene;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Alert.AlertType;
-import javafx.scene.control.DialogPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Text;
-import javafx.stage.Modality;
 import javafx.stage.Stage;
-import main.java.*;
-import main.javafx.visual.PopUp;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Random;
-import java.util.TreeMap;
+import main.java.Cell;
+import main.java.Coordinate;
+import main.java.Game;
+import main.java.Observer;
+import main.java.Subject;
 /**
  * <p>Classe créant le plateau de jeu</p>
  * @author <a href="mailto:hocine.chebout.etu@univ-lille.fr">Hocine CHEBOUT</a>
@@ -29,12 +25,12 @@ import java.util.TreeMap;
  * @author <a href="mailto:paullouis.gomis.etu@univ-lille.fr">Paul-Louis GOMIS</a>
  */
 public class GameBoard extends Application implements Observer {
-    private int tailleX;
-    private int tailleY;
+    private int sizeX;
+    private int sizeY;
     protected GridPane grid;
-    public static final int TAILLE_DEFAUT = 10;
-    public static final int TAILLE_MIN = 5;
-    public static final int TAILLE_MAX = 20;
+    public static final int SIZE_DEFAULT = 10;
+    public static final int SIZE_MIN = 5;
+    public static final int SIZE_MAX = 20;
     protected Game game;
     protected TreeMap<Coordinate, Cell> gameTreeMap = new TreeMap<>();
 
@@ -44,8 +40,8 @@ public class GameBoard extends Application implements Observer {
      * @param game
      */
     public GameBoard(Game game){
-        this.tailleX = game.getSizeX();
-        this.tailleY = game.getSizeY();
+        this.sizeX = game.getSizeX();
+        this.sizeY = game.getSizeY();
         this.gameTreeMap = game.getGameTreeMap();
         this.game.initializeBoard();
         this.game = game;
@@ -56,15 +52,15 @@ public class GameBoard extends Application implements Observer {
      * @param y
      */
     public GameBoard(int x,int y) {
-        this.tailleX = x;
-        this.tailleY = y;
+        this.sizeX = x;
+        this.sizeY = y;
     }
 
     /**
      * Constructeur par défaut
      */
     public GameBoard() {
-        this(TAILLE_DEFAUT,TAILLE_DEFAUT);
+        this(SIZE_DEFAULT,SIZE_DEFAULT);
         Game g = new Game();
         g.initializeBoard();
         this.gameTreeMap = g.getGameTreeMap();
@@ -73,7 +69,7 @@ public class GameBoard extends Application implements Observer {
      * Fonction instanciant la grille de jeu affichant la fenetre
      */
     public void initializePlateau(String name ) {
-        this.grid = createGrid(tailleX,tailleY);
+        this.grid = createGrid(sizeX,sizeY);
         // Crée la scène
         Scene scene = new Scene(this.grid);
         Stage primaryStage = new Stage();
@@ -91,33 +87,29 @@ public class GameBoard extends Application implements Observer {
     /**
      * Fonction créant la grille de jeu a la taille demandé
      * @param x
-     * @param  y
+     * @param y
      */
     private GridPane createGrid(int x,int y) {
         this.grid = new GridPane();
         this.grid.setHgap(0);
         this.grid.setVgap(0);
-        double tailleRec = 700.0 / x;
+        double sizeRec = 700.0 / x;
 
         for (int ligne = 0; ligne < x ; ligne++) {
             for (int colonne = 0; colonne < y ; colonne++) {
-                createRectangle(this.grid, tailleRec, ligne, colonne);
+                createRectangle(sizeRec, ligne, colonne);
             }
         }
         return this.grid;
     }
     /**
      * Fonction créant un rectangle a la taille et l'emplacement demandé
-     * @param grid la grille de jeu
-     * @param tailleRec la taille du rectangle souhaité
+     * @param sizeRec la taille du rectangle souhaité
      * @param col la colonne
      * @param row la ligne
      */
-    private void createRectangle(GridPane grid, double tailleRec, int row, int col) {
-        Coordinate coordinate = new Coordinate(row , col);
-        //Cell cell = jeuTreeMap.get(coordinate);
-    
-        Rectangle rectangle = new Rectangle(tailleRec, tailleRec);
+    private void createRectangle(double sizeRec, int row, int col) {
+        Rectangle rectangle = new Rectangle(sizeRec, sizeRec);
         rectangle.setStroke(Color.BLACK);
         rectangle.setFill(Color.WHITE);
         
@@ -125,9 +117,7 @@ public class GameBoard extends Application implements Observer {
         sp.getChildren().addAll(rectangle, new Text());
         this.grid.add(sp, col, row);
     
-        sp.setOnMouseClicked(e -> {
-            handleCellClick(row, col);
-        });
+        sp.setOnMouseClicked(e -> handleCellClick(row, col));
     }
 
     /**
@@ -135,8 +125,8 @@ public class GameBoard extends Application implements Observer {
      * @param row la coordonnée de la ligne
      * @param col la coordonnée de la colonne
      */
-    protected void handleCellClick(int row, int col) {
-        System.out.println("Clicked at row " + row + ", col " + col);
+    protected String handleCellClick(int row, int col) {
+        return "Clicked at row " + row + ", col " + col;
     }
     /**
      * Fonction modifiant le type d'une cell
@@ -204,27 +194,18 @@ public class GameBoard extends Application implements Observer {
 
     /**
      * 
-     * @return taille taille X du Plateau
+     * @return La taille X du Plateau
      */
-    public int getTailleX() {
-        return this.tailleX;
+    public int getSizeX() {
+        return this.sizeX;
     }
 
     /**
      * 
-     * @return taille taille Y du Plateau
+     * @return La taille Y du Plateau
      */
-    public int getTailleY() {
-        return this.tailleY;
-    }
-
-
-    /**
-     * affiche une parge Pop up
-     * @param message les message qui va s'afficher sur la page
-     */
-    protected void showPopup(String message) {
-        PopUp popUp = new PopUp(message);
+    public int getSizeY() {
+        return this.sizeY;
     }
 
     @Override
