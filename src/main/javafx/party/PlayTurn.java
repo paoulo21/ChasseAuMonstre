@@ -3,7 +3,9 @@ package main.javafx.party;
 import javafx.application.Application;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
@@ -16,6 +18,8 @@ import main.javafx.view.HunterView;
 import main.javafx.view.MonsterView;
 import main.javafx.visual.Menu;
 
+import java.util.Optional;
+
 public class PlayTurn extends Application implements Observer{
 	Stage stage;
 	/**
@@ -27,6 +31,7 @@ public class PlayTurn extends Application implements Observer{
      * 
      */
     Game game;
+    Game currentSettings;
     /**
      * La vue du chasseur
      */
@@ -74,29 +79,73 @@ public class PlayTurn extends Application implements Observer{
     }
 
     public void startGame(){
-        game = menu.game;
+        game = currentSettings;
         hv = new HunterView(game);
         mv = new MonsterView(game);
         game.attach(hv);
         game.attach(mv);
         game.attach(this);
+        stage = mv;
+        isHv = false;
+        game.setGameOver(false);
+        game.setTurn(1);
+        Game.setIsTurnHunter(false);
         mv.show();
     }
 
     @Override
     public void start(Stage stage) {
+        openMenu();
+    }
+
+    private void openMenu() {
         menu = new Menu();
-        menu.setOnHiding(e -> startGame());
+        menu.setOnHiding(e -> {
+            extracted();
+
+
+        });
         menu.show();
     }
 
-	@Override
+    private void extracted() {
+        currentSettings = Menu.getGame();
+        startGame();
+    }
+
+    private void openConfirmationModal() {
+        Alert confirmation = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmation.setTitle("Confirmation");
+        confirmation.setHeaderText("Voulez-vous relancer avec les mêmes paramètres ?");
+        confirmation.setContentText("Choisissez votre option.");
+
+        ButtonType relancerButton = new ButtonType("Relancer");
+        ButtonType menuButton = new ButtonType("Menu");
+        confirmation.getButtonTypes().setAll(relancerButton, menuButton);
+        game.detach(hv);
+        game.detach(mv);
+        Menu.setGame(new Game());
+        Optional<ButtonType> result = confirmation.showAndWait();
+        hv.close();
+        mv.close();
+        if (result.isPresent() && result.get() == relancerButton) {
+
+            startGame();
+
+        } else {
+            openMenu();
+        }
+
+    }
+
+    @Override
 	public void update(Subject subj) {
         if (game.isFinish() ){
             mv.showPopup(game.finishGame());
             hv.show();
             mv.show();
             game.setGameOver(true);
+            openConfirmationModal();
         } else {
             stage = isHv ? mv : hv;
             Stage oldStage = isHv ? hv : mv;

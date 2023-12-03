@@ -84,4 +84,11 @@ public class Menu extends Stage {
         return content.toString();
     }
 
+    public static Game getGame() {
+        return game;
+    }
+
+    public static void setGame(Game game) {
+        Menu.game = game;
+    }
 }

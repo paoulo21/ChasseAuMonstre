@@ -47,9 +47,11 @@ public abstract class Subject {
 	 * notify
 	 */
 	protected void notifyObservers() {
-		for (Observer o : attached) {
-			o.update(this);
+		List<Observer> copyOfObservers = new ArrayList<>(attached);
+		for (Observer observer : copyOfObservers) {
+			observer.update(this);
 		}
+
 	}
 
 	/**

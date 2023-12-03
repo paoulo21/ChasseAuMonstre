@@ -190,7 +190,7 @@ public class Game extends Subject{
      * Successeur de isTurnHunter
      * @param isTurnHunter le changement de tour
      */
-    public static void setTurnHunter(boolean isTurnHunter) {
+    public static void setIsTurnHunter(boolean isTurnHunter) {
         Game.isTurnHunter = isTurnHunter;
     }
 
@@ -204,6 +204,11 @@ public class Game extends Subject{
     public void incrementTurn() {
         setTurn(turn+1);
     }
+
+    public static boolean isIsTurnHunter() {
+        return isTurnHunter;
+    }
+
 
     /**
      * Permet d'intialiser le plateau
