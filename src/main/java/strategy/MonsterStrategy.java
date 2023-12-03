@@ -3,11 +3,9 @@ package main.java.strategy;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Scanner;
 
 import fr.univlille.iutinfo.cam.player.monster.IMonsterStrategy;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent;
-import fr.univlille.iutinfo.cam.player.perception.ICoordinate;
 import main.java.Coordinate;
 import main.java.Game;
 
@@ -25,14 +23,25 @@ public class MonsterStrategy implements IMonsterStrategy{
      * la vue du monstre
      */
     private boolean[][] view;
-    private Game g;
+    public Game g;
     private Map<Integer,Coordinate> parcours = new HashMap<>();
 
-    @Override
-    public Coordinate play() {
-        return new Coordinate(1,1);
+    /**
+     * <p>La méthode qui indique si la coordonée est présente dans la liste</p>
+     * @return un boolean true ou false
+     */
+    public boolean presentTab(List<Coordinate> tab, Coordinate elem){
+        for(int i=0; i<tab.size(); i++){
+            if(tab.get(i).equals(elem)){
+                return true;
+            }
+        }
+        return false;
     }
 
+    /**
+     * <p>La méthode qui permet d'initialiser une liste de coordonée qui représente le parcours de l'IA du monstre</p>
+     */
     public void initParcours(){
         boolean complete = false;
         List<Coordinate> wall = this.g.getWallCoordinate();
@@ -73,23 +82,33 @@ public class MonsterStrategy implements IMonsterStrategy{
         }
     }
 
-    public boolean presentTab(List<Coordinate> tab, Coordinate elem){
-        for(int i=0; i<tab.size(); i++){
-            if(tab.get(i).equals(elem)){
-                return true;
-            }
-        }
-        return false;
+    /**
+     * <p>La méthode qui va envoyer la coordonées de déplacement du monstre</p>
+     * @return la coordonée du prochain déplacement du monstre
+     */
+    public Coordinate play() {
+        int turn = this.g.getTurn();
+        return this.parcours.get(turn);
     }
 
+    /**
+     * <p>La méthode qui met à jour la vue de l'IA</p>
+     */
     @Override
     public void update(ICellEvent arg0) {
         throw new UnsupportedOperationException("Unimplemented method 'update'");
     }
 
+    /**
+     * <p>La méthode qui initialise la vue du monstre</p>
+     */
     @Override
     public void initialize(boolean[][] arg0) {
         this.view = arg0;
+    }
+
+    public Map<Integer, Coordinate> getParcours(){
+        return this.parcours;
     }
     
 }

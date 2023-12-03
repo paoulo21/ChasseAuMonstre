@@ -211,7 +211,7 @@ public class Game extends Subject{
 
 
     /**
-     * Permet d'intialiser le plateau
+     * <p>La méthode qui permet d'initialiser le plateau</p>
      */
     public void initializeBoard(){
         for(int row=0;row<this.sizeX;row++){
@@ -239,7 +239,7 @@ public class Game extends Subject{
             xx = r.nextInt(this.sizeX);
             yy = r.nextInt(this.sizeY);
             Coordinate c1 = new Coordinate(xx, yy);
-            if(this.gameTreeMap.get(c1).getInfoCell() != CellInfo.WALL && this.gameTreeMap.get(c1).getInfoCell() != CellInfo.EXIT && this.gameTreeMap.get(c1).getInfoCell() != CellInfo.MONSTER){
+            if(this.gameTreeMap.get(c1).getInfoCell() != CellInfo.WALL && !containsList(generatePossibleMove(), c1)/*this.gameTreeMap.get(c1).getInfoCell() != CellInfo.EXIT && this.gameTreeMap.get(c1).getInfoCell() != CellInfo.MONSTER*/){
                 this.gameTreeMap.get(c1).set('W', CellInfo.WALL);
                 cpt++;
             }
@@ -361,18 +361,18 @@ public class Game extends Subject{
      * @throws MonsterWonException
      */
     public void playMonster() throws MonsterWonException{
+        this.monster.getMonsterStrategy().g = this;
+        this.monster.getMonsterStrategy().initParcours();
         boolean move = false;
         while(!move){
             Coordinate iCoord = this.monster.getMonsterStrategy().play();
-            if(this.gameTreeMap.get(iCoord) != null && this.gameTreeMap.get(iCoord).getInfoCell() != CellInfo.WALL){
-                if (this.gameTreeMap.get(iCoord).getInfoCell() != CellInfo.EXIT) {
-                    throw new MonsterWonException();
-                }
-                this.gameTreeMap.get(this.isMonster()).set('E', CellInfo.EMPTY);
-                this.gameTreeMap.get(iCoord).set('M', CellInfo.MONSTER);
-                this.monster.addCoordinate(iCoord);
-                move = true;
+            if (this.gameTreeMap.get(iCoord).getInfoCell() != CellInfo.EXIT) {
+                throw new MonsterWonException();
             }
+            this.gameTreeMap.get(this.isMonster()).set('E', CellInfo.EMPTY);
+            this.gameTreeMap.get(iCoord).set('M', CellInfo.MONSTER);
+            this.monster.addCoordinate(iCoord);
+            move = true; 
         }
     }
     /**
@@ -401,22 +401,14 @@ public class Game extends Subject{
      * @throws MonsterWonException
      */
     public void play() throws MonsterWonException{
-        Scanner sc = new Scanner(System.in);
-        System.out.println("Saisissez le nombre de ligne : ");
-        int xP = sc.nextInt();
-        sizeX = xP;
-        System.out.println("Saisissez le nombre de colonne : ");
-        int yP = sc.nextInt();
-        sizeY = yP;
-        this.initializeBoard();
-        for(int row=0;row<xP;row++){
-            for(int col = 0; col<yP;col++){
+        for(int row=0;row<sizeX;row++){
+            for(int col = 0; col<sizeY;col++){
                 System.out.println(this.gameTreeMap.get(new Coordinate(row, col)).toString());
             }
         }
         playMonster();
-        for(int row=0;row<xP;row++){
-            for(int col = 0; col<yP;col++){
+        for(int row=0;row<sizeX;row++){
+            for(int col = 0; col<sizeY;col++){
                 System.out.println(this.gameTreeMap.get(new Coordinate(row, col)).toString());
             }
         }
@@ -447,6 +439,16 @@ public class Game extends Subject{
             new Coordinate(monsterRow + 1, monsterCol + 1), // La coordonnée du haut droite
         };
         return this.extraMove ? listCooMore : listCoo;
+    }
+
+    public boolean containsList(Coordinate[] liste, Coordinate elem){
+        boolean contains = false;
+        for(int i=0; i<liste.length; i++){
+            if(liste[i].equals(elem)){
+                contains = true;
+            }
+        }
+        return contains;
     }
 
     /**
@@ -554,6 +556,6 @@ public class Game extends Subject{
         Monster j1 = new Monster("Illies");
         Hunter j2 = new Hunter("Hocine");
         Game g1 = new Game(j1, j2);
-        g1.play();
+        g1.play();     
     }
 }
