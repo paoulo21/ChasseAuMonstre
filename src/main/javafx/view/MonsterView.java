@@ -44,7 +44,7 @@ public class MonsterView extends PlateauStage {
     /**
      * Constante permettant de stocker le nom des images des directions
      */
-    private static final String[] DIRECTION = new String[]{"up.png", "left.png", "right.png", "down.png"};
+    private static final String[] DIRECTION = new String[]{"up.gif", "left.gif", "right.gif", "down.gif"};
 
     private static final String MON = "Monster";
 
@@ -112,7 +112,7 @@ public class MonsterView extends PlateauStage {
      */
     private void displayMonster() {
         if(img){
-            setRecImageBis(monsterRow, monsterCol, this.getStringPathTexturePack() + "monster.png");
+            setRecImageBis(monsterRow, monsterCol, this.getStringPathTexturePack() + "monster.gif");
         }else{
             setRecColor(monsterRow, monsterCol, Color.RED);
         }
@@ -126,7 +126,7 @@ public class MonsterView extends PlateauStage {
     private void displayWall() {
         if(img){
             for (int i = 0; i < super.game.getWallCoordinate().size(); i++) {
-                setRecImageBis(super.game.getWallCoordinate().get(i).getRow(), super.game.getWallCoordinate().get(i).getCol(), this.getStringPathTexturePack() + "wall.png");
+                setRecImageBis(super.game.getWallCoordinate().get(i).getRow(), super.game.getWallCoordinate().get(i).getCol(), this.getStringPathTexturePack() + "wall.gif");
             }
         }else{
             for (int i = 0; i < super.game.getWallCoordinate().size(); i++) {
@@ -155,7 +155,7 @@ public class MonsterView extends PlateauStage {
         List<Coordinate> coo = super.game.getEmpty();
         for (int i = 0; i < coo.size(); i++) {
             if (img) {
-                super.setRecImage(coo.get(i).getRow(), coo.get(i).getCol(), this.getStringPathTexturePack() + "empty.png");
+                super.setRecImage(coo.get(i).getRow(), coo.get(i).getCol(), this.getStringPathTexturePack() + "empty.gif");
             }else{
                 super.setRecColor(coo.get(i).getRow(), coo.get(i).getCol(), Color.WHITE);
             }
@@ -208,8 +208,8 @@ public class MonsterView extends PlateauStage {
             if (!super.game.getIsTurnHunter() && !hasMoved) {
                 if (super.game.moveMonster(toRow, toCol)) {
                     if (isImage) {
-                        super.setRecImage(this.monsterRow, this.monsterCol, pathTexturePack + "empty.png");
-                        super.setRecImage(toRow, toCol, pathTexturePack + "monster.png");
+                        super.setRecImage(this.monsterRow, this.monsterCol, pathTexturePack + "empty.gif");
+                        super.setRecImage(toRow, toCol, pathTexturePack + "monster.gif");
                     } else {
                         super.setRecColor(this.monsterRow, this.monsterCol, Color.WHITE);
                         super.setRecColor(toRow, toCol, Color.RED);
