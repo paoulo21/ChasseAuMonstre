@@ -81,6 +81,6 @@ public class Player {
      * @return Le nom du joueur. {@link #getName()}
      */
     public String toString(){
-        return this.getName();
+        return this.name;
     }
 }

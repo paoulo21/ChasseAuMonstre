@@ -40,6 +40,7 @@ public class Settings extends Stage {
     private boolean isMusicOn;
     private MediaPlayer mediaPlayer;
     private Slider volumeChoice ;
+    public static CheckBox moreMove = new CheckBox("désactivé");
     private static final String PATH = "src/main/resources/sounds/";
     private static final String OFF = "Désactivé";
     private static final String ON = "Activé";
@@ -135,7 +136,7 @@ public class Settings extends Stage {
             notYet.showAndWait(); 
         });
 
-        CheckBox moreMove = new CheckBox("désactivé");
+        
 
         percentWall = new Slider(0, 100, 50);
         percentWall.setShowTickLabels(true);

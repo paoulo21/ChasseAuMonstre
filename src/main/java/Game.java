@@ -500,6 +500,8 @@ public class Game extends Subject{
             }else if (gameTreeMap.get(new Coordinate(toRow,toCol)).getInfoCell()==CellInfo.EXIT){
                 System.out.println("Sortie trouvé !");
                 return true;
+            }else if (gameTreeMap.get(new Coordinate(toRow,toCol)).getInfoCell()==CellInfo.MONSTER){
+                System.out.println("C'est " + this.monster.toString() + " !");
             }else{
                 System.out.println("Déplacement impossible !");
             }
