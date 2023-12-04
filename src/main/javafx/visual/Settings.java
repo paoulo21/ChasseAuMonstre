@@ -14,9 +14,11 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
+import javafx.scene.control.RadioButton;
 import javafx.scene.control.Slider;
 import javafx.scene.control.Spinner;
 import javafx.scene.control.TextField;
+import javafx.scene.control.ToggleGroup;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
@@ -38,6 +40,7 @@ public class Settings extends Stage {
     private TextField nameMonster;
     private TextField nameHunter;
     private boolean isMusicOn;
+    private boolean isBotOn;
     private MediaPlayer mediaPlayer;
     private Slider volumeChoice ;
     public static CheckBox moreMove = new CheckBox("désactivé");
@@ -63,10 +66,10 @@ public class Settings extends Stage {
         return buttonBox;
     }
 
-    private HBox createCheBox(CheckBox... checkBoxes) {
-        HBox checkBoxBox = new HBox(DEFAULT_SIZE);
-        checkBoxBox.getChildren().addAll(checkBoxes);
-        return checkBoxBox;
+    private HBox createRadioBox(RadioButton... radioButtons) {
+        HBox radioBox = new HBox(DEFAULT_SIZE);
+        radioBox.getChildren().addAll(radioButtons);
+        return radioBox;
     }
 
     private Label createLabel(String text, double fontSize) {
@@ -136,7 +139,8 @@ public class Settings extends Stage {
             notYet.showAndWait(); 
         });
 
-        
+        CheckBox botMonster = new CheckBox("Ordianteur");
+        CheckBox botHunter = new CheckBox("Ordinateur");
 
         percentWall = new Slider(0, 100, 50);
         percentWall.setShowTickLabels(true);
@@ -159,13 +163,17 @@ public class Settings extends Stage {
 
         });
 
-        CheckBox easy = new CheckBox("Facile");
-        CheckBox medium = new CheckBox("Moyen");
-        CheckBox hard = new CheckBox("Difficile");
-        //A IMPLEMENTER : Choix du niveau de difficulté de l'IA, si on choisit facile, on désactive les autres cases et ainsi de suite
-        HBox difficulty = createCheBox(easy, medium, hard);
+        ToggleGroup group = new ToggleGroup();
+        RadioButton off = new RadioButton(OFF);
+        RadioButton easy = new RadioButton("Facile");
+        RadioButton medium = new RadioButton("Moyen");
+        RadioButton hard = new RadioButton("Difficile");
+        off.setToggleGroup(group);
+        easy.setToggleGroup(group);
+        medium.setToggleGroup(group);
+        hard.setToggleGroup(group);
+        HBox difficulty = createRadioBox(off, easy, medium, hard);
 
-   
         // Choix Pack Texture :
         String directoryPath = "src/main/resources/textures";
         File directory = new File(directoryPath);
@@ -215,9 +223,11 @@ public class Settings extends Stage {
             createLabelAndNode("Longueur du plateau", sizeTabX, SUBTITLE),
             createLabelAndNode("Hauteur du plateau", sizeTabY, SUBTITLE),
             createLabelAndNode("Pourcentage de murs", percentWall, SUBTITLE),
+            createLabelAndNode("", botMonster, SUBTITLE),
             createLabelAndNode("Nom du monstre", nameMonster, SUBTITLE),
+            createLabelAndNode("", botHunter, SUBTITLE),
             createLabelAndNode("Nom du chasseur", nameHunter, SUBTITLE),
-            createNodeWithTitle("Niveau Ordi", createCheBox(easy, medium, hard)),
+            createNodeWithTitle("Niveau Ordi", createRadioBox(off, easy, medium, hard)),
             createLabelAndNode("Déplacement diagonal", moreMove, SUBTITLE),
             createNodeWithTitle("Musique", createButtonBox(music)),
             createNodeWithTitle("Volume", volumeChoice),
