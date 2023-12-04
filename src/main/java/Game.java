@@ -6,10 +6,10 @@ import java.util.Random;
 import java.util.Scanner;
 import java.util.TreeMap;
 
-import main.java.Exception.HunterWonException;
-import main.java.Exception.MonsterWonException;
 import main.java.actors.Hunter;
 import main.java.actors.Monster;
+import main.java.exception.HunterWonException;
+import main.java.exception.MonsterWonException;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
 
 /**
@@ -391,6 +391,7 @@ public class Game extends Subject{
     public void hunterShoot(int row,int col){
         hunter.addCoordinate(new Coordinate(row,col));
     }
+
     public void monsterMove(int row,int col){
         monster.addCoordinate(new Coordinate(row,col));
     }
@@ -438,13 +439,13 @@ public class Game extends Subject{
             new Coordinate(monsterRow + 1, monsterCol - 1), // La coordonnée du bas droite
             new Coordinate(monsterRow + 1, monsterCol + 1), // La coordonnée du haut droite
         };
-        return this.extraMove ? listCooMore : listCoo;
+        return Game.extraMove ? listCooMore : listCoo;
     }
 
-    public boolean containsList(Coordinate[] liste, Coordinate elem){
+    public boolean containsList(Coordinate[] list, Coordinate elem){
         boolean contains = false;
-        for(int i=0; i<liste.length; i++){
-            if(liste[i].equals(elem)){
+        for(int i=0; i<list.length; i++){
+            if(list[i].equals(elem)){
                 contains = true;
             }
         }
