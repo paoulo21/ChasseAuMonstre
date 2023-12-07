@@ -1,13 +1,13 @@
 package main.java;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 import java.util.TreeMap;
 
 import main.java.actors.Hunter;
 import main.java.actors.Monster;
-import main.java.exception.MonsterWonException;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
 
 /**
@@ -61,6 +61,7 @@ public class Game extends Subject{
      */
     private int turn;
     private boolean winMonster = false;
+    private boolean winHunter = false;
     protected static boolean extraMove = false;
     private boolean gameOver = false;
 
@@ -317,7 +318,7 @@ public class Game extends Subject{
      * @return si le monstre à gagné
      */
     public boolean isWinMonster(){
-        return (this.getCoordinateCellInfo(CellInfo.MONSTER).equals(CellInfo.EXIT)||winMonster);
+        return this.winMonster;
     }
 
     public void setWinMonster(boolean winMonster) {
@@ -362,15 +363,12 @@ public class Game extends Subject{
      * <p>La méthode qui permet de jouer le monstre</p>
      * @throws MonsterWonException
      */
-    public void playMonster() throws MonsterWonException{
+    public void playMonster(){
         this.monster.getMonsterStrategy().g = this;
         this.monster.getMonsterStrategy().initParcours();
         boolean move = false;
         while(!move){
             Coordinate iCoord = this.monster.getMonsterStrategy().play();
-            if (this.gameTreeMap.get(iCoord).getInfoCell() != CellInfo.EXIT) {
-                throw new MonsterWonException();
-            }
             this.gameTreeMap.get(this.isMonster()).set('E', CellInfo.EMPTY);
             this.gameTreeMap.get(iCoord).set('M', CellInfo.MONSTER);
             this.monster.addCoordinate(iCoord);
@@ -401,9 +399,8 @@ public class Game extends Subject{
     /**
      * <p>La méthode qui permet de jouer</p>
      * Cette méthode permet de jouer en demandant au joueur de saisir le nombre de ligne et de colonne pour initialiser le plateau
-     * @throws MonsterWonException
      */
-    public void play() throws MonsterWonException{
+    public void play(){
         initializeBoard();
         for(int row=0;row<sizeX;row++){
             for(int col = 0; col<sizeY;col++){
@@ -427,23 +424,26 @@ public class Game extends Subject{
     public Coordinate[] generatePossibleMove(){
         int monsterRow = this.monster.getMonsterList().get(this.monster.size() - 1).getRow();
         int monsterCol = this.monster.getMonsterList().get(this.monster.size() - 1).getCol();
+
         Coordinate[] listCoo = {
             new Coordinate(monsterRow - 1, monsterCol), // La coordonnée du gauche
             new Coordinate(monsterRow, monsterCol - 1), // La coordonnée de bas
             new Coordinate(monsterRow, monsterCol + 1), // La coordonnée de haut
             new Coordinate(monsterRow + 1, monsterCol), // La coordonnée du droite
         };
-        Coordinate[] listCooMore = {
-            new Coordinate(monsterRow - 1, monsterCol), // La coordonnée du gauche
-            new Coordinate(monsterRow, monsterCol - 1), // La coordonnée de bas
-            new Coordinate(monsterRow, monsterCol + 1), // La coordonnée de haut
-            new Coordinate(monsterRow + 1, monsterCol), // La coordonnée du droite
+        if (extraMove) {
+            Coordinate[] listCooMore = {
             new Coordinate(monsterRow - 1, monsterCol - 1), // La coordonnée du bas gauche
             new Coordinate(monsterRow - 1, monsterCol + 1), // La coordonnée du haut gauche
             new Coordinate(monsterRow + 1, monsterCol - 1), // La coordonnée du bas droite
             new Coordinate(monsterRow + 1, monsterCol + 1), // La coordonnée du haut droite
-        };
-        return Game.extraMove ? listCooMore : listCoo;
+            };
+            Coordinate[] allMove = new Coordinate[listCoo.length + listCooMore.length];
+            System.arraycopy(listCoo, 0, allMove, 0, listCooMore.length);
+            return allMove;
+        }
+        return listCoo;
+        
     }
 
     /**
@@ -467,8 +467,11 @@ public class Game extends Subject{
         Coordinate[] listCoo  = this.generatePossibleMove();
 
         for (int cpt = 0; cpt < listCoo.length; cpt++) {
-            if (listCoo[cpt].equals(coo) && this.gameTreeMap.get(listCoo[cpt]).getInfoCell() != CellInfo.WALL ) {
+            if (listCoo[cpt].equals(coo) && this.gameTreeMap.get(listCoo[cpt]).getInfoCell() == CellInfo.EMPTY ) {
                 return true;        
+            }
+            else if(listCoo[cpt].equals(coo) && this.gameTreeMap.get(listCoo[cpt]).getInfoCell() == CellInfo.EXIT){
+                this.setWinMonster(true);
             }
         }
         return false;
@@ -549,7 +552,7 @@ public class Game extends Subject{
      * @param args les arguments
      * @throws MonsterWonException
      */
-    public static void main(String[] args) throws MonsterWonException {
+    public static void main(String[] args) {
         Monster j1 = new Monster("Illies");
         Hunter j2 = new Hunter("Hocine");
         Game g1 = new Game(j1, j2);
