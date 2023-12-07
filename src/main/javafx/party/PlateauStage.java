@@ -31,6 +31,10 @@ import java.util.TreeMap;
  */
 public class PlateauStage extends Stage implements Observer {
     /**
+     * Attribut permettant de stocker le chemin vers les images
+     */
+    protected String texture;
+    /**
      * La taille du plateau en X
      */
     private int sizeX;
@@ -76,6 +80,7 @@ public class PlateauStage extends Stage implements Observer {
         this.game = game;
         this.game.initializeBoard();
         this.initializePlateau("Plateau");
+        setPathTexturePack();
     }
     /**
      * Constructeur avec des parametres de size du plateau
@@ -167,6 +172,21 @@ public class PlateauStage extends Stage implements Observer {
     }
 
     /**
+     * Obtenir le chemin du TexturPack
+     * @return
+     */
+    protected String getStringPathTexturePack() {
+        return this.texture;
+    }
+
+    /**
+     * Configure le chemin vers le TexturePack
+     */
+    protected void setPathTexturePack() {
+        this.texture = PlateauStage.getPathTexturePack();
+    }
+
+    /**
      * Fonction gérant le clic sur une case de la grille
      * @param row la ligne de la case
      * @param  col la colonne de la case
@@ -213,6 +233,7 @@ public class PlateauStage extends Stage implements Observer {
             }
         }
     }
+
 
     /**
      * Fonction modifiant l'image d'une cell

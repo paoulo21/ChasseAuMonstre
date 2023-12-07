@@ -103,12 +103,16 @@ public class HunterView extends PlateauStage {
                 Cell clickedCell = gameTreeMap.get(clickedCoordinate);
 
                 if (clickedCell != null) {
-                    showCase(row, col);
-                    this.discover.add(new Coordinate(row, col));
-                    hasshot = true;
-                    buttonChangeTurn.setVisible(true);
-                    clickedCell.getShot(game.getTurn());
-                    game.hunterShoot(row, col);
+                    if (PlateauStage.getIsImg()){
+                        setRecImageBis(row,col,this.getStringPathTexturePack() + (gameTreeMap.get(new Coordinate(row,col)).toString().toLowerCase())+".gif");
+                    } else {
+                        showCase(row, col);
+                    }
+                        this.discover.add(new Coordinate(row, col));
+                        hasshot = true;
+                        buttonChangeTurn.setVisible(true);
+                        clickedCell.getShot(game.getTurn());
+                        game.hunterShoot(row, col);
                 } else {
                     System.out.println("Déplacement impossible : la case est null");
                 }
