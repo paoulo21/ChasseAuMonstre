@@ -95,7 +95,7 @@ public class MonsterView extends PlateauStage {
     /**
      * Configure le chemin vers le TexturePack
      */
-    private void setPathTexturePack() {
+    protected void setPathTexturePack() {
         this.texture = PlateauStage.getPathTexturePack();
     }
 
@@ -103,7 +103,7 @@ public class MonsterView extends PlateauStage {
      * Obtenir le chemin du TexturPack
      * @return
      */
-    private String getStringPathTexturePack() {
+    protected String getStringPathTexturePack() {
         return this.texture;
     }
 
@@ -112,7 +112,7 @@ public class MonsterView extends PlateauStage {
      */
     private void displayMonster() {
         if(img){
-            setRecImageBis(monsterRow, monsterCol, this.getStringPathTexturePack() + "monster.gif");
+            setRecImage(monsterRow, monsterCol, this.getStringPathTexturePack() + "monster.gif");
         }else{
             setRecColor(monsterRow, monsterCol, Color.RED);
         }
@@ -126,7 +126,7 @@ public class MonsterView extends PlateauStage {
         for(int i = 0; i < super.game.getWallCoordinate().size(); i++){
             try{
                 if(img){
-                    setRecImageBis(super.game.getWallCoordinate().get(i).getRow(), super.game.getWallCoordinate().get(i).getCol(), this.getStringPathTexturePack() + "wall.gif");
+                    setRecImage(super.game.getWallCoordinate().get(i).getRow(), super.game.getWallCoordinate().get(i).getCol(), this.getStringPathTexturePack() + "wall.gif");
                 }
             }catch(Exception e){
                 setRecColor(super.game.getWallCoordinate().get(i).getRow(), super.game.getWallCoordinate().get(i).getCol(), Color.GRAY);
@@ -141,7 +141,7 @@ public class MonsterView extends PlateauStage {
         Coordinate c = new Coordinate(super.game.getCoordinateCellInfo(CellInfo.EXIT).getRow(), super.game.getCoordinateCellInfo(CellInfo.EXIT).getCol());
         try{
             if(img){
-                setRecImageBis(c.getRow(), c.getCol(), this.getStringPathTexturePack() + "exit.gif");
+                setRecImage(c.getRow(), c.getCol(), this.getStringPathTexturePack() + "exit.gif");
             }
         }catch(Exception e){
             setRecColor(c.getRow(), c.getCol(), Color.BLUE);
@@ -156,7 +156,7 @@ public class MonsterView extends PlateauStage {
         for (int i = 0; i < coo.size(); i++) {
             try{
                 if(img){
-                    setRecImageBis(coo.get(i).getRow(), coo.get(i).getCol(), this.getStringPathTexturePack() + "empty.gif");
+                    setRecImage(coo.get(i).getRow(), coo.get(i).getCol(), this.getStringPathTexturePack() + "empty.gif");
                 }
             }catch(Exception e){
                 super.setRecColor(coo.get(i).getRow(), coo.get(i).getCol(), Color.WHITE);

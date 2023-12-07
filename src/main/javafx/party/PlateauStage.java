@@ -31,6 +31,10 @@ import java.util.TreeMap;
  */
 public class PlateauStage extends Stage implements Observer {
     /**
+     * Attribut permettant de stocker le chemin vers les images
+     */
+    protected String texture;
+    /**
      * La taille du plateau en X
      */
     private int sizeX;
@@ -76,6 +80,7 @@ public class PlateauStage extends Stage implements Observer {
         this.game = game;
         this.game.initializeBoard();
         this.initializePlateau("Plateau");
+        setPathTexturePack();
     }
     /**
      * Constructeur avec des parametres de size du plateau
@@ -167,6 +172,21 @@ public class PlateauStage extends Stage implements Observer {
     }
 
     /**
+     * Obtenir le chemin du TexturPack
+     * @return
+     */
+    protected String getStringPathTexturePack() {
+        return this.texture;
+    }
+
+    /**
+     * Configure le chemin vers le TexturePack
+     */
+    protected void setPathTexturePack() {
+        this.texture = PlateauStage.getPathTexturePack();
+    }
+
+    /**
      * Fonction gérant le clic sur une case de la grille
      * @param row la ligne de la case
      * @param  col la colonne de la case
@@ -208,11 +228,13 @@ public class PlateauStage extends Stage implements Observer {
                     File imageFile = new File(imagePath);
                     Image image = new Image(imageFile.toURI().toString());
                     ImagePattern imagePattern = new ImagePattern(image);
-                ((Rectangle) stackPane.getChildren().get(0)).setFill(imagePattern);
+                    ((Rectangle) stackPane.getChildren().get(0)).setFill(imagePattern);
+                    ((Rectangle) stackPane.getChildren().get(0)).setStroke(Color.BLACK);
 
             }
         }
     }
+
 
     /**
      * Fonction modifiant l'image d'une cell
@@ -228,6 +250,7 @@ public class PlateauStage extends Stage implements Observer {
             File imageFile = new File(imagePath);
             stackPane.getChildren().clear();
             Rectangle rectangle = new Rectangle(sizeRec, sizeRec);
+            rectangle.setStroke(Color.BLACK);
             Image image = new Image(imageFile.toURI().toString());
             ImagePattern imagePattern = new ImagePattern(image);
             rectangle.setFill(imagePattern);
@@ -259,7 +282,7 @@ public class PlateauStage extends Stage implements Observer {
             if ((GridPane.getRowIndex(grid.getChildren().get(i)) == row && GridPane.getColumnIndex(grid.getChildren().get(i)) == col) && grid.getChildren().get(i) instanceof StackPane stackPane) {
                 ((Text)stackPane.getChildren().get(1)).setText(gameTreeMap.get(new Coordinate(row,col)).toString());
                 if (game.getMonster().isPass(col,row))
-                    ((Text)stackPane.getChildren().get(1)).setText("Monster passed on turn " + game.getMonster().getTurnPassed(new Coordinate(col,row)));
+                    ((Text)stackPane.getChildren().get(1)).setText("Turn " + game.getMonster().getTurnPassed(new Coordinate(col,row)));
                 if (gameTreeMap.get(new Coordinate(row,col)).isExit())
                     ((Text)stackPane.getChildren().get(1)).setText("EMPTY");
             }

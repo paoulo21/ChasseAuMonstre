@@ -103,12 +103,16 @@ public class HunterView extends PlateauStage {
                 Cell clickedCell = gameTreeMap.get(clickedCoordinate);
 
                 if (clickedCell != null) {
-                    showCase(row, col);
-                    this.discover.add(new Coordinate(row, col));
-                    hasshot = true;
-                    buttonChangeTurn.setVisible(true);
-                    clickedCell.getShot(game.getTurn());
-                    game.hunterShoot(row, col);
+                    if (PlateauStage.getIsImg()){
+                        setRecImage(row,col,this.getStringPathTexturePack() + (gameTreeMap.get(new Coordinate(row,col)).toString().toLowerCase())+".gif");
+                    } else {
+                        showCase(row, col);
+                    }
+                        this.discover.add(new Coordinate(row, col));
+                        hasshot = true;
+                        buttonChangeTurn.setVisible(true);
+                        clickedCell.getShot(game.getTurn());
+                        game.hunterShoot(row, col);
                 } else {
                     System.out.println("Déplacement impossible : la case est null");
                 }
@@ -126,7 +130,7 @@ public class HunterView extends PlateauStage {
         Coordinate coord = discover.get(discover.size());
         if (coord != null && coord.equals(CellInfo.WALL)) {
             if(img){
-                setRecImageBis(coord.getRow(),coord.getCol(),PATH_TO_IMG + texture +"wall.gif");
+                setRecImage(coord.getRow(),coord.getCol(),PATH_TO_IMG + texture +"wall.gif");
             }else{
                 super.setRecColor(coord.getRow(),coord.getCol(), Color.GRAY);
             }
@@ -141,7 +145,7 @@ public class HunterView extends PlateauStage {
         Coordinate coord = discover.get(discover.size());
         if (coord != null && coord.equals(CellInfo.WALL)) {
             if(img){
-                setRecImageBis(coord.getRow(),coord.getCol(),PATH_TO_IMG + texture + "empty.gif");
+                setRecImage(coord.getRow(),coord.getCol(),PATH_TO_IMG + texture + "empty.gif");
             }else{
                 super.setRecColor(coord.getRow(),coord.getCol(), Color.WHITE);
             }
@@ -165,7 +169,7 @@ public class HunterView extends PlateauStage {
         Coordinate coord = discover.get(discover.size());
         if (coord != null && coord.equals(CellInfo.WALL)) {
             if(img){
-                setRecImageBis(coord.getRow(),coord.getCol(),PATH_TO_IMG + texture + "monster.gif");
+                setRecImage(coord.getRow(),coord.getCol(),PATH_TO_IMG + texture + "monster.gif");
             }else{
                 super.setRecColor(coord.getRow(),coord.getCol(), Color.RED);
             }
