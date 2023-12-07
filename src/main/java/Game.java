@@ -39,11 +39,11 @@ public class Game extends Subject{
     /**
      * La taille X par défaut du plateau
      */
-    private static final int DEF_SIZE_X = 5;
+    private static final int DEF_SIZE_X = 10;
     /**
      * La taille Y par défaut du plateau
      */
-    private static final int DEF_SIZE_Y= 5;
+    private static final int DEF_SIZE_Y= 10;
     /**
      * La taille X du plateau
      */

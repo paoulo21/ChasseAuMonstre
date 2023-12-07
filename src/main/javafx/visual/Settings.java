@@ -50,6 +50,7 @@ public class Settings extends Stage {
     private static final int TITLE = 20;
     private static final int SUBTITLE = 13;
     private static final int DEFAULT_SIZE = 10;
+    private static final int DEFAULT_WALL = 30;
     private int initialVolume = 50;
 
     private HBox createLabelAndNode(String labelText, Node node, int size) {
@@ -142,7 +143,7 @@ public class Settings extends Stage {
         CheckBox botMonster = new CheckBox("Ordianteur");
         CheckBox botHunter = new CheckBox("Ordinateur");
 
-        percentWall = new Slider(0, 100, 50);
+        percentWall = new Slider(0, 60,DEFAULT_WALL);
         percentWall.setShowTickLabels(true);
         percentWall.setShowTickMarks(true);
 
@@ -206,8 +207,12 @@ public class Settings extends Stage {
         volumeChoice.setShowTickMarks(true);
         volumeChoice.setMajorTickUnit(initialVolume);
 
+        try{
         mediaPlayer = new MediaPlayer(new Media(new File(PATH + "song.mp3").toURI().toString()));
         mediaPlayer.setVolume(2);
+        }catch(Exception e){
+            System.out.println("Erreur lors de la lecture du fichier audio, vérifier vos fichier de configuration.json : " + e.getMessage());
+        }
 
         sizeTabX = new Spinner<>(PlateauStage.getSizeMin(), PlateauStage.getSizeMax(), PlateauStage.getSizeDefaut());
         sizeTabY = new Spinner<>(PlateauStage.getSizeMin(), PlateauStage.getSizeMax(), PlateauStage.getSizeDefaut());
