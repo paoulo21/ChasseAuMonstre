@@ -45,7 +45,8 @@ public class Settings extends Stage {
     private MediaPlayer mediaPlayer;
     private Slider volumeChoice ;
     public static CheckBox moreMove = new CheckBox("désactivé");
-    private static final String PATH = "src/main/resources/sounds/";
+    private static final String PATH_SONG = "src/main/resources/sounds/";
+    private static final String PATH_TEXTURE = "src/main/resources/textures/";
     private static final String OFF = "Désactivé";
     private static final String ON = "Activé";
     private static final String BOT = "Ordinateur";
@@ -198,8 +199,7 @@ public class Settings extends Stage {
         hard.setToggleGroup(group);
 
         // Choix Pack Texture :
-        String directoryPath = "src/main/resources/textures";
-        File directory = new File(directoryPath);
+        File directory = new File(PATH_TEXTURE);
         File[] directories = directory.listFiles(File::isDirectory);
         ObservableList<String> items = FXCollections.observableArrayList();
         if (directories != null) {
@@ -230,7 +230,7 @@ public class Settings extends Stage {
         volumeChoice.setMajorTickUnit(initialVolume);
 
         try{
-            mediaPlayer = new MediaPlayer(new Media(new File(PATH + "song.mp3").toURI().toString()));
+            mediaPlayer = new MediaPlayer(new Media(new File(PATH_SONG + "song.mp3").toURI().toString()));
             mediaPlayer.setVolume(2);
         }catch(Exception e){
             System.out.println("Erreur lors de la lecture du fichier audio, vérifier vos fichier de configuration.json : " + e.getMessage());
