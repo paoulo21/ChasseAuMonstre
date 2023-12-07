@@ -48,6 +48,7 @@ public class Settings extends Stage {
     private static final String PATH = "src/main/resources/sounds/";
     private static final String OFF = "Désactivé";
     private static final String ON = "Activé";
+    private static final String BOT = "Ordinateur";
     private static final int TITLE = 20;
     private static final int SUBTITLE = 13;
     private static final int DEFAULT_SIZE = 10;
@@ -141,21 +142,31 @@ public class Settings extends Stage {
             notYet.showAndWait(); 
         });
 
-        CheckBox botMonster = new CheckBox("Ordianteur");
-        CheckBox botHunter = new CheckBox("Ordinateur");
+        CheckBox botMonster = new CheckBox(BOT);
+        botMonster.setOnAction(event -> {
+            if (isBotOn) {
+                parent.game.initializeBoard();
+                parent.game.getMonster().getMonsterStrategy().initParcours();
+                parent.game.getMonster().getMonsterStrategy().play();
+            }else{
+                
+            }
+        }
+        );
+        CheckBox botHunter = new CheckBox(BOT);
         percentWall = new Slider(0, 60,DEFAULT_WALL);
 
         percentWall.setShowTickLabels(true);
         percentWall.setShowTickMarks(true);
 
-        Button wallActive = new Button("Activer");
+        Button wallActive = new Button(ON);
         wallActive.setOnAction(event -> {
             if (isWallactive) {
-                wallActive.setText("Activer");
+                wallActive.setText(ON);
                 percentWall.setDisable(false);
-                //Game.initializeBoard(percentWall.getValue());
+                
             } else {
-                wallActive.setText("Désactiver");
+                wallActive.setText(OFF);
                 percentWall.setMajorTickUnit(DEFAULT_WALL);
                 percentWall.setDisable(true);
             }
@@ -179,11 +190,9 @@ public class Settings extends Stage {
         });
 
         ToggleGroup group = new ToggleGroup();
-        RadioButton off = new RadioButton(OFF);
         RadioButton easy = new RadioButton("Facile");
         RadioButton medium = new RadioButton("Moyen");
         RadioButton hard = new RadioButton("Difficile");
-        off.setToggleGroup(group);
         easy.setToggleGroup(group);
         medium.setToggleGroup(group);
         hard.setToggleGroup(group);
@@ -238,14 +247,14 @@ public class Settings extends Stage {
         content.getChildren().addAll(
             createLabelAndNode("Partie personnalisée", buttonBox, TITLE),
             createNodeWithTitle("Connexion", login),
-            createLabelAndNode("Longueur du plateau", sizeTabX, SUBTITLE),
-            createLabelAndNode("Hauteur du plateau", sizeTabY, SUBTITLE),
-            createLabelAndNode("Pourcentage de murs", percentWall, SUBTITLE),
+            createLabelAndNode("Longueur plateau", sizeTabX, SUBTITLE),
+            createLabelAndNode("Hauteur plateau", sizeTabY, SUBTITLE),
+            createLabelAndNode("Pourcentage murs", percentWall, SUBTITLE),
             createLabelAndNode("", botMonster, SUBTITLE),
-            createLabelAndNode("Nom du monstre", nameMonster, SUBTITLE),
+            createLabelAndNode("Nom monstre", nameMonster, SUBTITLE),
             createLabelAndNode("", botHunter, SUBTITLE),
-            createLabelAndNode("Nom du chasseur", nameHunter, SUBTITLE),
-            createNodeWithTitle("Niveau Ordi", createRadioBox(off, easy, medium, hard)),
+            createLabelAndNode("Nom chasseur", nameHunter, SUBTITLE),
+            createNodeWithTitle("Niveau Ordi", createRadioBox(easy, medium, hard)),
             createLabelAndNode("Déplacement diagonal", moreMove, SUBTITLE),
             createNodeWithTitle("Musique", createButtonBox(music)),
             createNodeWithTitle("Volume", volumeChoice),
