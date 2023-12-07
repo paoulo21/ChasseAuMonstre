@@ -44,7 +44,7 @@ public class Settings extends Stage {
     private boolean isWallactive;
     private MediaPlayer mediaPlayer;
     private Slider volumeChoice ;
-    public static CheckBox moreMove = new CheckBox("désactivé");
+    public static final CheckBox MORE_MOVE = new CheckBox("désactivé");
     private static final String PATH_SONG = "src/main/resources/sounds/";
     private static final String PATH_TEXTURE = "src/main/resources/textures/";
     private static final String OFF = "Désactivé";
@@ -213,12 +213,12 @@ public class Settings extends Stage {
         });
         // Fin Choix Pack Texture
 
-        moreMove.setOnAction(event -> {
-            if (moreMove.isSelected()) {
-                moreMove.setText(ON);
+        MORE_MOVE.setOnAction(event -> {
+            if (MORE_MOVE.isSelected()) {
+                MORE_MOVE.setText(ON);
                 Game.setExtraMove();
             } else {
-                moreMove.setText(OFF);
+                MORE_MOVE.setText(OFF);
                 Game.setExtraMove();
             }
         });
@@ -255,7 +255,7 @@ public class Settings extends Stage {
             createLabelAndNode("", botHunter, SUBTITLE),
             createLabelAndNode("Nom chasseur", nameHunter, SUBTITLE),
             createNodeWithTitle("Niveau Ordi", createRadioBox(easy, medium, hard)),
-            createLabelAndNode("Déplacement diagonal", moreMove, SUBTITLE),
+            createLabelAndNode("Déplacement diagonal", MORE_MOVE, SUBTITLE),
             createNodeWithTitle("Musique", createButtonBox(music)),
             createNodeWithTitle("Volume", volumeChoice),
             createNodeWithTitle("Mode de jeu", listView),

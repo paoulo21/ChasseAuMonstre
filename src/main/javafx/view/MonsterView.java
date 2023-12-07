@@ -119,21 +119,19 @@ public class MonsterView extends PlateauStage {
 
     }
 
-    
     /**
      * Affiche les murs
      */
     private void displayWall() {
-        if(img){
-            for (int i = 0; i < super.game.getWallCoordinate().size(); i++) {
-                setRecImageBis(super.game.getWallCoordinate().get(i).getRow(), super.game.getWallCoordinate().get(i).getCol(), this.getStringPathTexturePack() + "wall.gif");
-            }
-        }else{
-            for (int i = 0; i < super.game.getWallCoordinate().size(); i++) {
+        for(int i = 0; i < super.game.getWallCoordinate().size(); i++){
+            try{
+                if(img){
+                    setRecImageBis(super.game.getWallCoordinate().get(i).getRow(), super.game.getWallCoordinate().get(i).getCol(), this.getStringPathTexturePack() + "wall.gif");
+                }
+            }catch(Exception e){
                 setRecColor(super.game.getWallCoordinate().get(i).getRow(), super.game.getWallCoordinate().get(i).getCol(), Color.GRAY);
             }
         }
-
     }
 
     /**
@@ -141,10 +139,12 @@ public class MonsterView extends PlateauStage {
      */
     private void displayExit() {
         Coordinate c = new Coordinate(super.game.getCoordinateCellInfo(CellInfo.EXIT).getRow(), super.game.getCoordinateCellInfo(CellInfo.EXIT).getCol());
-        if(img){
-            setRecImageBis(c.getRow(), c.getCol(),this.getStringPathTexturePack() + "exit.gif");
-        }else{
-            super.setRecColor(c.getRow(), c.getCol(), Color.BLUE);
+        try{
+            if(img){
+                setRecImageBis(c.getRow(), c.getCol(), this.getStringPathTexturePack() + "exit.gif");
+            }
+        }catch(Exception e){
+            setRecColor(c.getRow(), c.getCol(), Color.BLUE);
         }
     }
 
@@ -154,9 +154,11 @@ public class MonsterView extends PlateauStage {
     private void displayEmpty() {
         List<Coordinate> coo = super.game.getEmpty();
         for (int i = 0; i < coo.size(); i++) {
-            if (img) {
-                super.setRecImage(coo.get(i).getRow(), coo.get(i).getCol(), this.getStringPathTexturePack() + "empty.gif");
-            }else{
+            try{
+                if(img){
+                    setRecImageBis(coo.get(i).getRow(), coo.get(i).getCol(), this.getStringPathTexturePack() + "empty.gif");
+                }
+            }catch(Exception e){
                 super.setRecColor(coo.get(i).getRow(), coo.get(i).getCol(), Color.WHITE);
             }
         }
