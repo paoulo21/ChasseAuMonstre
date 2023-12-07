@@ -41,6 +41,7 @@ public class Settings extends Stage {
     private TextField nameHunter;
     private boolean isMusicOn;
     private boolean isBotOn;
+    private boolean isWallactive;
     private MediaPlayer mediaPlayer;
     private Slider volumeChoice ;
     public static CheckBox moreMove = new CheckBox("désactivé");
@@ -50,6 +51,7 @@ public class Settings extends Stage {
     private static final int TITLE = 20;
     private static final int SUBTITLE = 13;
     private static final int DEFAULT_SIZE = 10;
+    private static final int DEFAULT_WALL = 30;
     private int initialVolume = 50;
 
     private HBox createLabelAndNode(String labelText, Node node, int size) {
@@ -141,10 +143,23 @@ public class Settings extends Stage {
 
         CheckBox botMonster = new CheckBox("Ordianteur");
         CheckBox botHunter = new CheckBox("Ordinateur");
-
-        percentWall = new Slider(0, 100, 50);
+        
+        percentWall = new Slider(0, 60, DEFAULT_WALL);
         percentWall.setShowTickLabels(true);
         percentWall.setShowTickMarks(true);
+
+        Button wallActive = new Button("Activer");
+        wallActive.setOnAction(event -> {
+            if (isWallactive) {
+                wallActive.setText("Activer");
+                percentWall.setDisable(false);
+                Game.initializeBoard(percentWall.getValue());
+            } else {
+                wallActive.setText("Désactiver");
+                percentWall.setMajorTickUnit(DEFAULT_WALL);
+                percentWall.setDisable(true);
+            }
+        });
 
         Alert youSure = new Alert(Alert.AlertType.INFORMATION, "Préférences seront sauvegardées jusqu'à fermeture du jeu.");
         youSure.initModality(Modality.APPLICATION_MODAL);
@@ -172,7 +187,6 @@ public class Settings extends Stage {
         easy.setToggleGroup(group);
         medium.setToggleGroup(group);
         hard.setToggleGroup(group);
-        HBox difficulty = createRadioBox(off, easy, medium, hard);
 
         // Choix Pack Texture :
         String directoryPath = "src/main/resources/textures";
