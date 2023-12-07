@@ -239,7 +239,7 @@ public class Game extends Subject{
             xx = r.nextInt(this.sizeX);
             yy = r.nextInt(this.sizeY);
             Coordinate c1 = new Coordinate(xx, yy);
-            if(this.gameTreeMap.get(c1).getInfoCell() != CellInfo.WALL && !containsList(generatePossibleMove(), c1)/*this.gameTreeMap.get(c1).getInfoCell() != CellInfo.EXIT && this.gameTreeMap.get(c1).getInfoCell() != CellInfo.MONSTER*/){
+            if(this.gameTreeMap.get(c1).getInfoCell() != CellInfo.WALL && this.gameTreeMap.get(c1).getInfoCell() != CellInfo.EXIT && this.gameTreeMap.get(c1).getInfoCell() != CellInfo.MONSTER){
                 this.gameTreeMap.get(c1).set('W', CellInfo.WALL);
                 cpt++;
             }
@@ -402,6 +402,7 @@ public class Game extends Subject{
      * @throws MonsterWonException
      */
     public void play() throws MonsterWonException{
+        initializeBoard();
         for(int row=0;row<sizeX;row++){
             for(int col = 0; col<sizeY;col++){
                 System.out.println(this.gameTreeMap.get(new Coordinate(row, col)).toString());
