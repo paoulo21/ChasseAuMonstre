@@ -3,12 +3,10 @@ package main.java;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
-import java.util.Scanner;
 import java.util.TreeMap;
 
 import main.java.actors.Hunter;
 import main.java.actors.Monster;
-import main.java.exception.HunterWonException;
 import main.java.exception.MonsterWonException;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
 
@@ -408,6 +406,7 @@ public class Game extends Subject{
                 System.out.println(this.gameTreeMap.get(new Coordinate(row, col)).toString());
             }
         }
+        System.out.println("ICI");
         playMonster();
         for(int row=0;row<sizeX;row++){
             for(int col = 0; col<sizeY;col++){
@@ -441,16 +440,6 @@ public class Game extends Subject{
             new Coordinate(monsterRow + 1, monsterCol + 1), // La coordonnée du haut droite
         };
         return Game.extraMove ? listCooMore : listCoo;
-    }
-
-    public boolean containsList(Coordinate[] list, Coordinate elem){
-        boolean contains = false;
-        for(int i=0; i<list.length; i++){
-            if(list[i].equals(elem)){
-                contains = true;
-            }
-        }
-        return contains;
     }
 
     /**
