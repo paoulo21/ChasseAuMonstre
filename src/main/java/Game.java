@@ -207,11 +207,27 @@ public class Game extends Subject{
         return isTurnHunter;
     }
 
+   
+    /**
+     * <p>La méthode qui renvoie un chemin entre les deux coordonées</p>
+     * @return une liste de coordonée
+     */ 
+    public List<Coordinate> minPath(Coordinate depart, Coordinate arrivee){
+        List<Coordinate> result = new ArrayList<Coordinate>();
+        result.add(depart);
+        while(!result.contains(arrivee)){
+            
+        }
+        return result;
+    }
+
 
     /**
      * <p>La méthode qui permet d'initialiser le plateau</p>
      */
-    public void initializeBoard(){
+    public void initializeBoard(int pourcent){
+        Coordinate monster = new Coordinate(0, 0);
+        Coordinate exit;
         for(int row=0;row<this.sizeX;row++){
             for(int col=0;col<this.sizeY;col++){
                 Coordinate coord = new Coordinate(row, col);
@@ -222,22 +238,26 @@ public class Game extends Subject{
         int xx = r.nextInt(this.sizeX);
         int yy = r.nextInt(this.sizeY);
         int cpt = 0;
-        this.gameTreeMap.get(new Coordinate(xx, yy)).set('X', CellInfo.EXIT);
+        exit = new Coordinate(xx, yy);
+        this.gameTreeMap.get(exit).set('X', CellInfo.EXIT);
         xx = r.nextInt(this.sizeX);
         yy = r.nextInt(this.sizeY);
         while(cpt==0){
-            if(this.gameTreeMap.get(new Coordinate(xx, yy)).getInfoCell() != CellInfo.EXIT){
-                this.gameTreeMap.get(new Coordinate(xx, yy)).set('M', CellInfo.MONSTER);
-                this.monster.addCoordinate(new Coordinate(xx, yy));
+            monster = new Coordinate(xx, yy);
+            if(this.gameTreeMap.get(monster).getInfoCell() != CellInfo.EXIT){
+                this.gameTreeMap.get(monster).set('M', CellInfo.MONSTER);
+                this.monster.addCoordinate(monster);
                 cpt++;
             }
         }
+        List<Coordinate> path = minPath(monster, exit);
         cpt = 0;
-        while(cpt<this.sizeX){
+        double nbMur = (this.sizeX * this.sizeY) * (0.01 * pourcent);
+        while(cpt<nbMur){
             xx = r.nextInt(this.sizeX);
             yy = r.nextInt(this.sizeY);
             Coordinate c1 = new Coordinate(xx, yy);
-            if(this.gameTreeMap.get(c1).getInfoCell() != CellInfo.WALL && this.gameTreeMap.get(c1).getInfoCell() != CellInfo.EXIT && this.gameTreeMap.get(c1).getInfoCell() != CellInfo.MONSTER){
+            if(this.gameTreeMap.get(c1).getInfoCell() != CellInfo.WALL && !path.contains(this.gameTreeMap.get(c1))){
                 this.gameTreeMap.get(c1).set('W', CellInfo.WALL);
                 cpt++;
             }
@@ -400,7 +420,7 @@ public class Game extends Subject{
      * @throws MonsterWonException
      */
     public void play() throws MonsterWonException{
-        initializeBoard();
+        initializeBoard(60);
         for(int row=0;row<sizeX;row++){
             for(int col = 0; col<sizeY;col++){
                 System.out.println(this.gameTreeMap.get(new Coordinate(row, col)).toString());
