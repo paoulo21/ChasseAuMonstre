@@ -221,8 +221,8 @@ public class Settings extends Stage {
         volumeChoice.setMajorTickUnit(initialVolume);
 
         try{
-        mediaPlayer = new MediaPlayer(new Media(new File(PATH + "song.mp3").toURI().toString()));
-        mediaPlayer.setVolume(2);
+            mediaPlayer = new MediaPlayer(new Media(new File(PATH + "song.mp3").toURI().toString()));
+            mediaPlayer.setVolume(2);
         }catch(Exception e){
             System.out.println("Erreur lors de la lecture du fichier audio, vérifier vos fichier de configuration.json : " + e.getMessage());
         }
