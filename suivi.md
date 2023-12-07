@@ -105,3 +105,8 @@ Contacts :
 * Reglage de victoire en debut de partie
 * Ajout de bloquer la partie quand elle est terminé
 * Ajout de pouvoir jouer plusieurs parties d'affilés
+
+# Illies DOUHAB #
+* Recherche d'ajout  
+* Recherche d'optimisation
+* Essaie d'adaptation du code de la generation du terrain 
