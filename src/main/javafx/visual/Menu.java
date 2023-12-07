@@ -13,12 +13,15 @@ import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import main.java.Game;
 import javafx.geometry.Pos;
+import main.javafx.party.PlayTurn;
 
 public class Menu extends Stage {
     public static Game game = new Game();
+    public PlayTurn pt;
 
-    public Menu() {
+    public Menu(PlayTurn pt) {
         initialize();
+        this.pt = pt;
     }
 
     /**
@@ -64,6 +67,7 @@ public class Menu extends Stage {
 
     public void playParty() {
         hide();
+        pt.startGameFromMenu();
     }
 
     /**
