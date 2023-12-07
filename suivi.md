@@ -91,7 +91,7 @@ Contacts :
 * Amélioration de l'IA de monstre
 
 # Paul-Louis GOMIS #
-
+* Condition de victoire du monstre
 
 ## Semaine du 27 Novembre ##
 
@@ -100,3 +100,8 @@ Contacts :
 * Ajout de la possibilité d'activer / désactiver les déplacement en diagonal
 * Refactorisation du code
 * Ajout de tests
+
+# Paul-Louis GOMIS #
+* Reglage de victoire en debut de partie
+* Ajout de bloquer la partie quand elle est terminé
+* Ajout de pouvoir jouer plusieurs parties d'affilés
