@@ -89,6 +89,7 @@ public class PlayTurn extends Application implements Observer{
         isHv = false;
         game.setGameOver(false);
         game.setTurn(1);
+        game.setWinMonster(false);
         Game.setIsTurnHunter(false);
         mv.show();
     }
