@@ -280,7 +280,7 @@ public class PlateauStage extends Stage implements Observer {
             if ((GridPane.getRowIndex(grid.getChildren().get(i)) == row && GridPane.getColumnIndex(grid.getChildren().get(i)) == col) && grid.getChildren().get(i) instanceof StackPane stackPane) {
                 ((Text)stackPane.getChildren().get(1)).setText(gameTreeMap.get(new Coordinate(row,col)).toString());
                 if (game.getMonster().isPass(col,row))
-                    ((Text)stackPane.getChildren().get(1)).setText("Monster passed on turn " + game.getMonster().getTurnPassed(new Coordinate(col,row)));
+                    ((Text)stackPane.getChildren().get(1)).setText("Turn " + game.getMonster().getTurnPassed(new Coordinate(col,row)));
                 if (gameTreeMap.get(new Coordinate(row,col)).isExit())
                     ((Text)stackPane.getChildren().get(1)).setText("EMPTY");
             }
