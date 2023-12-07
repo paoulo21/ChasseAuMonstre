@@ -153,7 +153,7 @@ public class Settings extends Stage {
             if (isWallactive) {
                 wallActive.setText("Activer");
                 percentWall.setDisable(false);
-                Game.initializeBoard(percentWall.getValue());
+                //Game.initializeBoard(percentWall.getValue());
             } else {
                 wallActive.setText("Désactiver");
                 percentWall.setMajorTickUnit(DEFAULT_WALL);

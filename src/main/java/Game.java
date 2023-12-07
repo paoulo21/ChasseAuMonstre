@@ -225,7 +225,7 @@ public class Game extends Subject{
     /**
      * <p>La méthode qui permet d'initialiser le plateau</p>
      */
-    public void initializeBoard(int pourcent){
+    public void initializeBoard(){
         Coordinate monster = new Coordinate(0, 0);
         Coordinate exit;
         for(int row=0;row<this.sizeX;row++){
@@ -252,8 +252,8 @@ public class Game extends Subject{
         }
         List<Coordinate> path = minPath(monster, exit);
         cpt = 0;
-        double nbMur = (this.sizeX * this.sizeY) * (0.01 * pourcent);
-        while(cpt<nbMur){
+        //double nbMur = (this.sizeX * this.sizeY) * (0.01 * pourcent);
+        while(cpt</*nbMur*/ this.sizeX){
             xx = r.nextInt(this.sizeX);
             yy = r.nextInt(this.sizeY);
             Coordinate c1 = new Coordinate(xx, yy);
@@ -420,7 +420,7 @@ public class Game extends Subject{
      * @throws MonsterWonException
      */
     public void play() throws MonsterWonException{
-        initializeBoard(60);
+        initializeBoard();
         for(int row=0;row<sizeX;row++){
             for(int col = 0; col<sizeY;col++){
                 System.out.println(this.gameTreeMap.get(new Coordinate(row, col)).toString());
