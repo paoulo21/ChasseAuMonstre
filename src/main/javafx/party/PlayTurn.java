@@ -100,16 +100,11 @@ public class PlayTurn extends Application implements Observer{
     }
 
     private void openMenu() {
-        menu = new Menu();
-        menu.setOnHiding(e -> {
-            extracted();
-
-
-        });
+        menu = new Menu(this);
         menu.show();
     }
 
-    private void extracted() {
+    public void startGameFromMenu() {
         currentSettings = Menu.getGame();
         startGame();
     }

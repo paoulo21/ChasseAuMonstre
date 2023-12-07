@@ -111,7 +111,7 @@ public class Settings extends Stage {
         confirm.setOnAction(event -> {
             parent.game = new Game(sizeTabY.getValue(), sizeTabX.getValue(), new Monster(nameMonster.getText()), new Hunter(nameHunter.getText()));
             hide();
-            parent.hide();
+            parent.playParty();
         });
 
         Button music = new Button(OFF);
