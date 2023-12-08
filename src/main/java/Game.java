@@ -64,6 +64,8 @@ public class Game extends Subject{
     private boolean winHunter = false;
     protected static boolean extraMove = false;
     private boolean gameOver = false;
+    private boolean isMonsterAI = false;
+    private boolean isHunterAI = false;
 
     /**
      * Constructeur avec des paramètres
@@ -206,6 +208,23 @@ public class Game extends Subject{
 
     public static boolean isIsTurnHunter() {
         return isTurnHunter;
+    }
+
+    public boolean isMonsterAI() {
+        return isMonsterAI;
+    }
+
+    public boolean isHunterAI() {
+        return isHunterAI;
+    }
+
+
+    public void setMonsterAI(boolean isMonsterAI) {
+        this.isMonsterAI = isMonsterAI;
+    }
+
+    public void setHunterAI(boolean isHunterAI) {
+        this.isHunterAI = isHunterAI;
     }
 
 
@@ -561,4 +580,5 @@ public class Game extends Subject{
         Game g1 = new Game(j1, j2);
         g1.play();     
     }
+
 }

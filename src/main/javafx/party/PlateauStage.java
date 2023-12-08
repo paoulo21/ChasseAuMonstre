@@ -165,10 +165,11 @@ public class PlateauStage extends Stage implements Observer {
         StackPane sp = new StackPane();
         sp.getChildren().addAll(rectangle, new Text());
         grid.add(sp, col, row);
-    
         sp.setOnMouseClicked(e -> {
             handleCellClick(row, col);
         });
+    
+
     }
 
     /**
@@ -355,6 +356,7 @@ public class PlateauStage extends Stage implements Observer {
     @Override
     public void update(Subject subj, Object data) {
         this.gameTreeMap = (TreeMap<Coordinate, Cell>) data;
+
     }
 
 
