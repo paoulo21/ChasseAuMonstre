@@ -110,3 +110,9 @@ Contacts :
 * Recherche d'ajout  
 * Recherche d'optimisation
 * Essaie d'adaptation du code de la generation du terrain 
+
+# Manel BOUMANSOUR #
+* Ajout img victoire Hunter
+* Finalisation de l'IA
+* Ajout de javadoc
+* Modification de la classe Game (un peu d'opti et ajout méthode)
