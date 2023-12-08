@@ -68,11 +68,8 @@ public class MonsterView extends PlateauStage {
         if (super.game.isMonsterAI()) {
             this.setOnShown(e -> {
                 this.moveAi();
-                System.out.println("IA MONSTRE C'EST LE MONNNNNNNNNNSSSTREEEEE");
             });
         }else{
-            System.out.println("L'AI DU MONSTRE EST A : " + super.game.isMonsterAI());
-            System.out.println("JE SUIS DANS LE ELSE NANANANANANAN");
             this.setOnShown(e -> {
                 hasMoved = false;
                 buttonChangeTurn.setVisible(false);
@@ -242,7 +239,12 @@ public class MonsterView extends PlateauStage {
     }
 
     public void moveAi(){
-        super.game.getMonster().getMonsterStrategy().play();
+        Coordinate toMove = super.game.getMonster().getMonsterStrategy().play();
+        //System.out.println("X:" + this.monsterRow + "Y:" + this.monsterCol);
+        //System.out.println("to X:" + toMove.getRow() + "to Y:" + toMove.getCol());
+        //System.out.println("Sortie : X:" + super.game.getCoordinateCellInfo(CellInfo.EXIT).getRow() + "Y:" + super.game.getCoordinateCellInfo(CellInfo.EXIT).getCol());
+        //System.out.println("Tour:" + super.game.getTurn());
+        this.moveMonster(toMove.getRow(),toMove.getCol());
         buttonChangeTurn.fire();
     }
 

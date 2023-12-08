@@ -111,8 +111,10 @@ public class Settings extends Stage {
         Button confirm = new Button("Confirmer");
         confirm.setOnAction(event -> {
             parent.game = new Game(sizeTabY.getValue(), sizeTabX.getValue(), new Monster(nameMonster.getText()), new Hunter(nameHunter.getText()));
-            if (parent.game.isMonsterAI()) {
+            if (isBotOn) {
+                parent.game.setMonsterAI(true);
                 parent.game.initializeBoard();
+                parent.game.getMonster().getMonsterStrategy().g = parent.game;
                 parent.game.getMonster().getMonsterStrategy().initParcours();
             }
 
@@ -150,14 +152,9 @@ public class Settings extends Stage {
 
         CheckBox botMonster = new CheckBox(BOT);
         botMonster.setOnAction(event -> {
-            System.out.println("BTN MONSTER");
-            if (!isBotOn) {
-                parent.game.setMonsterAI(true);
-                System.out.println("L'AI DU MONSTRE EST A : " + parent.game.isMonsterAI());
+            if (!isBotOn) {                
                 isBotOn = true;
             }else{
-                parent.game.setMonsterAI(false);
-                System.out.println("Encore dans le else");
                 isBotOn = false;
             }
         }
