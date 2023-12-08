@@ -46,6 +46,9 @@ public class MonsterView extends PlateauStage {
      */
     private static final String[] DIRECTION = new String[]{"up.gif", "left.gif", "right.gif", "down.gif"};
 
+    /** 
+     * Constante permettant de stocker le nom du monstre
+     */
     private static final String MON = "Monster";
 
     /**

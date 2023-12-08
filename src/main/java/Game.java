@@ -439,8 +439,11 @@ public class Game extends Subject{
             new Coordinate(monsterRow + 1, monsterCol + 1), // La coordonnée du haut droite
             };
             Coordinate[] allMove = new Coordinate[listCoo.length + listCooMore.length];
-            System.arraycopy(listCoo, 0, allMove, 0, listCooMore.length);
+            System.arraycopy(listCoo, 0, allMove, 0, listCoo.length);
+            System.arraycopy(listCooMore, 0, allMove, listCoo.length, listCooMore.length);
+            System.out.println(Arrays.toString(allMove));
             return allMove;
+            
         }
         return listCoo;
         
