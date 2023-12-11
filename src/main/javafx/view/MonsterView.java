@@ -65,8 +65,16 @@ public class MonsterView extends PlateauStage {
         initializeMonsterView();
 
 
+
+
+        displayWall();
+        displayEmpty();
+        displayExit();
+        displayMonster();
+
         if (super.game.isMonsterAI()) {
             this.setOnShown(e -> {
+                hasMoved = false;
                 this.moveAi();
             });
         }else{
@@ -75,10 +83,6 @@ public class MonsterView extends PlateauStage {
                 buttonChangeTurn.setVisible(false);
             });
         }
-        displayWall();
-        displayEmpty();
-        displayExit();
-        displayMonster();
     }
 
     /**
@@ -239,13 +243,16 @@ public class MonsterView extends PlateauStage {
     }
 
     public void moveAi(){
+        super.game.getMonster().getMonsterStrategy().initParcours();
         Coordinate toMove = super.game.getMonster().getMonsterStrategy().play();
-        //System.out.println("X:" + this.monsterRow + "Y:" + this.monsterCol);
-        //System.out.println("to X:" + toMove.getRow() + "to Y:" + toMove.getCol());
-        //System.out.println("Sortie : X:" + super.game.getCoordinateCellInfo(CellInfo.EXIT).getRow() + "Y:" + super.game.getCoordinateCellInfo(CellInfo.EXIT).getCol());
-        //System.out.println("Tour:" + super.game.getTurn());
-        this.moveMonster(toMove.getRow(),toMove.getCol());
-        buttonChangeTurn.fire();
+        System.out.println("X:" + this.monsterRow + "Y:" + this.monsterCol);
+        System.out.println("to X:" + toMove.getRow() + "to Y:" + toMove.getCol());
+        System.out.println("Sortie : X:" + super.game.getCoordinateCellInfo(CellInfo.EXIT).getRow() + "Y:" + super.game.getCoordinateCellInfo(CellInfo.EXIT).getCol());
+        System.out.println("Tour:" + super.game.getTurn());
+        super.game.moveMonster(toMove.getRow(),toMove.getCol());
+        hasMoved = true;
+        System.out.println("Jai bougé");
+        super.game.notifyTurnChange();
     }
 
     protected void handleCellClick(int row, int col) {
