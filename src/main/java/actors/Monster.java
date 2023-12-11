@@ -27,7 +27,7 @@ public class Monster extends Player{
     /**
      * La stratégie du chasseur
      */
-    private MonsterStrategy monsterStrategy = new MonsterStrategy() ;
+    public MonsterStrategy monsterStrategy = new MonsterStrategy();
 
     /**
      * Constructeur de la classe Monster avec un argument

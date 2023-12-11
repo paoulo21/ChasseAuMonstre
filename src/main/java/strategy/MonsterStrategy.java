@@ -26,8 +26,17 @@ public class MonsterStrategy implements IMonsterStrategy{
     public Game g;
     private Map<Integer,Coordinate> parcours = new HashMap<>();
 
+    public MonsterStrategy(Game g){
+        this.g = g;
+        this.initParcours();
+    }
+
+    public MonsterStrategy(){
+        
+    }
+
     /**
-     * <p>La méthode qui permet d'initialiser une liste de coordonée qui représente le parcours de l'IA du monstre</p>
+     * <p>La méthode qui permet d'initialiser une liste de coordonée qui représente le parcours de l'IA du monstre en mode compliqué</p>
      */
     public void initParcours(){
         boolean complete = false;
@@ -91,6 +100,43 @@ public class MonsterStrategy implements IMonsterStrategy{
                 }
             } 
         }
+        this.parcours.remove(0);
+    }
+
+    /**
+     * <p>La méthode qui permet d'initialiser une liste de coordonée qui représente le parcours de l'IA du monstre en mode facile</p>
+     */
+    public void initParcoursEasy(){
+        boolean complete = false;
+        List<Coordinate> wall = this.g.getWallCoordinate();
+        Coordinate exit = this.g.whereExit();
+        Coordinate startMonster = this.g.getMonsterCoordinate();
+        this.parcours.put(0, startMonster);
+        while(!complete){
+            startMonster = this.parcours.get(this.parcours.size() - 1);
+            if(startMonster.equals(exit)){
+                complete = true;
+            }else{
+                if((startMonster.getCol() + 1) <= this.g.getSizeY() && !wall.contains(new Coordinate(startMonster.getRow(), startMonster.getCol() + 1))){
+                    this.parcours.put(this.parcours.size(),new Coordinate(startMonster.getRow(), startMonster.getCol() + 1));
+                }else if((startMonster.getCol() - 1) <= this.g.getSizeY() && !wall.contains(new Coordinate(startMonster.getRow(), startMonster.getCol() - 1))){
+                    this.parcours.put(this.parcours.size(),new Coordinate(startMonster.getRow(), startMonster.getCol() - 1));
+                }else if((startMonster.getRow() - 1) <= this.g.getSizeX() && !wall.contains(new Coordinate(startMonster.getRow() - 1, startMonster.getCol()))){
+                    this.parcours.put(this.parcours.size(),new Coordinate(startMonster.getRow() - 1, startMonster.getCol()));
+                }else if((startMonster.getRow() + 1) <= this.g.getSizeX() && !wall.contains(new Coordinate(startMonster.getRow() + 1, startMonster.getCol()))){
+                    this.parcours.put(this.parcours.size(),new Coordinate(startMonster.getRow() + 1, startMonster.getCol()));
+                }else if((startMonster.getRow() - 1) <= this.g.getSizeX() && (startMonster.getCol() - 1) <= this.g.getSizeY() && !wall.contains(new Coordinate(startMonster.getRow() - 1, startMonster.getCol() - 1))){
+                    this.parcours.put(this.parcours.size(),new Coordinate(startMonster.getRow() - 1, startMonster.getCol() - 1));
+                }else if((startMonster.getRow() - 1) <= this.g.getSizeX() && (startMonster.getCol() + 1) <= this.g.getSizeY() && !wall.contains(new Coordinate(startMonster.getRow() - 1, startMonster.getCol() + 1))){
+                    this.parcours.put(this.parcours.size(),new Coordinate(startMonster.getRow() - 1, startMonster.getCol() + 1));
+                }else if((startMonster.getRow() + 1) <= this.g.getSizeX() && (startMonster.getCol() - 1) <= this.g.getSizeY() && !wall.contains(new Coordinate(startMonster.getRow() + 1, startMonster.getCol() - 1))){
+                    this.parcours.put(this.parcours.size(),new Coordinate(startMonster.getRow() + 1, startMonster.getCol() - 1));
+                }else if((startMonster.getRow() + 1) <= this.g.getSizeX() && (startMonster.getCol() + 1) <= this.g.getSizeY() && !wall.contains(new Coordinate(startMonster.getRow() + 1, startMonster.getCol() + 1))){
+                    this.parcours.put(this.parcours.size(),new Coordinate(startMonster.getRow() + 1, startMonster.getCol() + 1));
+                }
+            }
+        }
+        this.parcours.remove(0);
     }
 
     /**

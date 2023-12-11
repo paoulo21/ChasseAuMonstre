@@ -6,6 +6,7 @@ import java.util.Objects;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
 import javafx.scene.paint.Color;
 import main.java.*;
+import main.java.strategy.MonsterStrategy;
 import main.javafx.party.PlateauStage;
 
 /**
@@ -243,11 +244,16 @@ public class MonsterView extends PlateauStage {
     }
 
     public void moveAi(){
-        super.game.getMonster().getMonsterStrategy().initParcours();
+        super.game.getMonster().monsterStrategy = new MonsterStrategy(super.game);
         Coordinate toMove = super.game.getMonster().getMonsterStrategy().play();
         System.out.println("X:" + this.monsterRow + "Y:" + this.monsterCol);
         System.out.println("to X:" + toMove.getRow() + "to Y:" + toMove.getCol());
         System.out.println("Sortie : X:" + super.game.getCoordinateCellInfo(CellInfo.EXIT).getRow() + "Y:" + super.game.getCoordinateCellInfo(CellInfo.EXIT).getCol());
+        List<Coordinate> wall = super.game.getWallCoordinate();
+        for(int i=0;i<wall.size();i++){
+            System.out.println(wall.get(i));
+        }
+        System.out.println(super.game.getMonster().getMonsterStrategy().getParcours());
         System.out.println("Tour:" + super.game.getTurn());
         super.game.moveMonster(toMove.getRow(),toMove.getCol());
         hasMoved = true;
