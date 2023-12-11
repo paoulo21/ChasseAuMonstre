@@ -27,19 +27,6 @@ public class MonsterStrategy implements IMonsterStrategy{
     private Map<Integer,Coordinate> parcours = new HashMap<>();
 
     /**
-     * <p>La méthode qui indique si la coordonée est présente dans la liste</p>
-     * @return un boolean true ou false
-     */
-    public boolean presentTab(List<Coordinate> tab, Coordinate elem){
-        for(int i=0; i<tab.size(); i++){
-            if(tab.get(i).equals(elem)){
-                return true;
-            }
-        }
-        return false;
-    }
-
-    /**
      * <p>La méthode qui permet d'initialiser une liste de coordonée qui représente le parcours de l'IA du monstre</p>
      */
     public void initParcours(){
@@ -59,22 +46,46 @@ public class MonsterStrategy implements IMonsterStrategy{
                 diffCol = startMonster.getCol() - exit.getCol();
                 if(diffRow != 0){
                     if(diffRow < 0){
-                        if(!presentTab(wall, new Coordinate(startMonster.getRow() + 1, startMonster.getCol()))){
+                        if(!wall.contains(new Coordinate(startMonster.getRow() + 1, startMonster.getCol()))){
                             this.parcours.put(this.parcours.size(),new Coordinate(startMonster.getRow() + 1, startMonster.getCol()));
+                        }else if(diffCol < 0){
+                            if(!wall.contains(new Coordinate(startMonster.getRow() + 1, startMonster.getCol() + 1))){
+                                this.parcours.put(this.parcours.size(),new Coordinate(startMonster.getRow() + 1, startMonster.getCol() + 1));
+                            }
+                        }else if(diffCol > 0){
+                            if(!wall.contains(new Coordinate(startMonster.getRow() + 1, startMonster.getCol() - 1))){
+                                this.parcours.put(this.parcours.size(),new Coordinate(startMonster.getRow() + 1, startMonster.getCol() - 1));
+                            }
                         }
                     }else if(diffRow > 0){
-                        if(!presentTab(wall, new Coordinate(startMonster.getRow() - 1, startMonster.getCol()))){
+                        if(!wall.contains(new Coordinate(startMonster.getRow() - 1, startMonster.getCol()))){
                             this.parcours.put(this.parcours.size(),new Coordinate(startMonster.getRow() - 1, startMonster.getCol()));
+                        }else if(diffCol < 0){
+                            if(!wall.contains(new Coordinate(startMonster.getRow() - 1, startMonster.getCol() + 1))){
+                                this.parcours.put(this.parcours.size(),new Coordinate(startMonster.getRow() - 1, startMonster.getCol() + 1));
+                            }
+                        }else if(diffCol > 0){
+                            if(!wall.contains(new Coordinate(startMonster.getRow() - 1, startMonster.getCol() - 1))){
+                                this.parcours.put(this.parcours.size(),new Coordinate(startMonster.getRow() - 1, startMonster.getCol() - 1));
+                            }
                         }
                     }
                 }else if(diffCol != 0){
                     if(diffCol < 0){
-                        if(!presentTab(wall, new Coordinate(startMonster.getRow(), startMonster.getCol() + 1))){
+                        if(!wall.contains(new Coordinate(startMonster.getRow(), startMonster.getCol() + 1))){
                             this.parcours.put(this.parcours.size(),new Coordinate(startMonster.getRow(), startMonster.getCol() + 1));
+                        }else if(!wall.contains(new Coordinate(startMonster.getRow() + 1, startMonster.getCol() + 1))){
+                            this.parcours.put(this.parcours.size(),new Coordinate(startMonster.getRow() + 1 , startMonster.getCol() + 1));
+                        }else if(!wall.contains(new Coordinate(startMonster.getRow() - 1, startMonster.getCol() + 1))){
+                            this.parcours.put(this.parcours.size(),new Coordinate(startMonster.getRow() - 1 , startMonster.getCol() + 1));
                         }
                     }else if(diffCol > 0){
-                        if(!presentTab(wall, new Coordinate(startMonster.getRow(), startMonster.getCol() - 1))){
+                        if(!wall.contains(new Coordinate(startMonster.getRow(), startMonster.getCol() - 1))){
                             this.parcours.put(this.parcours.size(),new Coordinate(startMonster.getRow(), startMonster.getCol() - 1));
+                        }else if(!wall.contains(new Coordinate(startMonster.getRow() + 1, startMonster.getCol() - 1))){
+                            this.parcours.put(this.parcours.size(),new Coordinate(startMonster.getRow() + 1 , startMonster.getCol() - 1));
+                        }else if(!wall.contains(new Coordinate(startMonster.getRow() - 1, startMonster.getCol() - 1))){
+                            this.parcours.put(this.parcours.size(),new Coordinate(startMonster.getRow() - 1 , startMonster.getCol() - 1));
                         }
                     }
                 }

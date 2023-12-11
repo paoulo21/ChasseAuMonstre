@@ -8,6 +8,7 @@ import java.util.TreeMap;
 
 import main.java.actors.Hunter;
 import main.java.actors.Monster;
+import main.java.exception.MonsterWonException;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
 
 /**
@@ -388,8 +389,8 @@ public class Game extends Subject{
         boolean move = false;
         while(!move){
             Coordinate iCoord = this.monster.getMonsterStrategy().play();
-            this.gameTreeMap.get(this.isMonster()).set('E', CellInfo.EMPTY);
-            this.gameTreeMap.get(iCoord).set('M', CellInfo.MONSTER);
+            /*this.gameTreeMap.get(this.isMonster()).set('E', CellInfo.EMPTY);
+            this.gameTreeMap.get(iCoord).set('M', CellInfo.MONSTER);*/
             this.monster.addCoordinate(iCoord);
             move = true; 
         }
@@ -421,18 +422,24 @@ public class Game extends Subject{
      */
     public void play(){
         initializeBoard();
-        for(int row=0;row<sizeX;row++){
+        System.out.println("Exit : " + this.whereExit());
+        System.out.println("Monster : " + this.getMonsterCoordinate());
+        List<Coordinate> wall = this.getWallCoordinate();
+        for(int i=0;i<wall.size();i++){
+            System.out.println(wall.get(i));
+        }
+        /*for(int row=0;row<sizeX;row++){
             for(int col = 0; col<sizeY;col++){
                 System.out.println(this.gameTreeMap.get(new Coordinate(row, col)).toString());
             }
         }
-        System.out.println("ICI");
+        System.out.println("ICI");*/
         playMonster();
-        for(int row=0;row<sizeX;row++){
+        /*for(int row=0;row<sizeX;row++){
             for(int col = 0; col<sizeY;col++){
                 System.out.println(this.gameTreeMap.get(new Coordinate(row, col)).toString());
             }
-        }
+        }*/
     }
 
     /**
@@ -578,7 +585,7 @@ public class Game extends Subject{
         Monster j1 = new Monster("Illies");
         Hunter j2 = new Hunter("Hocine");
         Game g1 = new Game(j1, j2);
-        g1.play();     
+        g1.play();  
+        System.out.println(g1.getMonster().getMonsterStrategy().getParcours()); 
     }
-
 }
