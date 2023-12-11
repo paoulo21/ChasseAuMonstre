@@ -144,8 +144,9 @@ public class MonsterStrategy implements IMonsterStrategy{
      * @return la coordonée du prochain déplacement du monstre
      */
     public Coordinate play() {
-        int turn = this.g.getTurn();
-        return this.parcours.get(turn);
+        Coordinate c = this.parcours.get(1);
+        this.parcours.remove(c);
+        return c ;
     }
 
     /**
