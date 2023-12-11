@@ -73,17 +73,13 @@ public class MonsterView extends PlateauStage {
         displayExit();
         displayMonster();
 
-        if (super.game.isMonsterAI()) {
-            this.setOnShown(e -> {
-                hasMoved = false;
-                this.moveAi();
-            });
-        }else{
-            this.setOnShown(e -> {
-                hasMoved = false;
-                buttonChangeTurn.setVisible(false);
-            });
-        }
+
+        this.setOnShown(e -> {
+            hasMoved = false;
+            buttonChangeTurn.setVisible(false);
+            moveAi();
+        });
+ 
     }
 
     /**
@@ -246,20 +242,20 @@ public class MonsterView extends PlateauStage {
     public void moveAi(){
         super.game.getMonster().monsterStrategy = new MonsterStrategy(super.game);
         Coordinate toMove = super.game.getMonster().getMonsterStrategy().play();
+
         System.out.println("X:" + this.monsterRow + "Y:" + this.monsterCol);
         System.out.println("to X:" + toMove.getRow() + "to Y:" + toMove.getCol());
         System.out.println("Sortie : X:" + super.game.getCoordinateCellInfo(CellInfo.EXIT).getRow() + "Y:" + super.game.getCoordinateCellInfo(CellInfo.EXIT).getCol());
-        List<Coordinate> wall = super.game.getWallCoordinate();
-        for(int i=0;i<wall.size();i++){
-            System.out.println(wall.get(i));
-        }
-        System.out.println(super.game.getMonster().getMonsterStrategy().getParcours());
         System.out.println("Tour:" + super.game.getTurn());
-        super.game.moveMonster(toMove.getRow(),toMove.getCol());
+        System.out.println(super.game.getMonster().getMonsterStrategy().getParcours());
+
+        List<Coordinate> wall = super.game.getWallCoordinate();
+        System.out.println(wall);
+        this.moveMonster(toMove.getRow(),toMove.getCol());
         hasMoved = true;
         System.out.println("Jai bougé");
-        super.game.notifyTurnChange();
     }
+
 
     protected void handleCellClick(int row, int col) {
         Coordinate clickedCoordinate = new Coordinate(row, col); 
