@@ -77,7 +77,10 @@ public class MonsterView extends PlateauStage {
         this.setOnShown(e -> {
             hasMoved = false;
             buttonChangeTurn.setVisible(false);
-            moveAi();
+            if (super.game.isMonsterAI()) {
+                moveAi();
+            }
+            
         });
  
     }
