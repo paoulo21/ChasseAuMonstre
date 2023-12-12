@@ -89,6 +89,7 @@ public class Game extends Subject{
         this.monster = monster;
         this.hunter = hunter;
         turn = 1;
+        initializeBoard();
     }
 
     /**
@@ -253,7 +254,7 @@ public class Game extends Subject{
             if(this.gameTreeMap.get(new Coordinate(xx, yy)).getInfoCell() != CellInfo.EXIT){
                 this.gameTreeMap.get(new Coordinate(xx, yy)).set('M', CellInfo.MONSTER);
                 this.monster.addCoordinate(new Coordinate(xx, yy));
-                cpt++;
+                ++cpt;
             }
         }
         cpt = 0;

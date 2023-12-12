@@ -125,9 +125,7 @@ public class PlayTurn extends Application implements Observer{
         hv.close();
         mv.close();
         if (result.isPresent() && result.get() == relancerButton) {
-
             startGame();
-
         } else {
             openMenu();
         }

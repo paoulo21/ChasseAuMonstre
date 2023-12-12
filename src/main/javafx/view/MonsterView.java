@@ -1,5 +1,6 @@
 package main.javafx.view;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -35,10 +36,6 @@ public class MonsterView extends PlateauStage {
      */
     private boolean printPossibleMove = false;
     /**
-     * Attribut permettant de stocker le chemin vers les images
-     */
-    private String texture;
-    /**
      * Attribut permettant de savoir si on affiche les images ou non
      */
     private boolean img;
@@ -52,13 +49,14 @@ public class MonsterView extends PlateauStage {
      */
     private static final String MON = "Monster";
 
+    private List<Coordinate> visible = new ArrayList<>();
+
     /**
      * Constructeur avec un parametre Game
      * @param game le jeu
      */
     public MonsterView(Game game) {
         super(game);
-        setPathTexturePack();
         this.img = PlateauStage.getIsImg();
         this.monsterCol = game.getMonsterCoordinate().getCol();
         this.monsterRow = game.getMonsterCoordinate().getRow();
@@ -105,21 +103,6 @@ public class MonsterView extends PlateauStage {
         this.monsterCol = super.game.getMonsterCoordinate().getCol();
         initializePlateau(MON);
         initializeMonsterView();
-    }
-
-    /**
-     * Configure le chemin vers le TexturePack
-     */
-    protected void setPathTexturePack() {
-        this.texture = PlateauStage.getPathTexturePack();
-    }
-
-    /**
-     * Obtenir le chemin du TexturPack
-     * @return
-     */
-    protected String getStringPathTexturePack() {
-        return this.texture;
     }
 
     /**
@@ -235,6 +218,7 @@ public class MonsterView extends PlateauStage {
                     this.monsterCol = toCol;
                     buttonChangeTurn.setVisible(true);
                     this.hasMoved = true;
+                    //game.getMonster().addCoordinate(toCol,toRow);
                 }
             } else {
                 showPopup("C'est pas ton tour !!! ");
@@ -264,5 +248,31 @@ public class MonsterView extends PlateauStage {
         Coordinate clickedCoordinate = new Coordinate(row, col); 
         Cell clickedCell = gameTreeMap.get(clickedCoordinate);
         moveMonster(row, col);
+    }
+    public void seeNewCells(int range) {
+
+        for (int x = 0; x <= range; x++) {
+            for (int y = 0; y <= range - x; y++) {
+                visible.add(new Coordinate(monsterCol + x, monsterRow + y)); // Quadrant 1
+
+                if (x != 0) {
+                    visible.add(new Coordinate(monsterCol - x, monsterRow + y)); // Quadrant 2 (avoid duplicate if x is 0)
+                }
+
+                if (y != 0) {
+                    visible.add(new Coordinate(monsterCol + x, monsterRow - y)); // Quadrant 3 (avoid duplicate if y is 0)
+                    visible.add(new Coordinate(monsterCol - x, monsterRow - y)); // Quadrant 4 (avoid duplicate if x and y are 0)
+                }
+            }
+        }
+
+    }
+     public void displayFog(){
+
+     }
+    @Override
+    public void update(Subject subj) {
+        super.update(subj);
+        seeNewCells(1);
     }
 }
