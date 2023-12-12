@@ -258,6 +258,27 @@ public class PlateauStage extends Stage implements Observer {
             stackPane.getChildren().add(rectangle);
         }
     }
+    public void setRecImageHunter(int row, int col, String imagePath) {
+        // Récupère la cellule à la position spécifiée
+        StackPane stackPane = getStackPane(row, col);
+
+        if (stackPane != null) {
+            File imageFile = new File(imagePath);
+            stackPane.getChildren().clear();
+            Rectangle rectangle = new Rectangle(sizeRec, sizeRec);
+            rectangle.setStroke(Color.BLACK);
+            Image image = new Image(imageFile.toURI().toString());
+            ImagePattern imagePattern = new ImagePattern(image);
+            rectangle.setFill(imagePattern);
+            if (game.getMonster().isPass(col,row)) {
+                    String tour = ("Turn " + game.getMonster().getTurnPassed(new Coordinate(row,col)));
+                Text text = new Text(tour);
+                stackPane.getChildren().addAll(rectangle, text);
+            } else {
+                stackPane.getChildren().add(rectangle);
+            }
+        }
+    }
 
     /**
      * @param row la ligne de la case
