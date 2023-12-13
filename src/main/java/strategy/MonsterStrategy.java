@@ -36,7 +36,7 @@ public class MonsterStrategy implements IMonsterStrategy{
     }
 
     /**
-     * <p>La méthode qui permet d'initialiser une liste de coordonée qui représente le parcours de l'IA du monstre en mode compliqué</p>
+     * <p>La méthode qui permet d'initialiser une liste de coordonée qui représente le parcours de l'IA du monstre en mode intermédiaire</p>
      */
     public void initParcours(){
         boolean complete = false;
