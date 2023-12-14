@@ -9,6 +9,7 @@ import java.util.TreeMap;
 import main.java.actors.Hunter;
 import main.java.actors.Monster;
 import main.java.exception.MonsterWonException;
+import main.java.strategy.MonsterStrategy;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
 
 /**
@@ -385,8 +386,7 @@ public class Game extends Subject{
      * @throws MonsterWonException
      */
     public void playMonster(){
-        this.monster.getMonsterStrategy().g = this;
-        this.monster.getMonsterStrategy().initParcours();
+        this.monster.monsterStrategy = new MonsterStrategy(this);
         boolean move = false;
         while(!move){
             Coordinate iCoord = this.monster.getMonsterStrategy().play();
@@ -586,7 +586,8 @@ public class Game extends Subject{
         Monster j1 = new Monster("Illies");
         Hunter j2 = new Hunter("Hocine");
         Game g1 = new Game(j1, j2);
-        g1.play();  
+        g1.initializeBoard();
+        g1.monster.monsterStrategy = new MonsterStrategy(g1);
         System.out.println(g1.getMonster().getMonsterStrategy().getParcours()); 
     }
 }
