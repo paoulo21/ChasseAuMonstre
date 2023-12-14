@@ -107,7 +107,7 @@ public class Settings extends Stage {
 
         VBox content = new VBox();
         content.setSpacing(5);
-
+        Spinner<Integer> fog = new Spinner<>(0,5,0);
         Button confirm = new Button("Confirmer");
         confirm.setOnAction(event -> {
             parent.game = new Game(sizeTabY.getValue(), sizeTabX.getValue(), new Monster(nameMonster.getText()), new Hunter(nameHunter.getText()));
@@ -117,7 +117,7 @@ public class Settings extends Stage {
                 parent.game.getMonster().getMonsterStrategy().g = parent.game;
                 parent.game.getMonster().getMonsterStrategy().initParcours();
             }
-
+            parent.game.setFog(fog.getValue());
             hide();
             parent.playParty();
         });
@@ -207,6 +207,15 @@ public class Settings extends Stage {
         medium.setToggleGroup(group);
         hard.setToggleGroup(group);
 
+        /*ToggleGroup groupFog = new ToggleGroup();
+        RadioButton fog = new RadioButton("activé");
+        RadioButton noFog = new RadioButton("desactivé");
+        fog.setToggleGroup(groupFog);
+        fog.setOnMouseClicked(e -> {
+            parent.game
+        });
+        noFog.setToggleGroup(groupFog);*/
+
         // Choix Pack Texture :
         File directory = new File(PATH_TEXTURE);
         File[] directories = directory.listFiles(File::isDirectory);
@@ -264,6 +273,7 @@ public class Settings extends Stage {
             createLabelAndNode("", botHunter, SUBTITLE),
             createLabelAndNode("Nom chasseur", nameHunter, SUBTITLE),
             createNodeWithTitle("Niveau Ordi", createRadioBox(easy, medium, hard)),
+                createNodeWithTitle("Brouillard", fog),
             createLabelAndNode("Déplacement diagonal", MORE_MOVE, SUBTITLE),
             createNodeWithTitle("Musique", createButtonBox(music)),
             createNodeWithTitle("Volume", volumeChoice),

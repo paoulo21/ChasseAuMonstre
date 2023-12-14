@@ -71,6 +71,10 @@ public class MonsterView extends PlateauStage {
         displayExit();
         displayMonster();
 
+        if (game.getFog()>0) {
+            seeNewCells(game.getFog());
+            displayFog();
+        }
 
         this.setOnShown(e -> {
             hasMoved = false;
@@ -125,6 +129,8 @@ public class MonsterView extends PlateauStage {
             try{
                 if(img){
                     setRecImage(super.game.getWallCoordinate().get(i).getRow(), super.game.getWallCoordinate().get(i).getCol(), this.getStringPathTexturePack() + "wall.gif");
+                } else {
+                    setRecColor(super.game.getWallCoordinate().get(i).getRow(), super.game.getWallCoordinate().get(i).getCol(), Color.GRAY);
                 }
             }catch(Exception e){
                 setRecColor(super.game.getWallCoordinate().get(i).getRow(), super.game.getWallCoordinate().get(i).getCol(), Color.GRAY);
@@ -154,7 +160,8 @@ public class MonsterView extends PlateauStage {
             try{
                 if(img){
                     setRecImage(coo.get(i).getRow(), coo.get(i).getCol(), this.getStringPathTexturePack() + "empty.gif");
-                }
+                } else
+                    super.setRecColor(coo.get(i).getRow(), coo.get(i).getCol(), Color.WHITE);
             }catch(Exception e){
                 super.setRecColor(coo.get(i).getRow(), coo.get(i).getCol(), Color.WHITE);
             }
@@ -252,26 +259,38 @@ public class MonsterView extends PlateauStage {
 
         for (int x = 0; x <= range; x++) {
             for (int y = 0; y <= range - x; y++) {
-                visible.add(new Coordinate(monsterCol + x, monsterRow + y)); // Quadrant 1
+                visible.add(new Coordinate(monsterRow + x, monsterCol + y)); // Quadrant 1
 
                 if (x != 0) {
-                    visible.add(new Coordinate(monsterCol - x, monsterRow + y)); // Quadrant 2 (avoid duplicate if x is 0)
+                    visible.add(new Coordinate(monsterRow - x, monsterCol + y)); // Quadrant 2 (avoid duplicate if x is 0)
                 }
 
                 if (y != 0) {
-                    visible.add(new Coordinate(monsterCol + x, monsterRow - y)); // Quadrant 3 (avoid duplicate if y is 0)
-                    visible.add(new Coordinate(monsterCol - x, monsterRow - y)); // Quadrant 4 (avoid duplicate if x and y are 0)
+                    visible.add(new Coordinate(monsterRow + x, monsterCol - y)); // Quadrant 3 (avoid duplicate if y is 0)
+                    visible.add(new Coordinate(monsterRow - x, monsterCol - y)); // Quadrant 4 (avoid duplicate if x and y are 0)
                 }
             }
         }
 
     }
      public void displayFog(){
-
+         for(Coordinate c : super.game.getGameTreeMap().keySet()){
+             if (!visible.contains(c))
+                 setRecColor(c.getRow(), c.getCol(), Color.BLACK);
+         }
      }
     @Override
     public void update(Subject subj) {
         super.update(subj);
-        seeNewCells(1);
+        seeNewCells(game.getFog());
+        displayWall();
+        displayEmpty();
+        displayExit();
+        displayMonster();
+
+        if (game.getFog()>0) {
+            seeNewCells(game.getFog());
+            displayFog();
+        }
     }
 }

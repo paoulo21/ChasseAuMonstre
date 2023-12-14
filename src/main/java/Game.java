@@ -69,6 +69,7 @@ public class Game extends Subject{
     private boolean isMonsterAI = false;
     private boolean isHunterAI = false;
     private static int probaWall = 0;
+    private int fog = 0;
 
     /**
      * Constructeur avec des paramètres
@@ -236,6 +237,13 @@ public class Game extends Subject{
         this.isHunterAI = isHunterAI;
     }
 
+    public int getFog() {
+        return fog;
+    }
+
+    public void setFog(int fog) {
+        this.fog = fog;
+    }
 
     /**
      * <p>La méthode qui permet d'initialiser le plateau</p>
@@ -275,11 +283,11 @@ public class Game extends Subject{
                 cpt++;
             }
         } */
-        
+
         Random r = new Random();
         Coordinate cooMonster = new Coordinate(r.nextInt(this.getSizeX()),r.nextInt(getSizeY()));
         Coordinate cooExit = new Coordinate(r.nextInt(this.getSizeX()),r.nextInt(getSizeY()));
-        
+
         Board board = new Board(sizeX, sizeY, cooMonster.getRow(), cooMonster.getCol(),cooExit.getRow(),cooExit.getCol(),this.probaWall);
 
         this.monster.addCoordinate(cooMonster);
