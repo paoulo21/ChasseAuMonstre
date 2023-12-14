@@ -63,10 +63,12 @@ public class PlateauStage extends Stage implements Observer {
     protected TreeMap<Coordinate, Cell> gameTreeMap = new TreeMap<>();
     protected Button buttonChangeTurn;
     private double sizeRec;
+    public Label currentTurn;
 
 
     protected static String texturePackName;
-    protected static String pathTexturePack = "src/main/resources/textures/";
+    protected static String pathPack;
+    protected static final String PATH = "src/main/resources/textures/";
     protected static boolean isImage;
     
     /**
@@ -113,7 +115,6 @@ public class PlateauStage extends Stage implements Observer {
     public static int getSizeDefaut() {
         return SIZE_DEFAUT;
     }
-    public Label currentTurn;
 
     /**
      * Fonction instanciant la grille de jeu affichant la fenetre
@@ -157,7 +158,6 @@ public class PlateauStage extends Stage implements Observer {
      * @param row
      */
     private void createRectangle(GridPane grid, double sizeRec, int row, int col) {
-    
         Rectangle rectangle = new Rectangle(sizeRec, sizeRec);
         rectangle.setStroke(Color.BLACK);
         rectangle.setFill(Color.WHITE);
@@ -165,11 +165,7 @@ public class PlateauStage extends Stage implements Observer {
         StackPane sp = new StackPane();
         sp.getChildren().addAll(rectangle, new Text());
         grid.add(sp, col, row);
-        sp.setOnMouseClicked(e -> {
-            handleCellClick(row, col);
-        });
-    
-
+        sp.setOnMouseClicked(e -> { handleCellClick(row, col); });
     }
 
     /**
@@ -190,7 +186,7 @@ public class PlateauStage extends Stage implements Observer {
     /**
      * Fonction gérant le clic sur une case de la grille
      * @param row la ligne de la case
-     * @param  col la colonne de la case
+     * @param col la colonne de la case
      */
     protected void handleCellClick(int row, int col) {
         System.out.println("Clicked at row " + row + ", col " + col);
@@ -216,22 +212,19 @@ public class PlateauStage extends Stage implements Observer {
      */
     protected void setRecColor(int row, int col, Color newColor) {
         for (int i = 0; i < grid.getChildren().size(); i++) {
-            if (GridPane.getRowIndex(grid.getChildren().get(i)) == row && GridPane.getColumnIndex(grid.getChildren().get(i)) == col
-                    && grid.getChildren().get(i) instanceof StackPane stackPane) {
+            if (GridPane.getRowIndex(grid.getChildren().get(i)) == row && GridPane.getColumnIndex(grid.getChildren().get(i)) == col && grid.getChildren().get(i) instanceof StackPane stackPane) {
                 ((Rectangle) stackPane.getChildren().get(0)).setFill(newColor);
             }
         }
     }
     protected void setRecImageBis(int row, int col, String imagePath) {
         for (int i = 0; i < grid.getChildren().size(); i++) {
-            if (GridPane.getRowIndex(grid.getChildren().get(i)) == row && GridPane.getColumnIndex(grid.getChildren().get(i)) == col
-                    && grid.getChildren().get(i) instanceof StackPane stackPane) {
-                    File imageFile = new File(imagePath);
-                    Image image = new Image(imageFile.toURI().toString());
-                    ImagePattern imagePattern = new ImagePattern(image);
-                    ((Rectangle) stackPane.getChildren().get(0)).setFill(imagePattern);
-                    ((Rectangle) stackPane.getChildren().get(0)).setStroke(Color.BLACK);
-
+            if (GridPane.getRowIndex(grid.getChildren().get(i)) == row && GridPane.getColumnIndex(grid.getChildren().get(i)) == col && grid.getChildren().get(i) instanceof StackPane stackPane) {
+                File imageFile = new File(imagePath);
+                Image image = new Image(imageFile.toURI().toString());
+                ImagePattern imagePattern = new ImagePattern(image);
+                ((Rectangle) stackPane.getChildren().get(0)).setFill(imagePattern);
+                ((Rectangle) stackPane.getChildren().get(0)).setStroke(Color.BLACK);
             }
         }
     }
@@ -271,7 +264,7 @@ public class PlateauStage extends Stage implements Observer {
             ImagePattern imagePattern = new ImagePattern(image);
             rectangle.setFill(imagePattern);
             if (game.getMonster().isPass(col,row)) {
-                    String tour = ("Turn " + game.getMonster().getTurnPassed(new Coordinate(row,col)));
+                String tour = ("Turn " + game.getMonster().getTurnPassed(new Coordinate(row,col)));
                 Text text = new Text(tour);
                 stackPane.getChildren().addAll(rectangle, text);
             } else {
@@ -319,16 +312,19 @@ public class PlateauStage extends Stage implements Observer {
      * @throws Exception Renvoie la couleur noir en cas d'erreur
      */
     public Color getColor(int row, int col) throws Exception {
+        Color result =null;
         try{
-        for (Node node : grid.getChildren()) {
-            if (GridPane.getRowIndex(node) == row && GridPane.getColumnIndex(node) == col && node instanceof StackPane stackPane) {
-                return (Color) ((Rectangle) stackPane.getChildren().get(0)).getFill();
+            for (Node node : grid.getChildren()) {
+                if (GridPane.getRowIndex(node) == row && GridPane.getColumnIndex(node) == col && node instanceof StackPane stackPane) {
+                    result = (Color) ((Rectangle) stackPane.getChildren().get(0)).getFill();
+                }
             }
-        }
         }catch(Exception e){
             System.out.println(e.getMessage());
+            result = Color.BLACK;
+        }finally{
+            return result;
         }
-        return Color.BLACK;
     }
     /**
      * Fonction vérifiant si une cell est disponible (couleur verte)
@@ -386,7 +382,7 @@ public class PlateauStage extends Stage implements Observer {
     }
 
     public static String getPathTexturePack(){
-        return PlateauStage.pathTexturePack;
+        return PlateauStage.pathPack;
     }
 
     public static boolean getIsImg(){
@@ -403,16 +399,13 @@ public class PlateauStage extends Stage implements Observer {
     }
 
     private static void setPathTexturePack(String pathTexturePack){
-        PlateauStage.pathTexturePack += PlateauStage.getTexturePackName() + "/";
+        PlateauStage.pathPack = PATH + getTexturePackName() + "/";
+        System.out.println(pathPack);
     }
 
 
-    private static boolean setIsImg(String s){
-        if (s.equals("default")) {
-            return false;
-        }else{
-            return true;
-        }
+    private static boolean setIsImg(String packName){
+        return !packName.equals("default");
     }
 
 

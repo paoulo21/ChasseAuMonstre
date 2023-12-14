@@ -136,14 +136,13 @@ public class MonsterView extends PlateauStage {
      * Affiche la sortie
      */
     private void displayExit() {
-        Coordinate c = new Coordinate(super.game.getCoordinateCellInfo(CellInfo.EXIT).getRow(), super.game.getCoordinateCellInfo(CellInfo.EXIT).getCol());
-        try{
-            if(img){
-                setRecImage(c.getRow(), c.getCol(), this.getStringPathTexturePack() + "exit.gif");
-            }
-        }catch(Exception e){
+        Coordinate c = new Coordinate(super.game.whereExit().getRow(), super.game.whereExit().getCol());
+        if(img){
+            setRecImage(c.getRow(), c.getCol(), this.getStringPathTexturePack() + "exit.gif");
+        }else{
             setRecColor(c.getRow(), c.getCol(), Color.BLUE);
         }
+
     }
 
     /**
@@ -208,8 +207,8 @@ public class MonsterView extends PlateauStage {
             if (!super.game.getIsTurnHunter() && !hasMoved) {
                 if (super.game.moveMonster(toRow, toCol)) {
                     if (isImage) {
-                        super.setRecImage(this.monsterRow, this.monsterCol, pathTexturePack + "empty.gif");
-                        super.setRecImage(toRow, toCol, pathTexturePack + "monster.gif");
+                        super.setRecImage(this.monsterRow, this.monsterCol, pathPack + "empty.gif");
+                        super.setRecImage(toRow, toCol, pathPack + "monster.gif");
                     } else {
                         super.setRecColor(this.monsterRow, this.monsterCol, Color.WHITE);
                         super.setRecColor(toRow, toCol, Color.RED);

@@ -160,11 +160,15 @@ public class Settings extends Stage {
         }
         );
         CheckBox botHunter = new CheckBox(BOT);
-        percentWall = new Slider(0, 60,DEFAULT_WALL);
+        percentWall = new Slider(0, 70,0);
 
         percentWall.setShowTickLabels(true);
         percentWall.setShowTickMarks(true);
 
+        percentWall.setOnMouseClicked(e->{
+            Game.setProba((int)percentWall.getValue());
+            System.out.println(percentWall.getValue());
+        });
         Button wallActive = new Button(ON);
         wallActive.setOnAction(event -> {
             if (isWallactive) {

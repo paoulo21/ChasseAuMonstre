@@ -67,6 +67,7 @@ public class Game extends Subject{
     private boolean gameOver = false;
     private boolean isMonsterAI = false;
     private boolean isHunterAI = false;
+    private static int probaWall = 0;
 
     /**
      * Constructeur avec des paramètres
@@ -234,7 +235,7 @@ public class Game extends Subject{
      * <p>La méthode qui permet d'initialiser le plateau</p>
      */
     public void initializeBoard(){
-        Coordinate monster = new Coordinate(0, 0);
+        /*Coordinate monster = new Coordinate(0, 0);
         Coordinate exit;
 
         for(int row=0;row<this.sizeX;row++){
@@ -267,7 +268,20 @@ public class Game extends Subject{
                 this.gameTreeMap.get(c1).set('W', CellInfo.WALL);
                 cpt++;
             }
-        } 
+        } */
+        
+        Random r = new Random();
+        Coordinate cooMonster = new Coordinate(r.nextInt(this.getSizeX()),r.nextInt(getSizeY()));
+        Coordinate cooExit = new Coordinate(r.nextInt(this.getSizeX()),r.nextInt(getSizeY()));
+        
+        Board board = new Board(sizeX, sizeY, cooMonster.getRow(), cooMonster.getCol(),cooExit.getRow(),cooExit.getCol(),this.probaWall);
+
+        this.monster.addCoordinate(cooMonster);
+        this.gameTreeMap =  board.getGRID();
+    }
+
+    public static  void setProba(int proba){
+        probaWall = proba;
     }
 
     /**
@@ -545,7 +559,7 @@ public class Game extends Subject{
         List<Coordinate> tab = new ArrayList<>();
         for(int row = 0; row<this.sizeX; row++){
             for (int col=0; col< this.sizeY; col++){
-                if(isWall(row, col)){
+                if(this.gameTreeMap.get(new Coordinate(row, col)) !=null && isWall(row, col)){
                     tab.add(new Coordinate(row, col));
                 }
             }
@@ -561,7 +575,7 @@ public class Game extends Subject{
         List<Coordinate> tab = new ArrayList<>();
         for(int row = 0; row<this.sizeX; row++){
             for (int col=0; col< this.sizeY; col++){
-                if(this.gameTreeMap.get(new Coordinate(row, col)).isEmpty()){
+                if(this.gameTreeMap.get(new Coordinate(row, col)) != null && this.gameTreeMap.get(new Coordinate(row, col)).isEmpty()){
                     tab.add(new Coordinate(row, col));
                 }
             }
