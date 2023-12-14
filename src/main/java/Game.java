@@ -39,13 +39,13 @@ public class Game extends Subject{
      */
     private Hunter hunter;
     /**
-     * La taille X par défaut du plateau
+     * La taille par défaut du plateau
      */
-    private static final int DEF_SIZE_X = 10;
+    private static final int DEF_SIZE= 10;
     /**
-     * La taille Y par défaut du plateau
+     * La tailleX MINIMUM du plateau
      */
-    private static final int DEF_SIZE_Y= 10;
+    private static final int MIN_SIZE = 5;
     /**
      * La taille X du plateau
      */
@@ -78,13 +78,13 @@ public class Game extends Subject{
      * @param hunter le chasseur
      */
     public Game(int row, int col, Monster monster, Hunter hunter) {
-        if(row < DEF_SIZE_X){
-            this.sizeX = DEF_SIZE_X;
+        if(row < MIN_SIZE){
+            this.sizeX = MIN_SIZE;
         }else{
             this.sizeX = row;
         }
-        if(row < DEF_SIZE_X){
-            this.sizeY = DEF_SIZE_Y;
+        if(row < MIN_SIZE){
+            this.sizeY = MIN_SIZE;
         }else{
             this.sizeY = col;
         }
@@ -100,14 +100,14 @@ public class Game extends Subject{
      * @param hunter le chasseur
      */
     public Game(Monster monster, Hunter hunter) {
-        this(DEF_SIZE_X,DEF_SIZE_Y,monster,hunter);
+        this(DEF_SIZE,DEF_SIZE,monster,hunter);
     }
 
     /**
      * Constructeur par défaut
      */
     public Game() {
-        this(DEF_SIZE_X,DEF_SIZE_Y,new Monster(), new Hunter());
+        this(DEF_SIZE,DEF_SIZE,new Monster(), new Hunter());
     }
 
     /** 
@@ -127,12 +127,17 @@ public class Game extends Subject{
     }
 
     /**
+     * A FIXER PROBLEME VISUEL
      * Permet de récupérer une cellule au coordonnée x et y donnée
      * @param row la coordonnée X
      * @param col la coordonnée Y
      * @return la cellule
      */
     public Cell getCell(int row, int col){
+        System.out.println(this.gameTreeMap.get(new Coordinate(row, col)));
+        if(this.gameTreeMap.get(new Coordinate(row, col)) == null){
+            this.gameTreeMap.put(new Coordinate(row, col), new Cell('E', new CellEvent(new Coordinate(row, col), CellInfo.EMPTY)));
+        }
         return this.gameTreeMap.get(new Coordinate(row, col));
     }
 
