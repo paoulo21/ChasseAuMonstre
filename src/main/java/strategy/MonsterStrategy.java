@@ -44,13 +44,13 @@ public class MonsterStrategy implements IMonsterStrategy{
         Random r = new Random();
         int i;
         i = r.nextInt(4);
-        if(i == 1 && !wall.contains(new Coordinate(startMonster.getRow() + 1, startMonster.getCol()))){
+        if(i == 0 && !wall.contains(new Coordinate(startMonster.getRow() + 1, startMonster.getCol()))){
             return new Coordinate(startMonster.getRow() + 1, startMonster.getCol());
-        }else if(i == 2 && !wall.contains(new Coordinate(startMonster.getRow() , startMonster.getCol() + 1))){
+        }else if(i == 1 && !wall.contains(new Coordinate(startMonster.getRow() , startMonster.getCol() + 1))){
             return new Coordinate(startMonster.getRow() , startMonster.getCol() + 1);
-        }else if(i == 3 && !wall.contains(new Coordinate(startMonster.getRow() - 1, startMonster.getCol()))){
+        }else if(i == 2 && !wall.contains(new Coordinate(startMonster.getRow() - 1, startMonster.getCol()))){
             return new Coordinate(startMonster.getRow() - 1, startMonster.getCol());
-        }else if(i == 4 && !wall.contains(new Coordinate(startMonster.getRow(), startMonster.getCol() - 1))){
+        }else if(i == 3 && !wall.contains(new Coordinate(startMonster.getRow(), startMonster.getCol() - 1))){
             return new Coordinate(startMonster.getRow(), startMonster.getCol() - 1);
         }
         return null;     
