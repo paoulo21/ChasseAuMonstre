@@ -1,6 +1,12 @@
 package main.java.strategy;
 
+import java.util.Random;
+
+import fr.univlille.iutinfo.cam.player.hunter.IHunterStrategy;
+import fr.univlille.iutinfo.cam.player.perception.ICellEvent;
+import fr.univlille.iutinfo.cam.player.perception.ICoordinate;
 import main.java.Cell;
+import main.java.Coordinate;
 
 /**
  * <p>La classe qui initialise la stratégie du chasseur.</p>
@@ -9,7 +15,7 @@ import main.java.Cell;
  * @author <a href="mailto:illies.douhab.etu@univ-lille.fr">Illies DOUHAB</a>
  * @author <a href="mailto:paullouis.gomis.etu@univ-lille.fr">Paul-Louis GOMIS</a>
  */
-public class HunterStrategy {
+public class HunterStrategy implements IHunterStrategy{
 
     /**
      * Dimension X de la grille
@@ -99,6 +105,20 @@ public class HunterStrategy {
                 //this.grid[x][y] = new Cell(new Coordinate(x,y),ICellEvent.CellInfo.EMPTY);
             }
         }
+    }
+
+    @Override
+    public ICoordinate play() {
+        Random r = new Random();
+        int x = r.nextInt(DEFAULT);
+        int y = r.nextInt(DEFAULT);
+        return new Coordinate(x, y);
+    }
+
+    @Override
+    public void update(ICellEvent arg0) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'update'");
     }
         
 }

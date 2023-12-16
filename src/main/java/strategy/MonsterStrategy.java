@@ -29,15 +29,38 @@ public class MonsterStrategy implements IMonsterStrategy{
 
     public MonsterStrategy(Game g){
         this.g = g;
-        this.initParcoursEasy();
+        //this.initParcoursEasy();
     }
 
     public MonsterStrategy(){}
 
+
+     /**
+     * <p>La méthode qui permet de renvoyer la prochiane coordonée de déplacement de l'IA du monstre en mode facile</p>
+     */
+    public Coordinate initParcoursEasy(){
+        List<Coordinate> wall = this.g.getWallCoordinate();
+        Coordinate startMonster = this.g.getMonsterCoordinate();
+        Random r = new Random();
+        int i;
+        i = r.nextInt(4);
+        if(i == 1 && !wall.contains(new Coordinate(startMonster.getRow() + 1, startMonster.getCol()))){
+            return new Coordinate(startMonster.getRow() + 1, startMonster.getCol());
+        }else if(i == 2 && !wall.contains(new Coordinate(startMonster.getRow() , startMonster.getCol() + 1))){
+            return new Coordinate(startMonster.getRow() , startMonster.getCol() + 1);
+        }else if(i == 3 && !wall.contains(new Coordinate(startMonster.getRow() - 1, startMonster.getCol()))){
+            return new Coordinate(startMonster.getRow() - 1, startMonster.getCol());
+        }else if(i == 4 && !wall.contains(new Coordinate(startMonster.getRow(), startMonster.getCol() - 1))){
+            return new Coordinate(startMonster.getRow(), startMonster.getCol() - 1);
+        }
+        return null;     
+    }
+
+
     /**
      * <p>La méthode qui permet d'initialiser une liste de coordonée qui représente le parcours de l'IA du monstre en mode intermédiaire</p>
      */
-    public void initParcours(){
+    public void initParcoursInter(){
         boolean complete = false;
         List<Coordinate> wall = this.g.getWallCoordinate();
         Coordinate exit = this.g.whereExit();
@@ -102,45 +125,22 @@ public class MonsterStrategy implements IMonsterStrategy{
         this.parcours.remove(0);
     }
 
+
     /**
-     * <p>La méthode qui permet d'initialiser une liste de coordonée qui représente le parcours de l'IA du monstre en mode facile</p>
+     * <p>La méthode qui permet d'initialiser une liste de coordonée qui représente le parcours de l'IA du monstre en mode compliqué</p>
      */
-    public void initParcoursEasy(){
-        boolean complete = false;
-        List<Coordinate> wall = this.g.getWallCoordinate();
-        Coordinate exit = this.g.whereExit();
-        Coordinate startMonster = this.g.getMonsterCoordinate();
-        this.parcours.put(0, startMonster);
-        Random r = new Random();
-        int i;
-        while(!complete){
-            startMonster = this.parcours.get(this.parcours.size() - 1);
-            if(startMonster.equals(exit)){
-                complete = true;
-            }else{
-                i = r.nextInt(4);
-                if(i == 1 && !wall.contains(new Coordinate(startMonster.getRow() + 1, startMonster.getCol()))){
-                    this.parcours.put(this.parcours.size(), new Coordinate(startMonster.getRow() + 1, startMonster.getCol()));
-                }else if(i == 2 && !wall.contains(new Coordinate(startMonster.getRow() , startMonster.getCol() + 1))){
-                    this.parcours.put(this.parcours.size(), new Coordinate(startMonster.getRow() , startMonster.getCol() + 1));
-                }else if(i == 3 && !wall.contains(new Coordinate(startMonster.getRow() - 1, startMonster.getCol()))){
-                    this.parcours.put(this.parcours.size(), new Coordinate(startMonster.getRow() - 1, startMonster.getCol()));
-                }else if(i == 4 && !wall.contains(new Coordinate(startMonster.getRow(), startMonster.getCol() - 1))){
-                    this.parcours.put(this.parcours.size(), new Coordinate(startMonster.getRow(), startMonster.getCol() - 1));
-                }
-            }
-        }
-        this.parcours.remove(0);
+    public void initParcoursComp(){
     }
+   
 
     /**
      * <p>La méthode qui va envoyer la coordonées de déplacement du monstre</p>
      * @return la coordonée du prochain déplacement du monstre
      */
     public Coordinate play() {
-        Coordinate c = this.parcours.get(1);
-        this.parcours.remove(c);
-        return c ;
+        /*Coordinate c = this.parcours.get(1);
+        this.parcours.remove(c);*/
+        return initParcoursEasy() ;
     }
 
     /**
