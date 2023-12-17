@@ -38,6 +38,10 @@ public class Hunter extends Player {
         super(name);
     }
 
+    public void setHunterStrategy(HunterStrategy hunterStrategy) {
+        this.hunterStrategy = hunterStrategy;
+    }
+
     /**
      * Constructeur par défaut de la classe Hunter
      */

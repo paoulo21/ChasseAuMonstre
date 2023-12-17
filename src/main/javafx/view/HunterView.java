@@ -57,6 +57,10 @@ public class HunterView extends PlateauStage {
         this.setOnShown(e -> {
             hasshot = false;
             buttonChangeTurn.setVisible(false);
+            System.out.println("IA MONSTRE :" + super.game.isHunterAI());
+            if (super.game.isHunterAI()) {
+                shootAI();
+            }
         });
     }
 
@@ -120,6 +124,12 @@ public class HunterView extends PlateauStage {
                 showPopup("Ce n'est pas ton tour");
             }
         }
+    }
+
+    public void shootAI(){
+        Coordinate coo = super.game.getHunter().getHunterStrategy().play();
+
+        handleCellClick(coo.getRow(),coo.getCol());
     }
 
     /**

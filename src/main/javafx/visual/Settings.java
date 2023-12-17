@@ -30,6 +30,7 @@ import javafx.stage.Stage;
 import main.java.Game;
 import main.java.actors.Hunter;
 import main.java.actors.Monster;
+import main.java.strategy.HunterStrategy;
 import main.javafx.party.PlateauStage;
 
 public class Settings extends Stage {
@@ -40,7 +41,8 @@ public class Settings extends Stage {
     private TextField nameMonster;
     private TextField nameHunter;
     private boolean isMusicOn;
-    private boolean isBotOn;
+    private boolean isBotOnMonster;
+    private boolean isBotOnHunter;
     private boolean isWallactive;
     private MediaPlayer mediaPlayer;
     private Slider volumeChoice ;
@@ -111,11 +113,14 @@ public class Settings extends Stage {
         Button confirm = new Button("Confirmer");
         confirm.setOnAction(event -> {
             parent.game = new Game(sizeTabY.getValue(), sizeTabX.getValue(), new Monster(nameMonster.getText()), new Hunter(nameHunter.getText()));
-            if (isBotOn) {
+            if (isBotOnMonster) {
                 parent.game.setMonsterAI(true);
                 parent.game.initializeBoard();
                 parent.game.getMonster().getMonsterStrategy().g = parent.game;
-                parent.game.getMonster().getMonsterStrategy().initParcours();
+                parent.game.getMonster().getMonsterStrategy().initParcoursInter();
+            }if (isBotOnHunter) {
+                parent.game.setHunterAI(true);
+                parent.game.getHunter().setHunterStrategy(new HunterStrategy(parent.game.getSizeX(), parent.game.getSizeY()));
             }
             parent.game.setFog(fog.getValue());
             hide();
@@ -152,14 +157,13 @@ public class Settings extends Stage {
 
         CheckBox botMonster = new CheckBox(BOT);
         botMonster.setOnAction(event -> {
-            if (!isBotOn) {                
-                isBotOn = true;
-            }else{
-                isBotOn = false;
-            }
+            isBotOnMonster = !isBotOnMonster;
         }
         );
         CheckBox botHunter = new CheckBox(BOT);
+        botHunter.setOnAction(event -> {
+            isBotOnHunter = !isBotOnHunter;
+        });
         percentWall = new Slider(0, 70,0);
 
         percentWall.setShowTickLabels(true);

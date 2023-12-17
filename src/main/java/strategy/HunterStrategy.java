@@ -108,7 +108,7 @@ public class HunterStrategy implements IHunterStrategy{
     }
 
     @Override
-    public ICoordinate play() {
+    public Coordinate play() {
         Random r = new Random();
         int x = r.nextInt(DEFAULT);
         int y = r.nextInt(DEFAULT);
