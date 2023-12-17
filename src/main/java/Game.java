@@ -8,7 +8,6 @@ import java.util.TreeMap;
 
 import main.java.actors.Hunter;
 import main.java.actors.Monster;
-import main.java.exception.MonsterWonException;
 import main.java.strategy.MonsterStrategy;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
 

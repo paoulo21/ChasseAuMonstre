@@ -126,9 +126,18 @@ Contacts :
 * Refactorisation du code
 * Recherche lié a la sauvegarde de parametre du joueru et de partie en cours
 
+# Illies DOUHAB #
+* Tentative d'optimisation de l'implemetation du MonsterAi
+* implementation generation de terrain
+* otpimisation code generation therrain + correction de bug
+
 ## Semaine du 11 Décembre ##
 
 # Hocine CHEBOUT #
 * Correction temporaire liée a la généeration des cellule dans le plateau lorsque des taille x et y sont différentes
 * Création de texture supplémentaire (uncommited)
 * Recherche implemation playlist de music selectionnée aléatoirement pour chaque pack de textures
+
+# Illies DOUHAB #
+* Implementation de L'ia du Hunter
+* ajout choix HunterAi
