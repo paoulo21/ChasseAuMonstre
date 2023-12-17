@@ -116,3 +116,19 @@ Contacts :
 * Finalisation de l'IA
 * Ajout de javadoc
 * Modification de la classe Game (un peu d'opti et ajout méthode)
+
+## Semaine du 4 Décembre ##
+
+# Hocine CHEBOUT #
+* Ajout des parametres d'activation des IAs et de leur niveau de difficulté
+* Ajout d'exceptions
+* Correction du probleme de lancement du jeu liée a la configuration des fichier `launch.json` & `settings.json`
+* Refactorisation du code
+* Recherche lié a la sauvegarde de parametre du joueru et de partie en cours
+
+## Semaine du 11 Décembre ##
+
+# Hocine CHEBOUT #
+* Correction temporaire liée a la généeration des cellule dans le plateau lorsque des taille x et y sont différentes
+* Création de texture supplémentaire (uncommited)
+* Recherche implemation playlist de music selectionnée aléatoirement pour chaque pack de textures
