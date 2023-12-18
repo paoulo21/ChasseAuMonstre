@@ -109,8 +109,11 @@ public class Settings extends Stage {
 
         VBox content = new VBox();
         content.setSpacing(5);
+
         Spinner<Integer> fog = new Spinner<>(0,5,0);
+
         Button confirm = new Button("Confirmer");
+        confirm.setFont(Menu.loadFont(Menu.DEFAULT_FONT, Menu.DEFAULT_FONT_SIZE));
         confirm.setOnAction(event -> {
             parent.game = new Game(sizeTabY.getValue(), sizeTabX.getValue(), new Monster(nameMonster.getText()), new Hunter(nameHunter.getText()));
             if (isBotOnMonster) {
@@ -128,6 +131,7 @@ public class Settings extends Stage {
         });
 
         Button music = new Button(OFF);
+        music.setFont(Menu.loadFont(Menu.DEFAULT_FONT, Menu.DEFAULT_FONT_SIZE));
         music.setOnAction(event -> {
             if (isMusicOn) {
                 music.setText(OFF);
@@ -149,6 +153,7 @@ public class Settings extends Stage {
         Alert notYet = new Alert(Alert.AlertType.INFORMATION, "Fonctionnalité pas encore implémentée.");
 
         Button login = new Button("Se connecter");
+        login.setFont(Menu.loadFont(Menu.DEFAULT_FONT, Menu.DEFAULT_FONT_SIZE));
         login.setOnAction(event -> { 
             notYet.setHeaderText("Dans une prochaine version :)");
             notYet.setTitle("Non fonctionnel");
@@ -193,6 +198,7 @@ public class Settings extends Stage {
         youSure.getButtonTypes().setAll(new ButtonType("Oui"), new ButtonType("Non"));
         
         Button cancel = new Button("Annuler");
+        cancel.setFont(Menu.loadFont(Menu.DEFAULT_FONT, Menu.DEFAULT_FONT_SIZE));
         cancel.setOnAction(event -> {
             youSure.showAndWait().filter(response -> response == youSure.getButtonTypes().get(0)).ifPresent(response -> hide());
             parent.show();
@@ -205,8 +211,11 @@ public class Settings extends Stage {
 
         ToggleGroup group = new ToggleGroup();
         RadioButton easy = new RadioButton("Facile");
+        easy.setFont(Menu.loadFont(Menu.DEFAULT_FONT, Menu.DEFAULT_FONT_SIZE));
         RadioButton medium = new RadioButton("Moyen");
+        medium.setFont(Menu.loadFont(Menu.DEFAULT_FONT, Menu.DEFAULT_FONT_SIZE));
         RadioButton hard = new RadioButton("Difficile");
+        hard.setFont(Menu.loadFont(Menu.DEFAULT_FONT, Menu.DEFAULT_FONT_SIZE));
         easy.setToggleGroup(group);
         medium.setToggleGroup(group);
         hard.setToggleGroup(group);
@@ -277,7 +286,7 @@ public class Settings extends Stage {
             createLabelAndNode("", botHunter, SUBTITLE),
             createLabelAndNode("Nom chasseur", nameHunter, SUBTITLE),
             createNodeWithTitle("Niveau Ordi", createRadioBox(easy, medium, hard)),
-                createNodeWithTitle("Brouillard", fog),
+            createNodeWithTitle("Brouillard", fog),
             createLabelAndNode("Déplacement diagonal", MORE_MOVE, SUBTITLE),
             createNodeWithTitle("Musique", createButtonBox(music)),
             createNodeWithTitle("Volume", volumeChoice),

@@ -1,6 +1,9 @@
 package main.javafx.visual;
 
 import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
 
@@ -16,8 +19,25 @@ import javafx.geometry.Pos;
 import main.javafx.party.PlayTurn;
 
 public class Menu extends Stage {
+    public static final String PATH = "src/main/resources/font/";
+    public static final String DEFAULT_FONT = "little-pixel.TTF";
+    public static final int DEFAULT_FONT_SIZE = 10;
     public static Game game = new Game();
     public PlayTurn pt;
+
+    public static Font loadFont(String name, int size) {
+        try {
+            return Font.loadFont(new FileInputStream(PATH + name), size);
+        }catch(FileNotFoundException e) {
+            System.out.println(e.getMessage()+"\nChargement de la police par défaut");
+            try {
+                return Font.loadFont(new FileInputStream(PATH + DEFAULT_FONT), size);
+            } catch(FileNotFoundException e2) {
+                System.out.println(e2.getMessage()+"\nPolice par défaut introuvable, chargement de la police par défaut de Java");
+            }
+        }
+        return Font.font(null, size);
+    }
 
     public Menu(PlayTurn pt) {
         initialize();
@@ -36,22 +56,27 @@ public class Menu extends Stage {
         content.setAlignment(Pos.CENTER);
 
         Button play = new Button("Partie par défaut");
+        play.setFont(loadFont("testquimarchepas",DEFAULT_FONT_SIZE));
         play.setOnAction(event -> playParty());
 
         Settings set = new Settings(this);
         Button settings = new Button("Partie personnalisée");
+        settings.setFont(loadFont("testquimarchepas",DEFAULT_FONT_SIZE));
         settings.setOnAction(event -> set.showAndWait());
 
         Alert confirm = new Alert(Alert.AlertType.CONFIRMATION, "Voulez-vous vraiment quitter le jeu ?");
         
         Button exit = new Button("Quitter");
+        exit.setFont(loadFont("testquimarchepas",DEFAULT_FONT_SIZE));
         exit.setOnAction(event -> confirm.showAndWait().filter(response -> response == confirm.getButtonTypes().get(0)).ifPresent(response -> System.exit(0)));
         
         Button rules = new Button("Règles du jeu");
+        rules.setFont(loadFont("testquimarchepas",DEFAULT_FONT_SIZE));
         rules.setOnAction(e->new PopUp(readFile("src/main/resources/rules.txt")));
+        rules.setFont(loadFont("testquimarchepas",DEFAULT_FONT_SIZE));
         
         Label title = new Label("Chasse au monstre");
-        title.setFont(new Font(20));
+        title.setFont(loadFont("testquimarchepas",DEFAULT_FONT_SIZE*2));
         
         content.getChildren().addAll(
             title,
