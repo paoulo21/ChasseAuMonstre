@@ -80,7 +80,7 @@ public class PlayTurn extends Application implements Observer{
 
     public void startGame(){
         game = currentSettings;
-        game.initializeBoard();
+        game.resetGame();
         hv = new HunterView(game);
         mv = new MonsterView(game);
         game.attach(hv);
@@ -88,10 +88,6 @@ public class PlayTurn extends Application implements Observer{
         game.attach(this);
         stage = mv;
         isHv = false;
-        game.setGameOver(false);
-        game.setTurn(1);
-        game.setWinMonster(false);
-        Game.setIsTurnHunter(false);
         mv.show();
     }
 
