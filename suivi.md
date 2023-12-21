@@ -141,3 +141,7 @@ Contacts :
 # Illies DOUHAB #
 * Implementation de L'ia du Hunter
 * ajout choix HunterAi
+
+# Paul-Louis GOMIS #
+*Ajout du brouillard pour le monstre
+*Ajout des images a la vue chasseur
