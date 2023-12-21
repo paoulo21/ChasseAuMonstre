@@ -50,9 +50,9 @@ public class Settings extends Stage {
     private static final String OFF = "Désactivé";
     private static final String ON = "Activé";
     public static final CheckBox MORE_MOVE = new CheckBox();
-    private static final int TITLE = 20;
+    private static final int TITLE = 18;
     private static final int SUBTITLE = 13;
-    private static final int DEFAULT_SIZE = 10;
+    private static final int DEFAULT_SIZE = 8;
     private static final int DEFAULT_WALL = 30;
     private static final Label NONE_LABEL = new Label("");
     private int initialVolume = 50;
@@ -69,7 +69,7 @@ public class Settings extends Stage {
     private HBox createButtonBox(Button... buttons) {
         HBox buttonBox = new HBox(DEFAULT_SIZE);
         for (Button button : buttons) {
-            button.setFont(Menu.loadFont("fontnotfound", Menu.DEFAULT_FONT_SIZE));
+            button.setFont(Menu.loadFont("fontnotfound", DEFAULT_SIZE));
         }
         buttonBox.getChildren().addAll(buttons);
         return buttonBox;
@@ -159,7 +159,7 @@ public class Settings extends Stage {
         
 
         Button login = new Button("Se connecter");
-        login.setFont(Menu.loadFont(Menu.DEFAULT_FONT, Menu.DEFAULT_FONT_SIZE));
+        login.setFont(Menu.loadFont(Menu.DEFAULT_FONT, DEFAULT_SIZE));
         login.setOnAction(event -> { 
             notYet.setHeaderText("Dans une prochaine version :)");
             notYet.setTitle("Non fonctionnel");
