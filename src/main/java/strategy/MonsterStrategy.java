@@ -29,7 +29,7 @@ public class MonsterStrategy implements IMonsterStrategy{
 
     public MonsterStrategy(Game g){
         this.g = g;
-        //this.initParcoursEasy();
+        this.initParcoursInter();
     }
 
     public MonsterStrategy(){}
