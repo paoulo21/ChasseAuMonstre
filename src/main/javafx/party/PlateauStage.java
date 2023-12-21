@@ -18,6 +18,7 @@ import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import main.java.*;
+import main.javafx.visual.Menu;
 
 import java.io.File;
 import java.util.TreeMap;
@@ -122,9 +123,11 @@ public class PlateauStage extends Stage implements Observer {
     public void initializePlateau(String name) {
         grid = createGrid(sizeX,sizeY);
         buttonChangeTurn = new Button("Finir son tour");
+        buttonChangeTurn.setFont(Menu.loadFont("fontnotfound",Menu.DEFAULT_FONT_SIZE));
         buttonChangeTurn.setOnAction(event -> game.notifyTurnChange()); // Gestionnaire d'événements pour le bouton
         buttonChangeTurn.setVisible(false); // Le bouton est initialement invisible
         currentTurn = new Label("Tour 1");
+        currentTurn.setFont(Menu.loadFont("fontnotfound",Menu.DEFAULT_FONT_SIZE));
         VBox buttonBox = new VBox(currentTurn,grid, buttonChangeTurn);
         buttonBox.setAlignment(Pos.CENTER);
         // Crée la scène
@@ -293,8 +296,10 @@ public class PlateauStage extends Stage implements Observer {
      * @param col la colonne de la case
      */
     protected void showCase(int row, int col){
+        Label label;
         for (int i = 0; i < grid.getChildren().size(); i++) {
             if ((GridPane.getRowIndex(grid.getChildren().get(i)) == row && GridPane.getColumnIndex(grid.getChildren().get(i)) == col) && grid.getChildren().get(i) instanceof StackPane stackPane) {
+                label = new Label(gameTreeMap.get(new Coordinate(row,col)).toString());
                 ((Text)stackPane.getChildren().get(1)).setText(gameTreeMap.get(new Coordinate(col,row)).toString());
                 if (game.getMonster().isPass(col,row))
                     ((Text)stackPane.getChildren().get(1)).setText("Turn " + game.getMonster().getTurnPassed(new Coordinate(row,col)));

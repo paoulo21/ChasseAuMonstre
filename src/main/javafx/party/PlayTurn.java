@@ -66,7 +66,9 @@ public class PlayTurn extends Application implements Observer{
         modalLayout.setAlignment(Pos.CENTER);
         Scene modalScene = new Scene(modalLayout, 180, 80);
         Label modalLabel = new Label("Tour "+ game.getTurn() +"  Au " + (!isHv ? "chasseur" : "monstre") + " de jouer !");
+        modalLabel.setFont(Menu.loadFont("fontnotfound", Menu.DEFAULT_FONT_SIZE));
         Button okButton = new Button("OK");
+        okButton.setFont(Menu.loadFont("fontnotfound", Menu.DEFAULT_FONT_SIZE));
 
         okButton.setOnAction(event -> {
             modalStage.close();

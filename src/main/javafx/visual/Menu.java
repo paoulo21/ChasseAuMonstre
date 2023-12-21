@@ -23,7 +23,7 @@ public class Menu extends Stage {
     public static final String DEFAULT_FONT = "little-pixel.TTF";
     public static final int DEFAULT_FONT_SIZE = 10;
     public static Game game = new Game();
-    public PlayTurn pt;
+    private PlayTurn pt;
 
     public static Font loadFont(String name, int size) {
         try {
@@ -56,27 +56,27 @@ public class Menu extends Stage {
         content.setAlignment(Pos.CENTER);
 
         Button play = new Button("Partie par défaut");
-        play.setFont(loadFont("testquimarchepas",DEFAULT_FONT_SIZE));
+        play.setFont(loadFont("fontnotfound",DEFAULT_FONT_SIZE));
         play.setOnAction(event -> playParty());
 
         Settings set = new Settings(this);
         Button settings = new Button("Partie personnalisée");
-        settings.setFont(loadFont("testquimarchepas",DEFAULT_FONT_SIZE));
+        settings.setFont(loadFont("fontnotfound",DEFAULT_FONT_SIZE));
         settings.setOnAction(event -> set.showAndWait());
 
         Alert confirm = new Alert(Alert.AlertType.CONFIRMATION, "Voulez-vous vraiment quitter le jeu ?");
         
         Button exit = new Button("Quitter");
-        exit.setFont(loadFont("testquimarchepas",DEFAULT_FONT_SIZE));
+        exit.setFont(loadFont("fontnotfound",DEFAULT_FONT_SIZE));
         exit.setOnAction(event -> confirm.showAndWait().filter(response -> response == confirm.getButtonTypes().get(0)).ifPresent(response -> System.exit(0)));
         
         Button rules = new Button("Règles du jeu");
-        rules.setFont(loadFont("testquimarchepas",DEFAULT_FONT_SIZE));
+        rules.setFont(loadFont("fontnotfound",DEFAULT_FONT_SIZE));
         rules.setOnAction(e->new PopUp(readFile("src/main/resources/rules.txt")));
-        rules.setFont(loadFont("testquimarchepas",DEFAULT_FONT_SIZE));
+        rules.setFont(loadFont("fontnotfound",DEFAULT_FONT_SIZE));
         
         Label title = new Label("Chasse au monstre");
-        title.setFont(loadFont("testquimarchepas",DEFAULT_FONT_SIZE*2));
+        title.setFont(loadFont("fontnotfound",DEFAULT_FONT_SIZE*2));
         
         content.getChildren().addAll(
             title,
@@ -112,7 +112,7 @@ public class Menu extends Stage {
             e.printStackTrace();
         }
         Label label = new Label(content.toString());
-        label.setFont(loadFont("testquimarchepas",DEFAULT_FONT_SIZE));
+        label.setFont(loadFont("fontnotfound",DEFAULT_FONT_SIZE));
         return label;
     }
 
