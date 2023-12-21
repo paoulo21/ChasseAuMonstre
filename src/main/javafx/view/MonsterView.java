@@ -308,7 +308,7 @@ public class MonsterView extends PlateauStage {
 
         for (int i = 0; i < grid.getChildren().size(); i++) {
             if (GridPane.getRowIndex(grid.getChildren().get(i)) == row && GridPane.getColumnIndex(grid.getChildren().get(i)) == col && grid.getChildren().get(i) instanceof StackPane stackPane) {
-                ((Rectangle) stackPane.getChildren().get(0)).setEffect(lighting);;
+                ((Rectangle) stackPane.getChildren().get(0)).setEffect(lighting);
             }
         }
     }

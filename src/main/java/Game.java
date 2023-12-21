@@ -437,6 +437,7 @@ public class Game extends Subject{
 
     public void resetGame(){
         getMonster().resetMonster();
+        getHunter().resetHunter();
         initializeBoard();
         setGameOver(false);
         setTurn(1);
