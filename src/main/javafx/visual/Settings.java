@@ -174,7 +174,7 @@ public class Settings extends Stage {
         percentWall.setShowTickLabels(true);
         percentWall.setShowTickMarks(true);
 
-        percentWall.setOnMouseClicked(e->{
+        percentWall.setOnMouseReleased(e->{
             Game.setProba((int)percentWall.getValue());
             System.out.println(percentWall.getValue());
         });
