@@ -152,5 +152,15 @@ Contacts :
 * Création code IA hunter 
 
 # Paul-Louis GOMIS #
-*Ajout du brouillard pour le monstre
-*Ajout des images a la vue chasseur
+* Ajout du brouillard pour le monstre
+* Ajout des images a la vue chasseur
+
+## Semaine du 18 Décembre ##
+
+# Illies DOUHAB # 
+* Fix probleme IA
+* Correction slider (proportion mur)
+
+# Manel BOUMANSOUR #
+* Fix probleme IA
+* Debut Algorithme IA monster compliqué (A*)
