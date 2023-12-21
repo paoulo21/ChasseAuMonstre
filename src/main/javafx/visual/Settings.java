@@ -104,7 +104,7 @@ public class Settings extends Stage {
         initModality(Modality.WINDOW_MODAL);
         initOwner(parent);
         setTitle("Parametres");
-        setResizable(false);
+        setResizable(true);
 
         GridPane root = new GridPane();
         root.setVgap(10);
