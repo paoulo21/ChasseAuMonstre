@@ -123,9 +123,11 @@ public class Settings extends Stage {
             if (isBotOnMonster) {
                 parent.game.setMonsterAI(true);
                 parent.game.initializeBoard();
+                Game.setExtraMove(true);
                 // parent.game.getMonster().monsterStrategy = new MonsterStrategy(parent.game);
             }if (isBotOnHunter) {
                 parent.game.setHunterAI(true);
+                
                 parent.game.getHunter().setHunterStrategy(new HunterStrategy(parent.game.getSizeX(), parent.game.getSizeY()));
             }
             parent.game.setFog(fog.getValue());
@@ -252,7 +254,9 @@ public class Settings extends Stage {
 
         MORE_MOVE.setOnAction(event -> {
             if (MORE_MOVE.isSelected()) {
-                Game.setExtraMove();
+                Game.setExtraMove(true);
+            }else{
+                Game.setExtraMove(false);
             }
         });
 

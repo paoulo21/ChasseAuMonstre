@@ -184,8 +184,8 @@ public class Game extends Subject{
         return extraMove;
     }
 
-    public static void setExtraMove() {
-        extraMove = !extraMove;
+    public static void setExtraMove(boolean active) {
+        extraMove = active;
     }
 
     public boolean isGameOver() {
