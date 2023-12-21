@@ -435,6 +435,15 @@ public class Game extends Subject{
         notifyObservers();
     }
 
+    public void resetGame(){
+        getMonster().resetMonster();
+        initializeBoard();
+        setGameOver(false);
+        setTurn(1);
+        setWinMonster(false);
+        Game.setIsTurnHunter(false);
+    }
+
     public void hunterShoot(int row,int col){
         hunter.addCoordinate(new Coordinate(row,col));
     }
