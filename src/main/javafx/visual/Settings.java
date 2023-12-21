@@ -46,20 +46,21 @@ public class Settings extends Stage {
     private boolean isWallactive;
     private MediaPlayer mediaPlayer;
     private Slider volumeChoice ;
-    public static final CheckBox MORE_MOVE = new CheckBox("désactivé");
     private static final String PATH_SONG = "src/main/resources/sounds/";
     private static final String PATH_TEXTURE = "src/main/resources/textures/";
     private static final String OFF = "Désactivé";
     private static final String ON = "Activé";
-    private static final String BOT = "Ordinateur";
+    public static final CheckBox MORE_MOVE = new CheckBox();
     private static final int TITLE = 20;
     private static final int SUBTITLE = 13;
     private static final int DEFAULT_SIZE = 10;
     private static final int DEFAULT_WALL = 30;
+    private static final Label NONE_LABEL = new Label("");
     private int initialVolume = 50;
 
-    private HBox createLabelAndNode(String labelText, Node node, int size) {
+    private HBox createLabelAndNode(Label labelText, Node node, int size) {
         Label label = createLabel(labelText, size);
+        labelText.setFont(Menu.loadFont("testmarchepas", size));
 
         HBox container = new HBox(DEFAULT_SIZE);
         container.getChildren().addAll(label, node);
@@ -68,29 +69,33 @@ public class Settings extends Stage {
 
     private HBox createButtonBox(Button... buttons) {
         HBox buttonBox = new HBox(DEFAULT_SIZE);
+        for (Button button : buttons) {
+            button.setFont(Menu.loadFont("testmarchepas", Menu.DEFAULT_FONT_SIZE));
+        }
         buttonBox.getChildren().addAll(buttons);
         return buttonBox;
     }
 
     private HBox createRadioBox(RadioButton... radioButtons) {
         HBox radioBox = new HBox(DEFAULT_SIZE);
+        for (RadioButton radioButton : radioButtons) {
+            radioButton.setFont(Menu.loadFont("testmarchepas", Menu.DEFAULT_FONT_SIZE));
+        }
         radioBox.getChildren().addAll(radioButtons);
         return radioBox;
     }
 
-    private Label createLabel(String text, double fontSize) {
-        Label label = new Label(text);
-        label.setFont(new Font(fontSize));
-        return label;
+    private Label createLabel(Label text, int fontSize) {
+        text.setFont(Menu.loadFont("testmarchepas", fontSize));
+        return text;
     }
 
-    private VBox createNodeWithTitle(String title, Node node) {
-        Label label = new Label(title);
-        label.setFont(new Font(SUBTITLE));
-        label.setPadding(new Insets(DEFAULT_SIZE, 0, 0, 0));
+    private VBox createNodeWithTitle(Label title, Node node) {
+        title.setFont(Menu.loadFont("testmarchepas", Menu.DEFAULT_FONT_SIZE));
+        title.setPadding(new Insets(DEFAULT_SIZE, 0, 0, 0));
 
         VBox container = new VBox();
-        container.getChildren().add(label);
+        container.getChildren().add(title);
         container.getChildren().add(node);
 
         return container;
@@ -151,6 +156,7 @@ public class Settings extends Stage {
         });
 
         Alert notYet = new Alert(Alert.AlertType.INFORMATION, "Fonctionnalité pas encore implémentée.");
+        
 
         Button login = new Button("Se connecter");
         login.setFont(Menu.loadFont(Menu.DEFAULT_FONT, Menu.DEFAULT_FONT_SIZE));
@@ -160,12 +166,12 @@ public class Settings extends Stage {
             notYet.showAndWait(); 
         });
 
-        CheckBox botMonster = new CheckBox(BOT);
+        CheckBox botMonster = new CheckBox();
         botMonster.setOnAction(event -> {
             isBotOnMonster = !isBotOnMonster;
         }
         );
-        CheckBox botHunter = new CheckBox(BOT);
+        CheckBox botHunter = new CheckBox();
         botHunter.setOnAction(event -> {
             isBotOnHunter = !isBotOnHunter;
         });
@@ -191,11 +197,13 @@ public class Settings extends Stage {
             }
         });
 
-        Alert youSure = new Alert(Alert.AlertType.INFORMATION, "Préférences seront sauvegardées jusqu'à fermeture du jeu.");
+        Alert youSure = new Alert(Alert.AlertType.INFORMATION, "Vos préférences seront sauvegardées jusqu'à fermeture du jeu.");
         youSure.initModality(Modality.APPLICATION_MODAL);
-        youSure.setTitle("Retour au menu principal ?");
-        youSure.setHeaderText("Retourner au menu principal");
-        youSure.getButtonTypes().setAll(new ButtonType("Oui"), new ButtonType("Non"));
+        youSure.setTitle("Retour au menu principal");
+        youSure.setHeaderText("Retourner au menu principal ?");
+        ButtonType yes = new ButtonType("Oui");
+        ButtonType no = new ButtonType("Non");
+        youSure.getButtonTypes().setAll(yes, no);
         
         Button cancel = new Button("Annuler");
         cancel.setFont(Menu.loadFont(Menu.DEFAULT_FONT, Menu.DEFAULT_FONT_SIZE));
@@ -246,10 +254,6 @@ public class Settings extends Stage {
 
         MORE_MOVE.setOnAction(event -> {
             if (MORE_MOVE.isSelected()) {
-                MORE_MOVE.setText(ON);
-                Game.setExtraMove();
-            } else {
-                MORE_MOVE.setText(OFF);
                 Game.setExtraMove();
             }
         });
@@ -275,28 +279,59 @@ public class Settings extends Stage {
         HBox buttonBox = createButtonBox(confirm, cancel);
         buttonBox.setSpacing(10);
 
+        Label custom = new Label("Partie personnalisée");
+        custom.setFont(Menu.loadFont("testmarchepas", Menu.DEFAULT_FONT_SIZE));
+        Label connexion = new Label("Connexion");
+        connexion.setFont(Menu.loadFont("testmarchepas", Menu.DEFAULT_FONT_SIZE));
+        Label sizeXLabel = new Label("Longueur plateau");
+        sizeXLabel.setFont(Menu.loadFont("testmarchepas", Menu.DEFAULT_FONT_SIZE));
+        Label sizeYLabel = new Label("Hauteur plateau");
+        sizeYLabel.setFont(Menu.loadFont("testmarchepas", Menu.DEFAULT_FONT_SIZE));
+        Label percentWallLabel = new Label("Pourcentage murs");
+        percentWallLabel.setFont(Menu.loadFont("testmarchepas", Menu.DEFAULT_FONT_SIZE));
+        Label nameMonsterLabel = new Label("Nom monstre");
+        nameMonsterLabel.setFont(Menu.loadFont("testmarchepas", Menu.DEFAULT_FONT_SIZE));
+        Label nameHunterLabel = new Label("Nom chasseur");
+        nameHunterLabel.setFont(Menu.loadFont("testmarchepas", Menu.DEFAULT_FONT_SIZE));
+        Label lvlBotLabel = new Label("Niveau Ordi");
+        lvlBotLabel.setFont(Menu.loadFont("testmarchepas", Menu.DEFAULT_FONT_SIZE));
+        Label fogLabel = new Label("Brouillard");
+        fogLabel.setFont(Menu.loadFont("testmarchepas", Menu.DEFAULT_FONT_SIZE));
+        Label moreMoveLabel = new Label("Déplacement diagonal");
+        moreMoveLabel.setFont(Menu.loadFont("testmarchepas", Menu.DEFAULT_FONT_SIZE));
+        Label musicLabel = new Label("Musique");
+        musicLabel.setFont(Menu.loadFont("testmarchepas", Menu.DEFAULT_FONT_SIZE));
+        Label volumeLabel = new Label("Volume");
+        volumeLabel.setFont(Menu.loadFont("testmarchepas", Menu.DEFAULT_FONT_SIZE));
+        Label modeLabel = new Label("Mode de jeu");
+        modeLabel.setFont(Menu.loadFont("testmarchepas", Menu.DEFAULT_FONT_SIZE));
+        Label monsterBotLabel = new Label("Ordinateur");
+        monsterBotLabel.setFont(Menu.loadFont("testmarchepas", Menu.DEFAULT_FONT_SIZE));
+        Label hunterBotLabel = new Label("Ordinateur");
+        hunterBotLabel.setFont(Menu.loadFont("testmarchepas", Menu.DEFAULT_FONT_SIZE));
+
         content.getChildren().addAll(
-            createLabelAndNode("Partie personnalisée", buttonBox, TITLE),
-            createNodeWithTitle("Connexion", login),
-            createLabelAndNode("Longueur plateau", sizeTabX, SUBTITLE),
-            createLabelAndNode("Hauteur plateau", sizeTabY, SUBTITLE),
-            createLabelAndNode("Pourcentage murs", percentWall, SUBTITLE),
-            createLabelAndNode("", botMonster, SUBTITLE),
-            createLabelAndNode("Nom monstre", nameMonster, SUBTITLE),
-            createLabelAndNode("", botHunter, SUBTITLE),
-            createLabelAndNode("Nom chasseur", nameHunter, SUBTITLE),
-            createNodeWithTitle("Niveau Ordi", createRadioBox(easy, medium, hard)),
-            createNodeWithTitle("Brouillard", fog),
-            createLabelAndNode("Déplacement diagonal", MORE_MOVE, SUBTITLE),
-            createNodeWithTitle("Musique", createButtonBox(music)),
-            createNodeWithTitle("Volume", volumeChoice),
-            createNodeWithTitle("Mode de jeu", listView),
-            createNodeWithTitle("", buttonBox)
+            createLabelAndNode(custom, buttonBox, TITLE),
+            createNodeWithTitle(connexion, login),
+            createLabelAndNode(sizeXLabel, sizeTabX, DEFAULT_SIZE),
+            createLabelAndNode(sizeYLabel, sizeTabY, DEFAULT_SIZE),
+            createLabelAndNode(percentWallLabel, percentWall, DEFAULT_SIZE),
+            createLabelAndNode(monsterBotLabel, botMonster, DEFAULT_SIZE),
+            createLabelAndNode(nameMonsterLabel, nameMonster, DEFAULT_SIZE),
+            createLabelAndNode(hunterBotLabel, botHunter, DEFAULT_SIZE),
+            createLabelAndNode(nameHunterLabel, nameHunter, DEFAULT_SIZE),
+            createNodeWithTitle(lvlBotLabel, createRadioBox(easy, medium, hard)),
+            createNodeWithTitle(fogLabel, fog),
+            createLabelAndNode(moreMoveLabel, MORE_MOVE, DEFAULT_SIZE),
+            createNodeWithTitle(musicLabel, createButtonBox(music)),
+            createNodeWithTitle(volumeLabel, volumeChoice),
+            createNodeWithTitle(modeLabel, listView),
+            createNodeWithTitle(NONE_LABEL, buttonBox)
         );
 
         root.add(content, 0, 0);
 
-        Scene scene = new Scene(root, 300, 800);
+        Scene scene = new Scene(root, 350, 950);
         setScene(scene);
     }
 

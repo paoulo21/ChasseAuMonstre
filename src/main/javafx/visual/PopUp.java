@@ -34,6 +34,30 @@ public class PopUp {
         popupStage.showAndWait();
     }
 
+    public PopUp(Label label){
+        Stage popupStage = new Stage();
+        popupStage.initModality(Modality.APPLICATION_MODAL);
+        popupStage.setTitle("Règles du jeu");
+        VBox popupVBox = new VBox(10);
+        popupStage.setResizable(false);
+        popupStage.setWidth(600);
+        popupStage.setHeight(500);
+
+        Label textArea = label;
+        textArea.setWrapText(true);
+
+        closeButton = new Button("Fermer");
+        closeButton.setFont(Menu.loadFont("testquimarchepas", Menu.DEFAULT_FONT_SIZE));
+        closeButton.setOnAction(e -> popupStage.close());
+        popupVBox.setSpacing(20);
+        popupVBox.setAlignment(Pos.CENTER);
+        popupVBox.getChildren().addAll(textArea, closeButton);
+
+        Scene popupScene = new Scene(popupVBox, 300, 200);
+        popupStage.setScene(popupScene);
+        popupStage.showAndWait();
+    }
+
     public Button getButton(){
         return this.closeButton;
     }

@@ -100,17 +100,20 @@ public class Menu extends Stage {
      * @param filePath chemin vers le fichier texte
      * @return le contenu du fichier
      */
-    private String readFile(String filePath) {
+    private Label readFile(String filePath) {
         StringBuilder content = new StringBuilder();
         try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
             String line;
             while ((line = reader.readLine()) != null) {
                 content.append(line).append("\n");
             }
+
         } catch (IOException e) {
             e.printStackTrace();
         }
-        return content.toString();
+        Label label = new Label(content.toString());
+        label.setFont(loadFont("testquimarchepas",DEFAULT_FONT_SIZE));
+        return label;
     }
 
     public static Game getGame() {

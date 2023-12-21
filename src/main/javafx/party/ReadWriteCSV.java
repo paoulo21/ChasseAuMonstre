@@ -17,7 +17,6 @@ public class ReadWriteCSV {
     }
 
     /**
-     * @param fileName
      * @return La liste des joueurs importés
      */
     public static List<Player> importCSV() {
@@ -31,6 +30,7 @@ public class ReadWriteCSV {
                 String name ="";
                 int sizeX = 10;
                 int sizeY = 10;
+                int purcentWall = 0;
                 boolean moreMoves = false;
                 boolean musicActivated = false;
                 double volume = 0.5;
@@ -45,6 +45,8 @@ public class ReadWriteCSV {
                         sizeX = Integer.parseInt(fieldScanner.next());
                     } else if (header[i].equals("SIZEY")) {
                         sizeY = Integer.parseInt(fieldScanner.next());
+                    } else if (header[i].equals("PURCENTWALL")) {
+                        purcentWall = Integer.parseInt(fieldScanner.next());
                     } else if (header[i].equals("MOREMOVES")) {
                         moreMoves = Boolean.parseBoolean(fieldScanner.next());
                     }else if (header[i].equals("MUSIC")) {

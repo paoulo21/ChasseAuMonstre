@@ -111,21 +111,21 @@ public class PlayTurn extends Application implements Observer{
     }
 
     private void openConfirmationModal() {
-        Alert confirmation = new Alert(Alert.AlertType.CONFIRMATION);
-        confirmation.setTitle("Confirmation");
-        confirmation.setHeaderText("Voulez-vous relancer avec les mêmes paramètres ?");
-        confirmation.setContentText("Choisissez votre option.");
+        Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
+        confirm.setTitle("Confirmation");
+        confirm.setHeaderText("Voulez-vous relancer avec les mêmes paramètres ?");
+        confirm.setContentText("Choisissez votre option.");
 
-        ButtonType relancerButton = new ButtonType("Relancer");
+        ButtonType restartGame = new ButtonType("Relancer");
         ButtonType menuButton = new ButtonType("Menu");
-        confirmation.getButtonTypes().setAll(relancerButton, menuButton);
+        confirm.getButtonTypes().setAll(restartGame, menuButton);
         game.detach(hv);
         game.detach(mv);
         Menu.setGame(new Game());
-        Optional<ButtonType> result = confirmation.showAndWait();
+        Optional<ButtonType> result = confirm.showAndWait();
         hv.close();
         mv.close();
-        if (result.isPresent() && result.get() == relancerButton) {
+        if (result.isPresent() && result.get() == restartGame) {
             startGame();
         } else {
             openMenu();
