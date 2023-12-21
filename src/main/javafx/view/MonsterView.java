@@ -5,7 +5,11 @@ import java.util.List;
 import java.util.Objects;
 
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
+import javafx.scene.effect.Lighting;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
+import javafx.scene.shape.Rectangle;
 import main.java.*;
 import main.java.strategy.MonsterStrategy;
 import main.javafx.party.PlateauStage;
@@ -51,6 +55,8 @@ public class MonsterView extends PlateauStage {
 
     private List<Coordinate> visible = new ArrayList<>();
 
+    private Lighting lighting = new Lighting();
+
     /**
      * Constructeur avec un parametre Game
      * @param game le jeu
@@ -82,10 +88,14 @@ public class MonsterView extends PlateauStage {
             if (super.game.isMonsterAI()) {
                 moveAi();
             }
-            
+            if (super.game.getHunter().getLastShoot() != null) {
+                Coordinate coo = super.game.getHunter().getLastShoot();
+                getLastShoot(coo.getRow(),coo.getCol());
+            }
         });
- 
     }
+
+    
 
     /**
      * Constructeur avec deux parametres qui sont les Coordonnées
@@ -291,6 +301,15 @@ public class MonsterView extends PlateauStage {
         if (game.getFog()>0) {
             seeNewCells(game.getFog());
             displayFog();
+        }
+    }
+
+    public void getLastShoot(int row, int col){
+
+        for (int i = 0; i < grid.getChildren().size(); i++) {
+            if (GridPane.getRowIndex(grid.getChildren().get(i)) == row && GridPane.getColumnIndex(grid.getChildren().get(i)) == col && grid.getChildren().get(i) instanceof StackPane stackPane) {
+                ((Rectangle) stackPane.getChildren().get(0)).setEffect(lighting);;
+            }
         }
     }
 }

@@ -31,6 +31,7 @@ import main.java.Game;
 import main.java.actors.Hunter;
 import main.java.actors.Monster;
 import main.java.strategy.HunterStrategy;
+import main.java.strategy.MonsterStrategy;
 import main.javafx.party.PlateauStage;
 
 public class Settings extends Stage {
@@ -124,8 +125,7 @@ public class Settings extends Stage {
             if (isBotOnMonster) {
                 parent.game.setMonsterAI(true);
                 parent.game.initializeBoard();
-                parent.game.getMonster().getMonsterStrategy().g = parent.game;
-                parent.game.getMonster().getMonsterStrategy().initParcoursInter();
+                // parent.game.getMonster().monsterStrategy = new MonsterStrategy(parent.game);
             }if (isBotOnHunter) {
                 parent.game.setHunterAI(true);
                 parent.game.getHunter().setHunterStrategy(new HunterStrategy(parent.game.getSizeX(), parent.game.getSizeY()));
@@ -175,12 +175,12 @@ public class Settings extends Stage {
         botHunter.setOnAction(event -> {
             isBotOnHunter = !isBotOnHunter;
         });
-        percentWall = new Slider(0, 70,0);
+        percentWall = new Slider(0, 50,0);
 
         percentWall.setShowTickLabels(true);
         percentWall.setShowTickMarks(true);
 
-        percentWall.setOnMouseClicked(e->{
+        percentWall.setOnMouseReleased(e->{
             Game.setProba((int)percentWall.getValue());
             System.out.println(percentWall.getValue());
         });

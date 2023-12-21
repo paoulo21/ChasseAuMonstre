@@ -29,7 +29,7 @@ public class MonsterStrategy implements IMonsterStrategy{
 
     public MonsterStrategy(Game g){
         this.g = g;
-        //this.initParcoursEasy();
+        this.initParcoursInter();
     }
 
     public MonsterStrategy(){}
@@ -138,9 +138,10 @@ public class MonsterStrategy implements IMonsterStrategy{
      * @return la coordonée du prochain déplacement du monstre
      */
     public Coordinate play() {
-        /*Coordinate c = this.parcours.get(1);
-        this.parcours.remove(c);*/
-        return initParcoursEasy() ;
+        Coordinate c = this.parcours.get(1);
+        this.parcours.remove(c);
+        return c;
+        //return initParcoursEasy() ;
     }
 
     /**

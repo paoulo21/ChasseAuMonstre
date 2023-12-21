@@ -131,6 +131,10 @@ Contacts :
 * implementation generation de terrain
 * otpimisation code generation therrain + correction de bug
 
+# Manel BOUMANSOUR #
+* Amélioration méthode initializeBoard
+* Amélioration de l'IA du monstre
+
 ## Semaine du 11 Décembre ##
 
 # Hocine CHEBOUT #
@@ -142,6 +146,21 @@ Contacts :
 * Implementation de L'ia du Hunter
 * ajout choix HunterAi
 
+# Manel BOUMANSOUR #
+* Amélioration IA monster Intermédiaire 
+* Création code IA monster simple 
+* Création code IA hunter 
+
 # Paul-Louis GOMIS #
-*Ajout du brouillard pour le monstre
-*Ajout des images a la vue chasseur
+* Ajout du brouillard pour le monstre
+* Ajout des images a la vue chasseur
+
+## Semaine du 18 Décembre ##
+
+# Illies DOUHAB # 
+* Fix probleme IA
+* Correction slider (proportion mur)
+
+# Manel BOUMANSOUR #
+* Fix probleme IA
+* Debut Algorithme IA monster compliqué (A*)

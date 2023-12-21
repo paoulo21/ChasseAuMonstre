@@ -133,4 +133,14 @@ public class Hunter extends Player {
     public String toString(){
         return super.toString() + " the " + this.getClass().getSimpleName();
     }
+
+    /**
+     * @return La dernier coordonée tirée par le chasseur, si elle existe, sinon null
+     */
+    public Coordinate getLastShoot(){
+        if(getNbCoordinate() == 0){
+            return null;
+        }
+        return this.bullet.get(this.bullet.size() - 1);
+    }
 }
