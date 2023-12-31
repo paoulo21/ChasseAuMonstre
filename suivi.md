@@ -12,10 +12,10 @@ Contacts :
 
 # Hocine CHEBOUT #
 * Création du fichier suivi.md
-* Ajout des condtions de victoire
-* Ajout et modification de la javadoc
+* Implémentaion des condtions de victoire
+* Implémentaion et modification de la javadoc
 * Mise a jour du Readme.md
-* Ajout de test
+* Implémentaion de test
 * Résolution du probleme "code en franglais"
 * Optimization du code
 * Re-écrécriture du rapport d'analyse pour envoi
@@ -27,7 +27,7 @@ Contacts :
 * Optimisation de la vue du monstre 
 * Separation de la vue et model (mouvement du monstre)
 * Selection des images
-* Ajout fontion pour implementer les images dans le plateau
+* Implémentaion fontion pour implementer les images dans le plateau
 
 # Manel BOUMANSOUR #
 * Optimisation de la classe Game
@@ -36,46 +36,46 @@ Contacts :
 
 # Paul-Louis GOMIS #
 * Passage des vues de simultanée a alternée
-* Ajout du menu avant la partie
+* Implémentaion du menu avant la partie
 
 ## Semaine du 13 Novembre ##
 
 # Hocine CHEBOUT #
-* Ajout de parametre supplémentaire dans les menus du jeu
+* Implémentaion de parametre supplémentaire dans les menus du jeu
 * "Listing" des exceptions, erreurs et autres problemes de conceptions / implementaions 
 * Javadoc
 * Gestion des conflits git
 * Reorganisation du projet
 * Refactorisation du code
-* Ajout de différent pack de textures
+* Implémentaion de différent pack de textures
 * Recherche sur la lecture de média (mp3, mp4, etc...) et tentative d'impléméntation
-* Ajout de tests
-* Ajout des explications des régles du jeu
+* Implémentaion de tests
+* Implémentaion des explications des régles du jeu
 
 # Illies DOUHAB #
 * Creation de la class Sound
 * Implementation des TexturePack
 * Amelioration et Optimisation de la class Settings
 * Refactoring de code
-* Ajout son des actions monstre et chasseur
-* Ajout de Javadoc
+* Implémentaion du son des actions monstre et chasseur
+* Implémentaion de Javadoc
 * Correction de bug
 
 # Manel BOUMANSOUR #
-* Ajout méthode dans Game
-* Ajout javadoc dans Game
-* Ajout javadoc dans MonsterStrategy
+* Implémentaion de méthodes dans Game
+* Implémentaion javadoc dans Game
+* Implémentaion javadoc dans MonsterStrategy
 * Début d'Implementation de l'IA du monstre
 
 # Paul-Louis GOMIS #
-* Ajout tour de la partie
-* Ajout victoire du chasseur
-* Ajout de partie avec parametre personalisé dans le menu
+* Implémentaion tour de la partie
+* Implémentaion victoire du chasseur
+* Implémentaion de partie avec parametre personalisé dans le menu
 
 ## Semaine du 20 Novembre ##
 
 # Hocine CHEBOUT #
-* Ajout de pack de texture
+* Implémentaion de pack de texture
 * Refactorisation du code
 * Reorganisation du projet
 * Début de l'implémentation de la gestion de connexion / sauvegarde
@@ -96,15 +96,15 @@ Contacts :
 ## Semaine du 27 Novembre ##
 
 # Hocine CHEBOUT #
-* Ajout du parametre de taux d'apparation des murs
-* Ajout de la possibilité d'activer / désactiver les déplacement en diagonal
+* Implémentaion du parametre de taux d'apparation des murs
+* Implémentaion de la possibilité d'activer / désactiver les déplacement en diagonal
 * Refactorisation du code
-* Ajout de tests
+* Implémentaion de tests
 
 # Paul-Louis GOMIS #
 * Reglage de victoire en debut de partie
-* Ajout de bloquer la partie quand elle est terminé
-* Ajout de pouvoir jouer plusieurs parties d'affilés
+* Implémentaion de méthode pour bloquer la partie quand elle est terminé
+* Implémentaion de méthode pour pouvoir jouer plusieurs parties d'affilés
 
 # Illies DOUHAB #
 * Recherche d'ajout  
@@ -112,16 +112,16 @@ Contacts :
 * Essaie d'adaptation du code de la generation du terrain 
 
 # Manel BOUMANSOUR #
-* Ajout img victoire Hunter
+* Implémentaion img victoire Hunter
 * Finalisation de l'IA
-* Ajout de javadoc
-* Modification de la classe Game (un peu d'opti et ajout méthode)
+* Implémentaion de javadoc
+* Modification de la classe Game (un peu d'opti et implémentaion méthodes)
 
 ## Semaine du 4 Décembre ##
 
 # Hocine CHEBOUT #
-* Ajout des parametres d'activation des IAs et de leur niveau de difficulté
-* Ajout d'exceptions
+* Implémentaion des parametres d'activation des IAs et de leur niveau de difficulté
+* Implémentaion d'exceptions
 * Correction du probleme de lancement du jeu liée a la configuration des fichier `launch.json` & `settings.json`
 * Refactorisation du code
 * Recherche lié a la sauvegarde de parametre du joueru et de partie en cours
@@ -144,7 +144,7 @@ Contacts :
 
 # Illies DOUHAB #
 * Implementation de L'ia du Hunter
-* ajout choix HunterAi
+* Implémentaion choix HunterAi
 
 # Manel BOUMANSOUR #
 * Amélioration IA monster Intermédiaire 
@@ -152,10 +152,15 @@ Contacts :
 * Création code IA hunter 
 
 # Paul-Louis GOMIS #
-* Ajout du brouillard pour le monstre
-* Ajout des images a la vue chasseur
+* Implémentaion du brouillard pour le monstre
+* Implémentaion des images a la vue chasseur
 
 ## Semaine du 18 Décembre ##
+
+# Hocine CHEBOUT #
+* Implementation de la font du jeu
+* Début de fixation sur le pb de la taille de la fenetre des parametres
+* Refactorisation du code
 
 # Illies DOUHAB # 
 * Fix probleme IA
@@ -164,3 +169,11 @@ Contacts :
 # Manel BOUMANSOUR #
 * Fix probleme IA
 * Debut Algorithme IA monster compliqué (A*)
+
+## Semaine du 25 Décembre ##
+
+# Hocine CHEBOUT #
+* Début d'implémentaion de la connexion
+* Implémentaion de l'activation/désactivation du paramétrage du pourcentage de murs
+* Implémentaion des crédits du jeu
+* Refactorisation du code

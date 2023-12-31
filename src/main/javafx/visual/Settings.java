@@ -31,6 +31,7 @@ import main.java.actors.Hunter;
 import main.java.actors.Monster;
 import main.java.strategy.HunterStrategy;
 import main.javafx.party.PlateauStage;
+import main.javafx.party.ReadWriteCSV;
 
 public class Settings extends Stage {
 
@@ -42,7 +43,7 @@ public class Settings extends Stage {
     private boolean isMusicOn;
     private boolean isBotOnMonster;
     private boolean isBotOnHunter;
-    private boolean isWallactive;
+    private boolean isWallactive = false;
     private MediaPlayer mediaPlayer;
     private Slider volumeChoice ;
     private static final String PATH_SONG = "src/main/resources/sounds/";
@@ -53,13 +54,13 @@ public class Settings extends Stage {
     private static final int TITLE = 18;
     private static final int SUBTITLE = 13;
     private static final int DEFAULT_SIZE = 8;
-    private static final int DEFAULT_WALL = 30;
+    private static final int DEFAULT_WALL = 25;
     private static final Label NONE_LABEL = new Label("");
     private int initialVolume = 50;
 
     private HBox createLabelAndNode(Label labelText, Node node, int size) {
         Label label = createLabel(labelText, size);
-        labelText.setFont(Menu.loadFont("fontnotfound", size));
+        labelText.setFont(Menu.loadFont("invalidfont.ttf", size));
 
         HBox container = new HBox(DEFAULT_SIZE);
         container.getChildren().addAll(label, node);
@@ -69,7 +70,7 @@ public class Settings extends Stage {
     private HBox createButtonBox(Button... buttons) {
         HBox buttonBox = new HBox(DEFAULT_SIZE);
         for (Button button : buttons) {
-            button.setFont(Menu.loadFont("fontnotfound", DEFAULT_SIZE));
+            button.setFont(Menu.loadFont("invalidfont.ttf", DEFAULT_SIZE));
         }
         buttonBox.getChildren().addAll(buttons);
         return buttonBox;
@@ -78,19 +79,19 @@ public class Settings extends Stage {
     private HBox createRadioBox(RadioButton... radioButtons) {
         HBox radioBox = new HBox(DEFAULT_SIZE);
         for (RadioButton radioButton : radioButtons) {
-            radioButton.setFont(Menu.loadFont("fontnotfound", Menu.DEFAULT_FONT_SIZE));
+            radioButton.setFont(Menu.loadFont("invalidfont.ttf", Menu.DEFAULT_FONT_SIZE));
         }
         radioBox.getChildren().addAll(radioButtons);
         return radioBox;
     }
 
     private Label createLabel(Label text, int fontSize) {
-        text.setFont(Menu.loadFont("fontnotfound", fontSize));
+        text.setFont(Menu.loadFont("invalidfont.ttf", fontSize));
         return text;
     }
 
     private VBox createNodeWithTitle(Label title, Node node) {
-        title.setFont(Menu.loadFont("fontnotfound", Menu.DEFAULT_FONT_SIZE));
+        title.setFont(Menu.loadFont("invalidfont.ttf", Menu.DEFAULT_FONT_SIZE));
         title.setPadding(new Insets(DEFAULT_SIZE, 0, 0, 0));
 
         VBox container = new VBox();
@@ -161,9 +162,13 @@ public class Settings extends Stage {
         Button login = new Button("Se connecter");
         login.setFont(Menu.loadFont(Menu.DEFAULT_FONT, DEFAULT_SIZE));
         login.setOnAction(event -> { 
-            notYet.setHeaderText("Dans une prochaine version :)");
-            notYet.setTitle("Non fonctionnel");
-            notYet.showAndWait(); 
+            notYet.setHeaderText("Veuillez entrer votre nom d'utilisateur :");
+            notYet.setTitle("Connexion");
+            String nameAccount =ReadWriteCSV.importCSV().get(0).getName();
+            TextField username = new TextField();
+            notYet.getDialogPane().setContent(username);
+            String getUserName = username.getText();
+
         });
 
         CheckBox botMonster = new CheckBox();
@@ -175,11 +180,10 @@ public class Settings extends Stage {
         botHunter.setOnAction(event -> {
             isBotOnHunter = !isBotOnHunter;
         });
-        percentWall = new Slider(0, 50,0);
 
+        percentWall = new Slider(0, 50,0);
         percentWall.setShowTickLabels(true);
         percentWall.setShowTickMarks(true);
-
         percentWall.setOnMouseReleased(e->{
             Game.setProba((int)percentWall.getValue());
             System.out.println(percentWall.getValue());
@@ -189,11 +193,12 @@ public class Settings extends Stage {
             if (isWallactive) {
                 wallActive.setText(ON);
                 percentWall.setDisable(false);
+                isWallactive = !isWallactive;
                 
             } else {
                 wallActive.setText(OFF);
-                percentWall.setMajorTickUnit(DEFAULT_WALL);
                 percentWall.setDisable(true);
+                isWallactive = !isWallactive;
             }
         });
 
@@ -282,41 +287,44 @@ public class Settings extends Stage {
         buttonBox.setSpacing(10);
 
         Label custom = new Label("Partie personnalisée");
-        custom.setFont(Menu.loadFont("fontnotfound", Menu.DEFAULT_FONT_SIZE));
+        custom.setFont(Menu.loadFont("invalidfont.ttf", Menu.DEFAULT_FONT_SIZE));
         Label connexion = new Label("Connexion");
-        connexion.setFont(Menu.loadFont("fontnotfound", Menu.DEFAULT_FONT_SIZE));
+        connexion.setFont(Menu.loadFont("invalidfont.ttf", Menu.DEFAULT_FONT_SIZE));
         Label sizeXLabel = new Label("Longueur plateau");
-        sizeXLabel.setFont(Menu.loadFont("fontnotfound", Menu.DEFAULT_FONT_SIZE));
+        sizeXLabel.setFont(Menu.loadFont("invalidfont.ttf", Menu.DEFAULT_FONT_SIZE));
         Label sizeYLabel = new Label("Hauteur plateau");
-        sizeYLabel.setFont(Menu.loadFont("fontnotfound", Menu.DEFAULT_FONT_SIZE));
+        sizeYLabel.setFont(Menu.loadFont("invalidfont.ttf", Menu.DEFAULT_FONT_SIZE));
         Label percentWallLabel = new Label("Pourcentage murs");
-        percentWallLabel.setFont(Menu.loadFont("fontnotfound", Menu.DEFAULT_FONT_SIZE));
+        percentWallLabel.setFont(Menu.loadFont("invalidfont.ttf", Menu.DEFAULT_FONT_SIZE));
         Label nameMonsterLabel = new Label("Nom monstre");
-        nameMonsterLabel.setFont(Menu.loadFont("fontnotfound", Menu.DEFAULT_FONT_SIZE));
+        nameMonsterLabel.setFont(Menu.loadFont("invalidfont.ttf", Menu.DEFAULT_FONT_SIZE));
         Label nameHunterLabel = new Label("Nom chasseur");
-        nameHunterLabel.setFont(Menu.loadFont("fontnotfound", Menu.DEFAULT_FONT_SIZE));
+        nameHunterLabel.setFont(Menu.loadFont("invalidfont.ttf", Menu.DEFAULT_FONT_SIZE));
         Label lvlBotLabel = new Label("Niveau Ordi");
-        lvlBotLabel.setFont(Menu.loadFont("fontnotfound", Menu.DEFAULT_FONT_SIZE));
+        lvlBotLabel.setFont(Menu.loadFont("invalidfont.ttf", Menu.DEFAULT_FONT_SIZE));
         Label fogLabel = new Label("Brouillard");
-        fogLabel.setFont(Menu.loadFont("fontnotfound", Menu.DEFAULT_FONT_SIZE));
+        fogLabel.setFont(Menu.loadFont("invalidfont.ttf", Menu.DEFAULT_FONT_SIZE));
         Label moreMoveLabel = new Label("Déplacement diagonal");
-        moreMoveLabel.setFont(Menu.loadFont("fontnotfound", Menu.DEFAULT_FONT_SIZE));
+        moreMoveLabel.setFont(Menu.loadFont("invalidfont.ttf", Menu.DEFAULT_FONT_SIZE));
         Label musicLabel = new Label("Musique");
-        musicLabel.setFont(Menu.loadFont("fontnotfound", Menu.DEFAULT_FONT_SIZE));
+        musicLabel.setFont(Menu.loadFont("invalidfont.ttf", Menu.DEFAULT_FONT_SIZE));
         Label volumeLabel = new Label("Volume");
-        volumeLabel.setFont(Menu.loadFont("fontnotfound", Menu.DEFAULT_FONT_SIZE));
+        volumeLabel.setFont(Menu.loadFont("invalidfont.ttf", Menu.DEFAULT_FONT_SIZE));
         Label modeLabel = new Label("Mode de jeu");
-        modeLabel.setFont(Menu.loadFont("fontnotfound", Menu.DEFAULT_FONT_SIZE));
+        modeLabel.setFont(Menu.loadFont("invalidfont.ttf", Menu.DEFAULT_FONT_SIZE));
         Label monsterBotLabel = new Label("Ordinateur");
-        monsterBotLabel.setFont(Menu.loadFont("fontnotfound", Menu.DEFAULT_FONT_SIZE));
+        monsterBotLabel.setFont(Menu.loadFont("invalidfont.ttf", Menu.DEFAULT_FONT_SIZE));
         Label hunterBotLabel = new Label("Ordinateur");
-        hunterBotLabel.setFont(Menu.loadFont("fontnotfound", Menu.DEFAULT_FONT_SIZE));
+        hunterBotLabel.setFont(Menu.loadFont("invalidfont.ttf", Menu.DEFAULT_FONT_SIZE));
+        Label wallActiveLabel = new Label("Murs");
+        wallActiveLabel.setFont(Menu.loadFont("invalidfont.ttf", Menu.DEFAULT_FONT_SIZE));
 
         content.getChildren().addAll(
             createLabelAndNode(custom, buttonBox, TITLE),
             createNodeWithTitle(connexion, login),
             createLabelAndNode(sizeXLabel, sizeTabX, DEFAULT_SIZE),
             createLabelAndNode(sizeYLabel, sizeTabY, DEFAULT_SIZE),
+            createLabelAndNode(wallActiveLabel, wallActive, DEFAULT_SIZE),
             createLabelAndNode(percentWallLabel, percentWall, DEFAULT_SIZE),
             createLabelAndNode(monsterBotLabel, botMonster, DEFAULT_SIZE),
             createLabelAndNode(nameMonsterLabel, nameMonster, DEFAULT_SIZE),

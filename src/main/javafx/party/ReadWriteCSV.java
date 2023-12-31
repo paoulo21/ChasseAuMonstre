@@ -11,7 +11,7 @@ import java.util.Scanner;
 import main.java.actors.Player;
 
 public class ReadWriteCSV {
-    private static final String PATH = "ressources/login/Account.csv";
+    private static final String PATH = "src/main/resources/login/Account.csv";
 
     private ReadWriteCSV() {
     }
@@ -32,6 +32,10 @@ public class ReadWriteCSV {
                 int sizeY = 10;
                 int purcentWall = 0;
                 boolean moreMoves = false;
+                boolean monsterBot = false;
+                boolean hunterBot = false;
+                String level = "hard";
+                int fog = 0;
                 boolean musicActivated = false;
                 double volume = 0.5;
                 String mode = "Default";
@@ -47,8 +51,16 @@ public class ReadWriteCSV {
                         sizeY = Integer.parseInt(fieldScanner.next());
                     } else if (header[i].equals("PURCENTWALL")) {
                         purcentWall = Integer.parseInt(fieldScanner.next());
-                    } else if (header[i].equals("MOREMOVES")) {
+                    } else if (header[i].equals("MOREMOVE")) {
                         moreMoves = Boolean.parseBoolean(fieldScanner.next());
+                    }else if(header[i].equals("MONSTERBOT")){
+                        monsterBot = Boolean.parseBoolean(fieldScanner.next());
+                    }else if(header[i].equals("HUNTERBOT")){
+                        hunterBot = Boolean.parseBoolean(fieldScanner.next());
+                    }else if (header[i].equals("LEVEL")) {
+                        level = fieldScanner.next();
+                    } else if (header[i].equals("FOG")) {
+                        fog = Integer.parseInt(fieldScanner.next());
                     }else if (header[i].equals("MUSIC")) {
                         musicActivated = Boolean.parseBoolean(fieldScanner.next());
                     } else if (header[i].equals("VOLUME")) {
@@ -76,7 +88,7 @@ public class ReadWriteCSV {
     public static void exportCSV(String fileName) {
         // Ajoutez le code d'exportation en fonction de votre logique d'affectation
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(PATH))) {
-            bw.write("NAME;SIZEX;SIZEY;MOREMOVE;MUSIC;VOLUME;MODE");
+            bw.write("NAME;SIZEX;SIZEY;PURCENTWALL;MOREMOVE;MONSTERBOT;HUNTERBOT;LEVEL;FOG;MUSIC;VOLUME;MODE");
             bw.newLine();
         } catch (Exception e) {
             System.err.println(e);

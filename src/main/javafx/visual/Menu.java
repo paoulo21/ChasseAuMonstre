@@ -1,12 +1,12 @@
 package main.javafx.visual;
 
 import java.io.BufferedReader;
-import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
 
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
@@ -15,7 +15,6 @@ import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import main.java.Game;
-import javafx.geometry.Pos;
 import main.javafx.party.PlayTurn;
 
 public class Menu extends Stage {
@@ -29,11 +28,11 @@ public class Menu extends Stage {
         try {
             return Font.loadFont(new FileInputStream(PATH + name), size);
         }catch(FileNotFoundException e) {
-            System.out.println(e.getMessage()+"\nChargement de la police par défaut");
+            System.out.println(e.getMessage() +": La police " + name + " est introuvable." + "\nChargement de la police par défaut : " + DEFAULT_FONT + "");
             try {
                 return Font.loadFont(new FileInputStream(PATH + DEFAULT_FONT), size);
             } catch(FileNotFoundException e2) {
-                System.out.println(e2.getMessage()+"\nPolice par défaut introuvable, chargement de la police par défaut de Java");
+                System.out.println(e2.getMessage()+"\nPolice par défaut" + DEFAULT_FONT + "introuvable." + "\nChargement de la police par défaut de Java");
             }
         }
         return Font.font(null, size);
@@ -52,37 +51,43 @@ public class Menu extends Stage {
         setResizable(false);
 
         VBox content = new VBox();
-        content.setSpacing(20);
+        content.setSpacing(15);
         content.setAlignment(Pos.CENTER);
 
         Button play = new Button("Partie par défaut");
-        play.setFont(loadFont("fontnotfound",DEFAULT_FONT_SIZE));
+        play.setFont(loadFont("invalidfont.ttf",DEFAULT_FONT_SIZE));
         play.setOnAction(event -> playParty());
 
         Settings set = new Settings(this);
         Button settings = new Button("Partie personnalisée");
-        settings.setFont(loadFont("fontnotfound",DEFAULT_FONT_SIZE));
+        settings.setFont(loadFont("invalidfont.ttf",DEFAULT_FONT_SIZE));
         settings.setOnAction(event -> set.showAndWait());
+
+        Button rules = new Button("Règles du jeu");
+        rules.setFont(loadFont("invalidfont.ttf",DEFAULT_FONT_SIZE));
+        rules.setOnAction(e->new PopUp(readFile("src/main/resources/rules.txt")));
+
+        Button credits = new Button("Crédits");
+        credits.setFont(loadFont("invalidfont.ttf",DEFAULT_FONT_SIZE));
+        credits.setOnAction(e->new PopUp(readFile("src/main/resources/credits.txt")));
 
         Alert confirm = new Alert(Alert.AlertType.CONFIRMATION, "Voulez-vous vraiment quitter le jeu ?");
         
         Button exit = new Button("Quitter");
-        exit.setFont(loadFont("fontnotfound",DEFAULT_FONT_SIZE));
+        exit.setFont(loadFont("invalidfont.ttf",DEFAULT_FONT_SIZE));
         exit.setOnAction(event -> confirm.showAndWait().filter(response -> response == confirm.getButtonTypes().get(0)).ifPresent(response -> System.exit(0)));
         
-        Button rules = new Button("Règles du jeu");
-        rules.setFont(loadFont("fontnotfound",DEFAULT_FONT_SIZE));
-        rules.setOnAction(e->new PopUp(readFile("src/main/resources/rules.txt")));
-        rules.setFont(loadFont("fontnotfound",DEFAULT_FONT_SIZE));
+ 
         
         Label title = new Label("Chasse au monstre");
-        title.setFont(loadFont("fontnotfound",DEFAULT_FONT_SIZE*2));
+        title.setFont(loadFont("invalidfont.ttf",DEFAULT_FONT_SIZE*2));
         
         content.getChildren().addAll(
             title,
             play,
             settings,
             rules,
+            credits,
             exit
         );
 
@@ -112,7 +117,8 @@ public class Menu extends Stage {
             e.printStackTrace();
         }
         Label label = new Label(content.toString());
-        label.setFont(loadFont("fontnotfound",DEFAULT_FONT_SIZE));
+        label.setFont(loadFont("invalidfont.ttf",DEFAULT_FONT_SIZE));
+        label.setWrapText(true);
         return label;
     }
 

@@ -17,8 +17,8 @@ public class PopUp {
         popupStage.setTitle("Règles du jeu");
         VBox popupVBox = new VBox(10);
         popupStage.setResizable(false);
-        popupStage.setWidth(600);
-        popupStage.setHeight(500);
+        popupStage.setWidth(800);
+        popupStage.setHeight(800);
 
         Label textArea = new Label(text);
         textArea.setWrapText(true);
@@ -40,8 +40,8 @@ public class PopUp {
         popupStage.setTitle("Règles du jeu");
         VBox popupVBox = new VBox(10);
         popupStage.setResizable(false);
-        popupStage.setWidth(600);
-        popupStage.setHeight(500);
+        popupStage.setWidth(800);
+        popupStage.setHeight(800);
 
         Label textArea = label;
         textArea.setWrapText(true);
