@@ -177,3 +177,13 @@ Contacts :
 * Implémentaion de l'activation/désactivation du paramétrage du pourcentage de murs
 * Implémentaion des crédits du jeu
 * Refactorisation du code
+
+## Semaine du 1 janvier ##
+
+# Hocine CHEBOUT #
+
+# Illies DOUHAB #
+
+# Manel BOUMANSOUR #
+
+# Paul-Louis GOMIS #
