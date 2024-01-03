@@ -8,6 +8,7 @@ import java.util.TreeMap;
 
 import main.java.actors.Hunter;
 import main.java.actors.Monster;
+import main.java.exception.MonsterWonException;
 import main.java.strategy.MonsterStrategy;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
 
@@ -290,7 +291,7 @@ public class Game extends Subject{
         Board board = new Board(sizeX, sizeY, cooMonster.getRow(), cooMonster.getCol(),cooExit.getRow(),cooExit.getCol(),this.probaWall);
 
         this.monster.addCoordinate(cooMonster);
-        this.gameTreeMap =  board.getGRID();
+        this.gameTreeMap =  board.getBoard();
     }
 
     public static  void setProba(int proba){
