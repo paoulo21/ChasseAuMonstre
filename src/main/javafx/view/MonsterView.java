@@ -216,10 +216,10 @@ public class MonsterView extends PlateauStage {
         if (game.isGameOver()) {
             showPopup("La partie est terminé !");
         } else {
-            if (Objects.equals(game.whereExit(), new Coordinate(toRow, toCol))) {
+            /*if (Objects.equals(game.whereExit(), new Coordinate(toRow, toCol))) {
                 game.setWinMonster(true);
                 buttonChangeTurn.setVisible(true);
-            }
+            }*/
 
             if (!super.game.getIsTurnHunter() && !hasMoved) {
                 if (super.game.moveMonster(toRow, toCol)) {
@@ -295,7 +295,8 @@ public class MonsterView extends PlateauStage {
         seeNewCells(game.getFog());
         displayWall();
         displayEmpty();
-        displayExit();
+        if(!game.isFinish())
+            displayExit();
         displayMonster();
 
         if (game.getFog()>0) {
