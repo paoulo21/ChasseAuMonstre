@@ -1,3 +1,5 @@
 NAME;SIZEX;SIZEY;PURCENTWALL;MOREMOVE;MONSTERBOT;HUNTERBOT;LEVEL;FOG;MUSIC;VOLUME;MODE
 Hocine;15;15;25;yes;yes;yes;hard;5;yes;75.5;Undertale
 Manel;20;20;50;no;no;no;easy;0;no;25.0;Default
+Ilies;30;30;75;yes;no;yes;medium;10;yes;50.0;Mario
+Paul-Louis;40;40;100;no;no;no;hard;15;no;100.0;Default
