@@ -83,6 +83,25 @@ public class TestHunter {
         assertNotEquals(0, h3);
     }
 
+    @Test
+    void testGetCoordinate() {
+        Coordinate coordinate1 = new Coordinate(1, 1);
+        Coordinate coordinate2 = new Coordinate(2, 2);
+        h1.addCoordinate(coordinate1);
+        h1.addCoordinate(coordinate2);
+        assertEquals(coordinate1, h1.getCoordinate(0));
+        assertEquals(coordinate2, h1.getCoordinate(1));
+        assertEquals(coordinate2, h1.getCoordinate(2));
+    }
+
+    @Test
+    void testGetLastShoot() {
+        Coordinate coordinate = new Coordinate(3, 3);
+        assertNull(h1.getLastShoot());
+        h1.addCoordinate(coordinate);
+        assertEquals(coordinate, h1.getLastShoot());
+    }
+
     /**
      * Permet de confimer que tout les tests ont été effectué et réussi
      * @see org.junit.jupiter.api.AfterAll
