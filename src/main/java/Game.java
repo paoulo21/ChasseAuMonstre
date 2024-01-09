@@ -8,6 +8,7 @@ import java.util.TreeMap;
 
 import main.java.actors.Hunter;
 import main.java.actors.Monster;
+import main.java.exception.InvalidCoordinateException;
 import main.java.exception.MonsterWonException;
 import main.java.strategy.MonsterStrategy;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
@@ -95,6 +96,18 @@ public class Game extends Subject{
         initializeBoard();
     }
 
+    public Game(Board b, Monster monster, Hunter hunter) throws InvalidCoordinateException {
+        this.sizeX = b.getheight();
+        this.sizeY = b.getwidth();
+        this.gameTreeMap = b.getBoard();
+
+        
+        this.monster = monster;
+        this.hunter = hunter;
+        this.monster.addCoordinate(b.getFirstOccurence(CellInfo.MONSTER));
+        turn = 1;
+    }
+
     /**
      * Constructeur avec des paramètres
      * @param monster le monstre
@@ -126,7 +139,9 @@ public class Game extends Subject{
     public TreeMap<Coordinate, Cell> getGameTreeMap() {
         return this.gameTreeMap;
     }
-
+    public void setGameTreeMap(TreeMap<Coordinate, Cell> gameTreeMap){
+        this.gameTreeMap = gameTreeMap;
+    }
     /**
      * A FIXER PROBLEME VISUEL
      * Permet de récupérer une cellule au coordonnée x et y donnée
@@ -135,7 +150,7 @@ public class Game extends Subject{
      * @return la cellule
      */
     public Cell getCell(int row, int col){
-        System.out.println(this.gameTreeMap.get(new Coordinate(row, col)));
+        //System.out.println(this.gameTreeMap.get(new Coordinate(row, col)));
         if(this.gameTreeMap.get(new Coordinate(row, col)) == null){
             this.gameTreeMap.put(new Coordinate(row, col), new Cell('E', new CellEvent(new Coordinate(row, col), CellInfo.EMPTY)));
         }
@@ -249,41 +264,6 @@ public class Game extends Subject{
      * <p>La méthode qui permet d'initialiser le plateau</p>
      */
     public void initializeBoard(){
-        /*Coordinate monster = new Coordinate(0, 0);
-        Coordinate exit;
-
-        for(int row=0;row<this.sizeX;row++){
-            for(int col=0;col<this.sizeY;col++){
-                Coordinate coord = new Coordinate(row, col);
-                this.gameTreeMap.put(coord, new Cell('E', new CellEvent(coord, CellInfo.EMPTY)));
-            }
-        }
-        Random r = new Random();
-        int xx = r.nextInt(this.sizeX);
-        int yy = r.nextInt(this.sizeY);
-        int cpt = 0;
-        this.gameTreeMap.get(new Coordinate(xx, yy)).set('X', CellInfo.EXIT);
-        xx = r.nextInt(this.sizeX);
-        yy = r.nextInt(this.sizeY);
-        while(cpt==0){
-            if(this.gameTreeMap.get(new Coordinate(xx, yy)).getInfoCell() != CellInfo.EXIT){
-                this.gameTreeMap.get(new Coordinate(xx, yy)).set('M', CellInfo.MONSTER);
-                this.monster.addCoordinate(new Coordinate(xx, yy));
-                ++cpt;
-            }
-        }
-        cpt = 0;
-
-        while(cpt<this.sizeX){
-            xx = r.nextInt(this.sizeX);
-            yy = r.nextInt(this.sizeY);
-            Coordinate c1 = new Coordinate(xx, yy);
-            if(this.gameTreeMap.get(c1).getInfoCell() != CellInfo.WALL && this.gameTreeMap.get(c1).getInfoCell() != CellInfo.EXIT && this.gameTreeMap.get(c1).getInfoCell() != CellInfo.MONSTER){
-                this.gameTreeMap.get(c1).set('W', CellInfo.WALL);
-                cpt++;
-            }
-        } */
-
         Random r = new Random();
         Coordinate cooMonster = new Coordinate(r.nextInt(this.getSizeX()),r.nextInt(getSizeY()));
         Coordinate cooExit = new Coordinate(r.nextInt(this.getSizeX()),r.nextInt(getSizeY()));

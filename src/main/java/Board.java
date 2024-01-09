@@ -14,8 +14,8 @@ import main.java.exception.InvalidCoordinateException;
 
 public class Board {
 
-    private final int WIDTH;
-    private final int HEIGHT;
+    private int width;
+    private int height;
     private TreeMap<Coordinate, Cell> grid = new TreeMap<>();
     private final int[] dx = {0, 1, 0, -1};
     private final int[] dy = {-1, 0, 1, 0};
@@ -24,8 +24,8 @@ public class Board {
     private Coordinate exit;
 
     public Board(int width, int height, int xEntry, int yEntry, int xExit, int yExit, int propa) {
-        this.WIDTH = width;
-        this.HEIGHT = height;
+        this.width = width;
+        this.height = height;
 
         monster = new Coordinate(xEntry, yEntry);
         exit = new Coordinate(xExit, yEntry);
@@ -43,9 +43,13 @@ public class Board {
     }
 
     public Board(int width, int height, TreeMap<Coordinate,Cell> map) {
-        this.WIDTH  =width;
-        this.HEIGHT = height;
+        this.width  =width;
+        this.height = height;
         this.grid = map;
+    }
+
+    public Board(String file) throws InvalidCoordinateException{
+        this.convertFileToTreeMap(file);
     }
 
 
@@ -64,8 +68,8 @@ public class Board {
     private void initgrid(int propa) {
         Random r = new Random();
         int valueAlea;
-        for (int i = 0; i < HEIGHT; i++) {
-            for (int j = 0; j < WIDTH; j++) {
+        for (int i = 0; i < height; i++) {
+            for (int j = 0; j < width; j++) {
                 valueAlea = r.nextInt(100);
                 if (valueAlea > propa) {
                     this.grid.put(new Coordinate(i,j), new Cell('E', new CellEvent(new Coordinate(i,j), CellInfo.EMPTY)));
@@ -78,8 +82,8 @@ public class Board {
     }
     
     public void displayBoard() {
-        for (int i = 0; i < HEIGHT; i++) {
-            for (int j = 0; j < WIDTH; j++) {
+        for (int i = 0; i < height; i++) {
+            for (int j = 0; j < width; j++) {
                 try {
                     System.out.print(this.grid.get(new Coordinate(i,j)).getName());
                     
@@ -109,7 +113,7 @@ public class Board {
     }
 
     public boolean estDansLeTab(int x, int y){
-        return (x >= 0 && y >= 0) && (x < HEIGHT && y < WIDTH);
+        return (x >= 0 && y >= 0) && (x < height && y < width);
     }
 
     private boolean estDeadEnd(int x, int y) {
@@ -129,7 +133,7 @@ public class Board {
     }
 
     public boolean estValide(int x, int y){
-        return x > 0 && x < WIDTH - 1 && y > 0 && y < HEIGHT - 1;
+        return x > 0 && x < width - 1 && y > 0 && y < height - 1;
     }
 
 
@@ -145,7 +149,7 @@ public class Board {
     }
     
     private boolean estValide(int x, int y, int xExit, int yExit) {
-        return x > 0 && x < WIDTH - 1 && y > 0 && y < HEIGHT - 1 &&
+        return x > 0 && x < width - 1 && y > 0 && y < height - 1 &&
                (x != xExit || y != yExit) && estDansLeTab(x,y) && this.grid.get(new Coordinate(x,y)).getInfoCell() == CellInfo.WALL;
     }
 
@@ -159,14 +163,24 @@ public class Board {
     public TreeMap<Coordinate, Cell> getBoard(){
         return this.grid;
     }
+
+    public Coordinate getFirstOccurence(CellInfo ci) throws InvalidCoordinateException{
+        for (int i = 0; i < height; i++) {
+            for (int j = 0; j < width; j++) {
+                Coordinate coo = new Coordinate(i,j);
+                if(this.getBoard().get(coo).getInfoCell() == ci) return coo;
+            }
+        }
+        throw new InvalidCoordinateException("Le monstre n'est pas sur le plateau");
+    }
     
     
-    public int getWIDTH() {
-        return WIDTH;
+    public int getwidth() {
+        return width;
     }
 
-    public int getHEIGHT() {
-        return HEIGHT;
+    public int getheight() {
+        return height;
     }
     
     public TreeMap<Coordinate, Cell> getgrid() {
@@ -184,8 +198,8 @@ public class Board {
     private List<Coordinate> getWalls(){
         List<Coordinate> list = new ArrayList<>();
 
-        for (int i = 0; i < HEIGHT; i++) {
-            for (int j = 0; j < WIDTH; j++) {
+        for (int i = 0; i < height; i++) {
+            for (int j = 0; j < width; j++) {
                 if (grid.get(new Coordinate(i,j)).getInfoCell() == CellInfo.WALL) {
                     list.add(new Coordinate(i,j));                    
                 }
@@ -197,8 +211,8 @@ public class Board {
     private List<Coordinate> getEmptys(){
         List<Coordinate> list = new ArrayList<>();
 
-        for (int i = 0; i < HEIGHT; i++) {
-            for (int j = 0; j < WIDTH; j++) {
+        for (int i = 0; i < height; i++) {
+            for (int j = 0; j < width; j++) {
                 if (grid.get(new Coordinate(i,j)).getInfoCell() == CellInfo.EMPTY) {
                     list.add(new Coordinate(i,j));                    
                 }
@@ -210,60 +224,48 @@ public class Board {
 
 
     
-    public static Board convertFileToCharArray2D(String filePath) throws InvalidCoordinateException {
+    public void convertFileToTreeMap(String filePath) throws InvalidCoordinateException {
         try {
             BufferedReader reader = new BufferedReader(new FileReader(filePath));
-
-            int numRows = 0;
-            int maxRowLength = 0;
-            String line;
-
-            while ((line = reader.readLine()) != null) {
-                numRows++;
-                if (line.length() > maxRowLength) {
-                    maxRowLength = line.length();
-                }
-            }
-
-            reader.close();
-            reader = new BufferedReader(new FileReader(filePath));
             TreeMap<Coordinate,Cell> map = new TreeMap<>();
-
+            String line;
             int row = 0;
-            int col = 0;
+
+            int sizeX = 0 ;
+            int sizeY = 0;
+
             while ((line = reader.readLine()) != null) {
                 char[] charArray = line.toCharArray();
+                sizeY = charArray.length;
                 for (int i = 0; i < charArray.length; i++) { 
                     map.put(new Coordinate(row,i) , convertCarToCell(charArray[i], new Coordinate(row,i)));
-                    col++;
                 }
                 row++;
             }
+            sizeX = row;
 
             reader.close();
-            Board board = new  Board(maxRowLength, row, map);
-            if(isValidBoard(board)){
-                return board;
-            }
-            throw new InvalidCoordinateException("Un element est manquant sur la carte");
+            this.grid = map;
+            this.height = sizeX;
+            this.width = sizeY;
+
              
 
         } catch (IOException e) {
             e.printStackTrace();
-            return null; // En cas d'erreur de lecture du fichier
         }
     }
 
-    public static boolean isValidBoard(Board board){
+    public static boolean isValidBoard(TreeMap<Coordinate,Cell> map,int sizeX, int sizeY){
         boolean monster = false;
         boolean exit = false;
 
-        for (int i = 0; i < board.HEIGHT; i++) {
-            for (int j = 0; j < board.WIDTH; j++) {
-                if (board.getBoard().get(new Coordinate(i,j)).getInfoCell() == CellInfo.MONSTER) {
+        for (int i = 0; i < sizeX; i++) {
+            for (int j = 0; j < sizeY; j++) {
+                if (map.get(new Coordinate(i,j)).getInfoCell() == CellInfo.MONSTER) {
                     monster = true;
                 }
-                if (board.getBoard().get(new Coordinate(i,j)).getInfoCell() == CellInfo.EXIT) {
+                if (map.get(new Coordinate(i,j)).getInfoCell() == CellInfo.EXIT) {
                     exit = true;
                 }
             }
@@ -287,11 +289,11 @@ public class Board {
         }
     }
 
+
     public static void main(String[] args) throws InvalidCoordinateException {
-        Board b = convertFileToCharArray2D("src/main/resources/mapTexte");
 
-        b.displayBoard();
-        
+        Board board = new Board("src/main/resources/mapTexte.txt");
+
+        board.displayBoard();
     }
-
 }

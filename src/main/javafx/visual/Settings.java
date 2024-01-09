@@ -24,11 +24,14 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
+import javafx.stage.FileChooser;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import main.java.Board;
 import main.java.Game;
 import main.java.actors.Hunter;
 import main.java.actors.Monster;
+import main.java.exception.InvalidCoordinateException;
 import main.java.strategy.HunterStrategy;
 import main.javafx.party.PlateauStage;
 import main.javafx.party.ReadWriteCSV;
@@ -57,6 +60,7 @@ public class Settings extends Stage {
     private static final int DEFAULT_WALL = 25;
     private static final Label NONE_LABEL = new Label("");
     private int initialVolume = 50;
+    private File selectedFile;
 
     private HBox createLabelAndNode(Label labelText, Node node, int size) {
         Label label = createLabel(labelText, size);
@@ -120,7 +124,20 @@ public class Settings extends Stage {
         Button confirm = new Button("Confirmer");
         confirm.setFont(Menu.loadFont(Menu.DEFAULT_FONT, Menu.DEFAULT_FONT_SIZE));
         confirm.setOnAction(event -> {
-            parent.game = new Game(sizeTabY.getValue(), sizeTabX.getValue(), new Monster(nameMonster.getText()), new Hunter(nameHunter.getText()));
+            if (selectedFile != null) {
+                try {
+                    System.out.println("MISE EN PLACE DE LA MAP");
+                    Board board = new Board(selectedFile.getAbsolutePath());
+                    board.displayBoard();
+                    parent.game = new Game(board,new Monster(nameMonster.getText()), new Hunter(nameHunter.getText()));
+                    new Board(selectedFile.getAbsolutePath()).displayBoard();
+                } catch (InvalidCoordinateException e) {
+                    e.printStackTrace();
+                    System.out.println("ERRRRRRRRRRRRRRRREURRRRRRRRRRRRRRRR");
+                }       
+            }else{
+                parent.game = new Game(sizeTabY.getValue(), sizeTabX.getValue(), new Monster(nameMonster.getText()), new Hunter(nameHunter.getText()));
+            }
             if (isBotOnMonster) {
                 parent.game.setMonsterAI(true);
                 parent.game.initializeBoard();
@@ -128,9 +145,9 @@ public class Settings extends Stage {
                 // parent.game.getMonster().monsterStrategy = new MonsterStrategy(parent.game);
             }if (isBotOnHunter) {
                 parent.game.setHunterAI(true);
-                
                 parent.game.getHunter().setHunterStrategy(new HunterStrategy(parent.game.getSizeX(), parent.game.getSizeY()));
             }
+
             parent.game.setFog(fog.getValue());
             hide();
             parent.playParty();
@@ -186,7 +203,6 @@ public class Settings extends Stage {
         percentWall.setShowTickMarks(true);
         percentWall.setOnMouseReleased(e->{
             Game.setProba((int)percentWall.getValue());
-            System.out.println(percentWall.getValue());
         });
         Button wallActive = new Button(ON);
         wallActive.setOnAction(event -> {
@@ -221,6 +237,33 @@ public class Settings extends Stage {
             volumeChoice.setDisable(true);
 
         });
+
+        cancel = new Button("Annuler");
+        cancel.setFont(Menu.loadFont(Menu.DEFAULT_FONT, Menu.DEFAULT_FONT_SIZE));
+        cancel.setOnAction(event -> {
+            youSure.showAndWait().filter(response -> response == youSure.getButtonTypes().get(0)).ifPresent(response -> hide());
+            parent.show();
+            music.setText(ON);
+            isMusicOn = false;
+            mediaPlayer.stop();
+            volumeChoice.setDisable(true);
+
+        });
+
+        Label chooseMapTexteLabel = new Label("Choisir la label manuellement");
+        Button chooseMapTexteButton = new Button("Ouvrir le gestionnaire de fichiers");
+        chooseMapTexteButton.setOnAction(e -> {
+            
+            FileChooser fileChooser = new FileChooser();
+            fileChooser.setTitle("Sélectionnez un fichier texte");
+
+            FileChooser.ExtensionFilter extFilter = new FileChooser.ExtensionFilter("Fichiers texte (*.txt)", "*.txt");
+            fileChooser.getExtensionFilters().add(extFilter);
+
+            selectedFile = fileChooser.showOpenDialog(this);
+            }
+        );
+
 
         ToggleGroup group = new ToggleGroup();
         RadioButton easy = new RadioButton("Facile");
@@ -330,6 +373,7 @@ public class Settings extends Stage {
             createLabelAndNode(nameMonsterLabel, nameMonster, DEFAULT_SIZE),
             createLabelAndNode(hunterBotLabel, botHunter, DEFAULT_SIZE),
             createLabelAndNode(nameHunterLabel, nameHunter, DEFAULT_SIZE),
+            createLabelAndNode(chooseMapTexteLabel,chooseMapTexteButton,DEFAULT_SIZE),
             createNodeWithTitle(lvlBotLabel, createRadioBox(easy, medium, hard)),
             createNodeWithTitle(fogLabel, fog),
             createLabelAndNode(moreMoveLabel, MORE_MOVE, DEFAULT_SIZE),

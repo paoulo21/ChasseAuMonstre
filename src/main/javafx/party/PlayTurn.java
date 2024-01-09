@@ -82,7 +82,7 @@ public class PlayTurn extends Application implements Observer{
 
     public void startGame(){
         game = currentSettings;
-        game.resetGame();
+        //game.resetGame();
         hv = new HunterView(game);
         mv = new MonsterView(game);
         game.attach(hv);
