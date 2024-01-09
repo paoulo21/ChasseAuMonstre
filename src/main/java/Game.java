@@ -519,6 +519,7 @@ public class Game extends Subject{
             }
             else if(listCoo[cpt].equals(coo) && this.gameTreeMap.get(listCoo[cpt]).getInfoCell() == CellInfo.EXIT){
                 this.setWinMonster(true);
+                return true;
             }
         }
         return false;
@@ -542,10 +543,10 @@ public class Game extends Subject{
                 this.gameTreeMap.replace(this.monster.getCoordinate(this.monster.getMonsterList().size()), new Cell('M', new CellEvent(new Coordinate(toRow,toCol), CellInfo.MONSTER)));
                 this.gameTreeMap.replace(this.monster.getCoordinate(this.monster.getMonsterList().size()-1), new Cell('E', new CellEvent(new Coordinate(toRow,toCol), CellInfo.EMPTY)));
                 return true;
-            }else if (gameTreeMap.get(new Coordinate(toRow,toCol)).getInfoCell()==CellInfo.EXIT){
+            }/*else if (gameTreeMap.get(new Coordinate(toRow,toCol)).getInfoCell()==CellInfo.EXIT){
                 System.out.println("Sortie trouvé !");
                 return true;
-            }else if (gameTreeMap.get(new Coordinate(toRow,toCol)).getInfoCell()==CellInfo.MONSTER){
+            }*/else if (gameTreeMap.get(new Coordinate(toRow,toCol)).getInfoCell()==CellInfo.MONSTER){
                 System.out.println("C'est " + this.monster.toString() + " !");
             }else{
                 System.out.println("Déplacement impossible !");

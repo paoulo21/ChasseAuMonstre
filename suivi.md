@@ -182,6 +182,11 @@ Contacts :
 
 # Hocine CHEBOUT #
 
+* Poursuite de l'implementation de la connexion de compte
+* Refactorisation de seetings.java
+* Réflexion sur lajout du mode "Best Of 3"
+* Analyse du code a la recherche d'anomalie : probleme de sortie trouvé et franglais dans le code a changer
+
 # Illies DOUHAB #
 
 # Manel BOUMANSOUR #

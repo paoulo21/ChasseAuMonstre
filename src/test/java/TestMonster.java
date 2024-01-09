@@ -1,7 +1,9 @@
 package test.java;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -23,19 +25,13 @@ public class TestMonster {
         this.m3 = new Monster();
     }
 
-    /*@Test
-    public void testAddCoordinate(){
-        m1.addCoordinate(new Coordinate(6,1));
-        m2.addCoordinate(new Coordinate(1,2));
-        m2.addCoordinate(new Coordinate(4,2));
-        m3.addCoordinate(new Coordinate(0,3));
-        m3.addCoordinate(new Coordinate(4,3));
-        assertEquals(6, m1.getCoordinate(0).getRow());
-        assertEquals(1, m2.getCoordinate(0).getRow());
-        assertEquals(2, m2.getCoordinate(0).getCol());
-        assertEquals(3, m3.getCoordinate(0).getCol());
-        assertEquals(4, m3.getCoordinate(1).getRow());
-    } OUT OF BOUND EXCEPTION */
+    @Test
+    void testAddCoordinate() {
+        Coordinate coordinate = new Coordinate(1, 1);
+        m1.addCoordinate(coordinate);
+        assertEquals(1, m1.size());
+        assertTrue(m1.getMonsterList().contains(coordinate));
+    }
 
     @Test
     public void testToString() {
@@ -60,6 +56,21 @@ public class TestMonster {
         assertEquals(0, m1.getMonsterList().size());
         assertEquals(0, m2.getMonsterList().size());
         assertEquals(1, m3.getMonsterList().size());
+    }
+
+    @Test
+    void testIsPass() {
+        Coordinate coordinate = new Coordinate(3, 3);
+        assertFalse(m1.isPass(coordinate));
+        m1.addCoordinate(coordinate);
+        assertTrue(m1.isPass(coordinate));
+    }
+
+    @Test
+    void testGetTurnPassed() {
+        Coordinate coordinate = new Coordinate(5, 5);
+        m1.addCoordinate(coordinate);
+        assertEquals(0, m1.getTurnPassed(coordinate));
     }
 
     /**

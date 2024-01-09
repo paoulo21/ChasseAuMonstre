@@ -17,6 +17,7 @@ public class ReadWriteCSV {
     }
 
     /**
+     * Permet d'importer les paramétres depuis un fichier CSV
      * @return La liste des joueurs importés
      */
     public static List<Player> importCSV() {
@@ -82,11 +83,9 @@ public class ReadWriteCSV {
 
     /**
      * @param fileName Le nom du fichier à créer
-     * @param affectation La map des affectations
-     * Permet d'exporter les affectations dans un fichier CSV
+     * Permet d'exporter les paramétres dans un fichier CSV
      */
-    public static void exportCSV(String fileName) {
-        // Ajoutez le code d'exportation en fonction de votre logique d'affectation
+    public static void exportCSV() {
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(PATH))) {
             bw.write("NAME;SIZEX;SIZEY;PURCENTWALL;MOREMOVE;MONSTERBOT;HUNTERBOT;LEVEL;FOG;MUSIC;VOLUME;MODE");
             bw.newLine();

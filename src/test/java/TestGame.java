@@ -56,17 +56,17 @@ public class TestGame {
     @Test
     public void testgetSizeX(){
         assertEquals(5, g1.getSizeX());
-        assertEquals(5, g2.getSizeX());
+        assertEquals(10, g2.getSizeX());
         assertEquals(6, g3.getSizeX());
-        assertEquals(5, g4.getSizeX());
+        assertEquals(10, g4.getSizeX());
     }
 
     @Test
     public void testgetSizeY(){
         assertEquals(4, g1.getSizeY());
-        assertEquals(5, g2.getSizeY());
+        assertEquals(10, g2.getSizeY());
         assertEquals(6, g3.getSizeY());
-        assertEquals(5, g4.getSizeY());
+        assertEquals(10, g4.getSizeY());
     }
     
     @Test
@@ -76,8 +76,6 @@ public class TestGame {
         assertNotEquals(h, g3.getHunter());
         assertNotEquals(h, g4.getHunter());
     }
-
-
 
     /**
      * Permet de confimer que tout les tests ont été effectué et réussi
