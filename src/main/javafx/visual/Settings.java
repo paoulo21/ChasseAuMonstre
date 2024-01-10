@@ -221,7 +221,20 @@ public class Settings extends Stage {
                 noName.getButtonTypes().setAll(okName);
                 noName.showAndWait();
             }else if(listUser.contains(getUserName)){
-                ReadWriteCSV.importCSV();
+                // A FAIRE : Récupérer les paramètres de l'utilisateur PAS FINI ET PROBLEME DE VALEUR
+                sizeTabX.getValueFactory().setValue(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).getSizeX());
+                sizeTabY.getValueFactory().setValue(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).getSizeY());
+                percentWall.setValue(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).getPurcentWall());
+                MORE_MOVE.setSelected(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).isMoreMove());
+                botMonster.setSelected(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).isMonsterBot());
+                botHunter.setSelected(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).isHunterBot());
+                fog.getValueFactory().setValue(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).getFog());
+                volumeChoice.setValue(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).getVolume());
+                easy.setSelected(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).getLevel().equals("easy"));
+                medium.setSelected(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).getLevel().equals("medium"));
+                hard.setSelected(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).getLevel().equals("hard"));
+
+                
                 if(getUserName.charAt(0) == 'h' || getUserName.charAt(0) == 'a' || getUserName.charAt(0) == 'e' || getUserName.charAt(0) == 'i' || getUserName.charAt(0) == 'o' || getUserName.charAt(0) == 'u' || getUserName.charAt(0) == 'y'){
                     connected.setText("Connecté en tant qu'" + getUserName);
                 }else{

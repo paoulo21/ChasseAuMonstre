@@ -14,6 +14,32 @@ public class Player {
      * @see String
      */
     private String name;
+    private int sizeX;
+    private int sizeY;
+    private int purcentWall;
+    private boolean moreMove;
+    private boolean monsterBot;
+    private boolean hunterBot;
+    private String level;
+    private int fog;
+    private boolean music;
+    private double volume;
+    private String mode;
+
+    public Player(String name, int sizeX, int sizeY, int purcentWall, boolean moreMove, boolean monsterBot, boolean hunterBot, String level, int fog, boolean music, double volume, String mode) {
+        this.name = name;
+        this.sizeX = sizeX;
+        this.sizeY = sizeY;
+        this.purcentWall = purcentWall;
+        this.moreMove = moreMove;
+        this.monsterBot = monsterBot;
+        this.hunterBot = hunterBot;
+        this.level = level;
+        this.fog = fog;
+        this.music = music;
+        this.volume = volume;
+        this.mode = mode;
+    }
 
     /**
      * Le constructeur de la classe Player. Il permet de créer un joueur avec un nom donnée.
@@ -82,5 +108,93 @@ public class Player {
      */
     public String toString(){
         return this.name;
+    }
+
+    public int getSizeX() {
+        return sizeX;
+    }
+
+    public int getSizeY() {
+        return sizeY;
+    }
+
+    public int getPurcentWall() {
+        return purcentWall;
+    }
+
+    public boolean isMoreMove() {
+        return moreMove;
+    }
+
+    public boolean isMonsterBot() {
+        return monsterBot;
+    }
+
+    public boolean isHunterBot() {
+        return hunterBot;
+    }
+
+    public String getLevel() {
+        return level;
+    }
+
+    public int getFog() {
+        return fog;
+    }
+
+    public boolean isMusic() {
+        return music;
+    }
+
+    public double getVolume() {
+        return volume;
+    }
+
+    public String getMode() {
+        return mode;
+    }
+
+    public void setSizeX(int sizeX) {
+        this.sizeX = sizeX;
+    }
+
+    public void setSizeY(int sizeY) {
+        this.sizeY = sizeY;
+    }
+
+    public void setPurcentWall(int purcentWall) {
+        this.purcentWall = purcentWall;
+    }
+
+    public void setMoreMove(boolean moreMove) {
+        this.moreMove = moreMove;
+    }
+
+    public void setMonsterBot(boolean monsterBot) {
+        this.monsterBot = monsterBot;
+    }
+
+    public void setHunterBot(boolean hunterBot) {
+        this.hunterBot = hunterBot;
+    }
+
+    public void setLevel(String level) {
+        this.level = level;
+    }
+
+    public void setFog(int fog) {
+        this.fog = fog;
+    }
+
+    public void setMusic(boolean music) {
+        this.music = music;
+    }
+
+    public void setVolume(double volume) {
+        this.volume = volume;
+    }
+
+    public void setMode(String mode) {
+        this.mode = mode;
     }
 }
