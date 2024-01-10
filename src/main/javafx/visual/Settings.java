@@ -148,6 +148,7 @@ public class Settings extends Stage {
                     board.displayBoard();
                     parent.game = new Game(board,new Monster(nameMonster.getText()), new Hunter(nameHunter.getText()));
                     new Board(selectedFile.getAbsolutePath()).displayBoard();
+                    parent.game.setPredefined(true);
                 } catch (InvalidCoordinateException e) {
                     e.printStackTrace();
                     System.out.println("Err");

@@ -102,7 +102,7 @@ public class HunterView extends PlateauStage {
         if (game.isGameOver()) {
             showPopup("La partie est terminé !");
         } else {
-            if (super.game.getIsTurnHunter() && !hasshot) {
+            if (game.getIsTurnHunter() && !hasshot) {
                 Coordinate clickedCoordinate = new Coordinate(row, col);
                 Cell clickedCell = gameTreeMap.get(clickedCoordinate);
 

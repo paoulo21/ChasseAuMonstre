@@ -58,7 +58,7 @@ public class Game extends Subject{
     /**
      * Si c'est le tour du chasseur (par défaut c'est le tour du chasseur)
      */
-    private static boolean isTurnHunter = false;
+    private boolean isTurnHunter = false;
     /**
      * Le tour actuel de la partie
      */
@@ -71,6 +71,9 @@ public class Game extends Subject{
     private boolean isHunterAI = false;
     private static int probaWall = 0;
     private int fog = 0;
+    private boolean predefined = false;
+
+    private Board board;
 
     /**
      * Constructeur avec des paramètres
@@ -97,11 +100,11 @@ public class Game extends Subject{
     }
 
     public Game(Board b, Monster monster, Hunter hunter) throws InvalidCoordinateException {
+        board = b;
         this.sizeX = b.getheight();
         this.sizeY = b.getwidth();
         this.gameTreeMap = b.getBoard();
 
-        
         this.monster = monster;
         this.hunter = hunter;
         this.monster.addCoordinate(b.getFirstOccurence(CellInfo.MONSTER));
@@ -192,8 +195,8 @@ public class Game extends Subject{
      * Permet de récupérer si c'est le tour du chasseur
      * @return si c'est le tour du chasseur
      */
-    public static boolean getIsTurnHunter() {
-        return Game.isTurnHunter;
+    public boolean getIsTurnHunter() {
+        return isTurnHunter;
     }
 
     public static boolean getExtraMove() {
@@ -216,8 +219,8 @@ public class Game extends Subject{
      * Successeur de isTurnHunter
      * @param isTurnHunter le changement de tour
      */
-    public static void setIsTurnHunter(boolean isTurnHunter) {
-        Game.isTurnHunter = isTurnHunter;
+    public void setIsTurnHunter(boolean isTurnHunter) {
+        this.isTurnHunter = isTurnHunter;
     }
 
     public int getTurn() {
@@ -231,9 +234,6 @@ public class Game extends Subject{
         setTurn(turn+1);
     }
 
-    public static boolean isIsTurnHunter() {
-        return isTurnHunter;
-    }
 
     public boolean isMonsterAI() {
         return isMonsterAI;
@@ -258,6 +258,22 @@ public class Game extends Subject{
 
     public void setFog(int fog) {
         this.fog = fog;
+    }
+
+    public boolean isPredefined() {
+        return predefined;
+    }
+
+    public void setPredefined(boolean predefined) {
+        this.predefined = predefined;
+    }
+
+    public Board getBoard() {
+        return board;
+    }
+
+    public void setBoard(Board board) {
+        this.board = board;
     }
 
     /**
@@ -323,6 +339,9 @@ public class Game extends Subject{
             throw new IllegalArgumentException("Le monstre n'est pas sur le plateau");
         }
 
+    }
+    public void addMonsterCoordinate(Coordinate monsterCoo){
+        monster.addCoordinate(monsterCoo);
     }
 
     /**
@@ -417,13 +436,17 @@ public class Game extends Subject{
     }
 
     public void resetGame(){
-        getMonster().resetMonster();
+        if (!isPredefined() || monster.size()>1) {
+            getMonster().resetMonster();
+            getMonster().addCoordinate(board.getMonsterCoordinate());
+        }
         getHunter().resetHunter();
-        initializeBoard();
+        if (!isPredefined())
+            initializeBoard();
         setGameOver(false);
         setTurn(1);
         setWinMonster(false);
-        Game.setIsTurnHunter(false);
+        setIsTurnHunter(false);
     }
 
     public void hunterShoot(int row,int col){

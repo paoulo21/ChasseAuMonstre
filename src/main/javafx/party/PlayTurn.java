@@ -82,7 +82,7 @@ public class PlayTurn extends Application implements Observer{
 
     public void startGame(){
         game = currentSettings;
-        //game.resetGame();
+        game.resetGame();
         hv = new HunterView(game);
         mv = new MonsterView(game);
         game.attach(hv);
@@ -104,7 +104,7 @@ public class PlayTurn extends Application implements Observer{
     }
 
     public void startGameFromMenu() {
-        currentSettings = Menu.getGame();
+        currentSettings = menu.getGame();
         startGame();
     }
 
@@ -119,7 +119,7 @@ public class PlayTurn extends Application implements Observer{
         confirm.getButtonTypes().setAll(restartGame, menuButton);
         game.detach(hv);
         game.detach(mv);
-        Menu.setGame(new Game());
+        menu.setGame(new Game());
         Optional<ButtonType> result = confirm.showAndWait();
         hv.close();
         mv.close();

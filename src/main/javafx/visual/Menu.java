@@ -21,7 +21,7 @@ public class Menu extends Stage {
     public static final String PATH = "src/main/resources/font/";
     public static final String DEFAULT_FONT = "little-pixel.TTF";
     public static final int DEFAULT_FONT_SIZE = 10;
-    public static Game game = new Game();
+    public Game game = new Game();
     private PlayTurn pt;
 
     public static Font loadFont(String name, int size) {
@@ -122,11 +122,11 @@ public class Menu extends Stage {
         return label;
     }
 
-    public static Game getGame() {
+    public Game getGame() {
         return game;
     }
 
-    public static void setGame(Game game) {
-        Menu.game = game;
+    public void setGame(Game game) {
+        this.game = game;
     }
 }
