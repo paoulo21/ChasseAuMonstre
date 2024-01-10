@@ -2,7 +2,6 @@ package main.java;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
-import java.time.Year;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -17,8 +16,8 @@ public class Board {
     private int width;
     private int height;
     private TreeMap<Coordinate, Cell> grid = new TreeMap<>();
-    private final int[] dx = {0, 1, 0, -1};
-    private final int[] dy = {-1, 0, 1, 0};
+    private final int[] DX = {0, 1, 0, -1};
+    private final int[] DY = {-1, 0, 1, 0};
     private static Random r = new Random();
     private Coordinate monster;
     private Coordinate exit;
@@ -33,7 +32,7 @@ public class Board {
         initgrid(propa);
         generateBoard(xEntry, yEntry, xExit, yExit);
         setMonsterExit(xEntry, yEntry, xExit, yExit);
-        cleanNextToExit(xExit,xEntry);
+        cleanNextToExit();
 
     }
 
@@ -54,7 +53,7 @@ public class Board {
 
 
 
-    public void cleanNextToExit(int xExit, int yExit) {
+    public void cleanNextToExit() {
         for (int i = -1; i < 2; i++) {
             for (int j = -1; j < 2; j++) {
                 if ((i != 0 && j != 0) && grid.get(new Coordinate(i, j)) != null && grid.get(new Coordinate(i, j)).getInfoCell() == CellInfo.WALL) {
@@ -66,16 +65,15 @@ public class Board {
 
     
     private void initgrid(int propa) {
-        Random r = new Random();
+        Random rand = new Random();
         int valueAlea;
         for (int i = 0; i < height; i++) {
             for (int j = 0; j < width; j++) {
-                valueAlea = r.nextInt(100);
+                valueAlea = rand.nextInt(100);
                 if (valueAlea > propa) {
                     this.grid.put(new Coordinate(i,j), new Cell('E', new CellEvent(new Coordinate(i,j), CellInfo.EMPTY)));
                 }else{
                     this.grid.put(new Coordinate(i,j), new Cell('W', new CellEvent(new Coordinate(i,j), CellInfo.WALL)));
-   
                 }
             }
         }
@@ -101,11 +99,11 @@ public class Board {
     private void generateBoard(int xEntry, int yEntry, int xExit, int yExit) {
         int[] directions = {0, 1, 2, 3};
             for (int direction : directions) {
-                int nx = xEntry + dx[direction] * 2;
-                int ny = yEntry + dy[direction] * 2;
+                int nx = xEntry + DX[direction] * 2;
+                int ny = yEntry + DY[direction] * 2;
         
-            if (estValide(nx, ny, xExit, yExit) && !estDeadEnd(nx, ny)) {
-                this.grid.put(new Coordinate(xEntry + dx[direction], yEntry + dy[direction]), new Cell('E', new CellEvent(new Coordinate(xEntry + dx[direction], yEntry + dy[direction]), CellInfo.EMPTY)));
+            if (isValid(nx, ny, xExit, yExit) && !isDeadEnd(nx, ny)) {
+                this.grid.put(new Coordinate(xEntry + DX[direction], yEntry + DY[direction]), new Cell('E', new CellEvent(new Coordinate(xEntry + DX[direction], yEntry + DY[direction]), CellInfo.EMPTY)));
                 this.grid.put(new Coordinate(nx, ny), new Cell('E', new CellEvent(new Coordinate(nx, ny), CellInfo.EMPTY)));
                 generateBoard(nx, ny, xExit, yExit);
             }
@@ -116,15 +114,15 @@ public class Board {
         return (x >= 0 && y >= 0) && (x < height && y < width);
     }
 
-    private boolean estDeadEnd(int x, int y) {
+    private boolean isDeadEnd(int x, int y) {
         int[] directions = {0, 1, 2, 3};
         int count = 0;
     
         for (int i = 0; i < directions.length; i++) {
-            int nx = x + dx[directions[i]];
-            int ny = y + dy[directions[i]];
+            int nx = x + DX[directions[i]];
+            int ny = y + DY[directions[i]];
     
-            if (estValide(nx, ny)) {
+            if (isValid(nx, ny)) {
                 count++;
             }
         }
@@ -132,13 +130,13 @@ public class Board {
         return count <= 1;
     }
 
-    public boolean estValide(int x, int y){
+    public boolean isValid(int x, int y){
         return x > 0 && x < width - 1 && y > 0 && y < height - 1;
     }
 
 
     
-    private void melangerDirections(int[] directions) {
+    private void mixDirections(int[] directions) {
         Random random = new Random();
         for (int i = directions.length - 1; i > 0; i--) {
             int index = random.nextInt(i + 1);
@@ -148,17 +146,14 @@ public class Board {
         }
     }
     
-    private boolean estValide(int x, int y, int xExit, int yExit) {
-        return x > 0 && x < width - 1 && y > 0 && y < height - 1 &&
-               (x != xExit || y != yExit) && estDansLeTab(x,y) && this.grid.get(new Coordinate(x,y)).getInfoCell() == CellInfo.WALL;
+    private boolean isValid(int x, int y, int xExit, int yExit) {
+        return x > 0 && x < width - 1 && y > 0 && y < height - 1 && (x != xExit || y != yExit) && estDansLeTab(x,y) && this.grid.get(new Coordinate(x,y)).getInfoCell() == CellInfo.WALL;
     }
 
     public void setMonsterExit(int xEntry, int yEntry, int xExit, int yExit){
         this.grid.put(new Coordinate(xEntry,yEntry),new Cell('M', new CellEvent(new Coordinate(xEntry,yEntry), CellInfo.MONSTER)));
         this.grid.put(new Coordinate(xExit,yExit),new Cell('X', new CellEvent(new Coordinate(xExit,yExit), CellInfo.EXIT)));
     }
-            
-        
     
     public TreeMap<Coordinate, Cell> getBoard(){
         return this.grid;
@@ -173,7 +168,6 @@ public class Board {
         }
         throw new InvalidCoordinateException("Le monstre n'est pas sur le plateau");
     }
-    
     
     public int getwidth() {
         return width;
@@ -197,7 +191,6 @@ public class Board {
 
     private List<Coordinate> getWalls(){
         List<Coordinate> list = new ArrayList<>();
-
         for (int i = 0; i < height; i++) {
             for (int j = 0; j < width; j++) {
                 if (grid.get(new Coordinate(i,j)).getInfoCell() == CellInfo.WALL) {
@@ -220,7 +213,6 @@ public class Board {
         }
         return list;
     }
-
 
 
     

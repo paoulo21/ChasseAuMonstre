@@ -179,10 +179,19 @@ public class Player {
     }
 
     public void setLevel(String level) {
-        this.level = level;
+        if(level.equals("easy") || level.equals("medium") || level.equals("hard")){
+            this.level = level;
+        } else {
+            this.level = "easy";
+        }
     }
 
     public void setFog(int fog) {
+        if (fog < 0) {
+            fog = 0;
+        } else if (fog > 5) {
+            fog = 5;
+        }
         this.fog = fog;
     }
 
@@ -191,6 +200,11 @@ public class Player {
     }
 
     public void setVolume(double volume) {
+        if(volume < 0){
+            volume = 0;
+        } else if(volume > 100){
+            volume = 100;
+        }
         this.volume = volume;
     }
 
