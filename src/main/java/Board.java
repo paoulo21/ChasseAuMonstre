@@ -52,7 +52,13 @@ public class Board {
         this.convertFileToTreeMap(file);
     }
 
+    public Coordinate getMonster() {
+        return monster;
+    }
 
+    public void setMonster(Coordinate monster) {
+        this.monster = monster;
+    }
 
     public void cleanNextToExit(int xExit, int yExit) {
         for (int i = -1; i < 2; i++) {
@@ -187,7 +193,7 @@ public class Board {
         return grid;
     }
 
-    private Coordinate getMonsterCoordinate(){
+    public Coordinate getMonsterCoordinate(){
         return this.monster;
     }
 
@@ -274,12 +280,14 @@ public class Board {
         return monster && exit;
     }
 
-    public static Cell convertCarToCell(char car, Coordinate coo){
+    public Cell convertCarToCell(char car, Coordinate coo){
         if (car == '#' || car == 'W') {
             return new Cell('W', new CellEvent(coo, CellInfo.WALL));
         }
         if (car == 'M' || car == 'm') {
+            setMonster(coo);
             return new Cell('M', new CellEvent(coo, CellInfo.MONSTER));
+
         }
         if (car == 'X' || car == 'x') {
             return new Cell('X', new CellEvent(coo, CellInfo.EXIT));

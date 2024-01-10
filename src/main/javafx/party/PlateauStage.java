@@ -81,7 +81,6 @@ public class PlateauStage extends Stage implements Observer {
         this.sizeY = game.getSizeY();
         this.gameTreeMap = game.getGameTreeMap();
         this.game = game;
-        //this.game.initializeBoard();
         this.initializePlateau("Plateau");
         setPathTexturePack();
     }
@@ -296,10 +295,8 @@ public class PlateauStage extends Stage implements Observer {
      * @param col la colonne de la case
      */
     protected void showCase(int row, int col){
-        Label label;
         for (int i = 0; i < grid.getChildren().size(); i++) {
             if ((GridPane.getRowIndex(grid.getChildren().get(i)) == row && GridPane.getColumnIndex(grid.getChildren().get(i)) == col) && grid.getChildren().get(i) instanceof StackPane stackPane) {
-                label = new Label(gameTreeMap.get(new Coordinate(row,col)).toString());
                 ((Text)stackPane.getChildren().get(1)).setText(gameTreeMap.get(new Coordinate(col,row)).toString());
                 if (game.getMonster().isPass(col,row))
                     ((Text)stackPane.getChildren().get(1)).setText("Turn " + game.getMonster().getTurnPassed(new Coordinate(row,col)));
