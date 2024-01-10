@@ -79,6 +79,7 @@ public class Settings extends Stage {
     private File directory = new File(PATH_TEXTURE);
     private Button wallActive = new Button(ON);
     private File selectedFile;
+    private Button save;
 
     private HBox createLabelAndNode(Label labelText, Node node, int size) {
         Label label = createLabel(labelText, size);
@@ -222,19 +223,6 @@ public class Settings extends Stage {
                 noName.showAndWait();
             }else if(listUser.contains(getUserName)){
                 // A FAIRE : Récupérer les paramètres de l'utilisateur PAS FINI ET PROBLEME DE VALEUR
-                sizeTabX.getValueFactory().setValue(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).getSizeX());
-                sizeTabY.getValueFactory().setValue(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).getSizeY());
-                percentWall.setValue(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).getPurcentWall());
-                MORE_MOVE.setSelected(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).isMoreMove());
-                botMonster.setSelected(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).isMonsterBot());
-                botHunter.setSelected(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).isHunterBot());
-                fog.getValueFactory().setValue(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).getFog());
-                volumeChoice.setValue(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).getVolume());
-                easy.setSelected(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).getLevel().equals("easy"));
-                medium.setSelected(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).getLevel().equals("medium"));
-                hard.setSelected(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).getLevel().equals("hard"));
-
-                
                 if(getUserName.charAt(0) == 'h' || getUserName.charAt(0) == 'a' || getUserName.charAt(0) == 'e' || getUserName.charAt(0) == 'i' || getUserName.charAt(0) == 'o' || getUserName.charAt(0) == 'u' || getUserName.charAt(0) == 'y'){
                     connected.setText("Connecté en tant qu'" + getUserName);
                 }else{
@@ -250,6 +238,21 @@ public class Settings extends Stage {
                     ReadWriteCSV.exportCSV();
                     login.setText("Se déconnecter");
                 });
+            }
+        });
+
+        save = new Button("Sauvegarder");
+        save.setFont(Menu.loadFont(Menu.DEFAULT_FONT, DEFAULT_SIZE));
+        save.setOnAction(event -> {
+            if(login.getText().equals("Se connecter")){
+                save.setVisible(false);
+                Alert noUser = new Alert(Alert.AlertType.INFORMATION, "Veuillez vous connecter pour sauvegarder vos paramètres");
+                ButtonType okName = new ButtonType("Ok");
+                noUser.getButtonTypes().setAll(okName);
+                noUser.showAndWait();
+            }else{
+                save.setVisible(true);
+                ReadWriteCSV.exportCSV();
             }
         });
             
@@ -390,7 +393,7 @@ public class Settings extends Stage {
         content.getChildren().addAll(
             createLabelAndNode(custom, buttonBox, TITLE),
             connexionBox,
-            createLabelAndNode(connected, NONE_LABEL, DEFAULT_SIZE),
+            createNodeWithTitle(NONE_LABEL, createButtonBox(login, save)),
             createLabelAndNode(sizeXLabel, sizeTabX, DEFAULT_SIZE),
             createLabelAndNode(sizeYLabel, sizeTabY, DEFAULT_SIZE),
             createLabelAndNode(wallActiveLabel, wallActive, DEFAULT_SIZE),

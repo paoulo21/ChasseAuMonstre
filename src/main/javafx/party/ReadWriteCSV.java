@@ -86,9 +86,14 @@ public class ReadWriteCSV {
      * Permet d'exporter les paramétres dans un fichier CSV
      */
     public static void exportCSV() {
-        try (BufferedWriter bw = new BufferedWriter(new FileWriter(PATH))) {
-            bw.write("NAME;SIZEX;SIZEY;PURCENTWALL;MOREMOVE;MONSTERBOT;HUNTERBOT;LEVEL;FOG;MUSIC;VOLUME;MODE");
-            bw.newLine();
+        try {
+            FileWriter fileWriter = new FileWriter(PATH, true);
+            try (BufferedWriter bw = new BufferedWriter(fileWriter)) {
+                bw.newLine();
+                for(int i = 0; i < importCSV().size(); i++){
+                }
+                bw.write(importCSV().get(0).getName() + ";");
+            }
         } catch (Exception e) {
             System.err.println(e);
         }
