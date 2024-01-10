@@ -192,7 +192,6 @@ public class Settings extends Stage {
         Button chooseMapTexteButton = new Button("Chosir la Map");
         chooseMapTexteButton.setOnAction(e-> {
             FileChooser fileChooser = new FileChooser();
-            fileChooser.setInitialDirectory(new File("src/main/resources/maps"));
             fileChooser.setTitle("Sélectionnez un fichier texte");
             FileChooser.ExtensionFilter extFilter = new FileChooser.ExtensionFilter("Fichiers texte (*.txt)", "*.txt");
             fileChooser.getExtensionFilters().add(extFilter);
