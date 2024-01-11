@@ -88,8 +88,8 @@ public class Coordinate implements ICoordinate,Comparable<Coordinate>,Serializab
 
     /**
      * Permet de comparer 2 Coordinate entre elle
-     * @param other l'autre connrdonné
-     * @return
+     * @param other l'autre coordonnée à comparer
+     * @return -1 si this est plus petit que other, 1 si this est plus grand que other, 0 si this est égale à other
      */
     public int compareTo(Coordinate other) {
 

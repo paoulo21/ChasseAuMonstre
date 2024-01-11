@@ -40,7 +40,7 @@ public class Hunter extends Player {
 
     /** 
      * Setter de la strategy du monstre (L'ia)
-     * @param hunterStrategy
+     * @param hunterStrategy la stratégie du monstre à utiliser
      */
     public void setHunterStrategy(HunterStrategy hunterStrategy) {
         this.hunterStrategy = hunterStrategy;

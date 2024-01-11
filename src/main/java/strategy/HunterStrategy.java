@@ -71,15 +71,24 @@ public class HunterStrategy implements IHunterStrategy{
         this(DEFAULT,DEFAULT);
     }
 
+    /**
+     * Permet de récupérer la grille de Cell
+     * @return la grille de Cell
+     */
     public Cell[][] getGrid() {
         return this.grid;
     }
 
+    /**
+     * Permet de modifier la grille de Cell
+     * @param grid la grille de Cell
+     */
     public void setGrid(Cell[][] grid) {
         this.grid = grid;
     }
 
     /**
+     * Retourne la dimension x de la grille
      * @return la dimension X de la grille
      */
     public int getRows() {

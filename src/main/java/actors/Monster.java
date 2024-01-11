@@ -143,13 +143,13 @@ public class Monster extends Player{
 
     /**
      * permet de savoir a quelle tour il est passer sur un coordonnée
-     * @param c
-     * @return 
+     * @param coord la coordonnée a vérifier
+     * @return le tour ou il est passer
      */
-    public int getTurnPassed(Coordinate c){
+    public int getTurnPassed(Coordinate coord){
         int turn = 0;
         for (int i = 0; i < history.size(); i++) {
-            if (c.equals(history.get(i)))
+            if (coord.equals(history.get(i)))
                 turn = i;
         }
         return turn;

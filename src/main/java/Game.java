@@ -124,10 +124,10 @@ public class Game extends Subject{
 
     /**
      * Constructeur de la Classe Game
-     * @param board 
-     * @param monster
-     * @param hunter
-     * @throws InvalidCoordinateException
+     * @param board le plateau
+     * @param monster le monstre
+     * @param hunter le chasseur
+     * @throws InvalidCoordinateException si la coordonnée est invalide
      */
     public Game(Board board, Monster monster, Hunter hunter) throws InvalidCoordinateException {
         this.sizeX = board.getheight();
@@ -172,6 +172,11 @@ public class Game extends Subject{
     public TreeMap<Coordinate, Cell> getGameTreeMap() {
         return this.gameTreeMap;
     }
+
+    /**
+     * <p>Permet de modifier le plateau de jeu</p>
+     * @param gameTreeMap le plateau de jeu à modifier
+     */
     public void setGameTreeMap(TreeMap<Coordinate, Cell> gameTreeMap){
         this.gameTreeMap = gameTreeMap;
     }
@@ -231,22 +236,22 @@ public class Game extends Subject{
 
     /**
      * Permet de récupérer si les mouvement en diagonal sont autirisé
-     * @return 
+     * @return si les mouvement en diagonal sont autirisé
      */
     public static boolean getExtraMove() {
-        return extraMove;
+        return Game.extraMove;
     }
 
     /**
      * Permet paramètrer si les mouvement en diagonal sont autirisé
-     * @return 
-     */
+     * @param active si les mouvement en diagonal sont autorisés
+    */
     public static void setExtraMove(boolean active) {
-        extraMove = active;
+        Game.extraMove = active;
     }
     /**
      * Permet de récupérer si la partie est terminer
-     * @return 
+     * @return si la partie est terminer
      */
     public boolean isGameOver() {
         return gameOver;
@@ -277,6 +282,7 @@ public class Game extends Subject{
     }
     /**
      * Permet de paramètrer le tour de la partie
+     * @param turn le tour de la partie à modifier
      */
     public void setTurn(int turn) {
         this.turn = turn;
@@ -291,29 +297,29 @@ public class Game extends Subject{
 
     /**
      * Permet de savoir si c'est le tour du monstre
-     * @return
+     * @return si c'est le tour du monstre
      */
     public static boolean isIsTurnHunter() {
         return isTurnHunter;
     }
     /**
      * Permet de savoir si le monstre est une IA
-     * @return
+     * @return si le monstre est une IA
      */
     public boolean isMonsterAI() {
-        return isMonsterAI;
+        return this.isMonsterAI;
     }
     /**
      * Permet de savoir si le chasseur est une IA
-     * @return
+     * @return si le chasseur est une IA
      */
     public boolean isHunterAI() {
-        return isHunterAI;
+        return this.isHunterAI;
     }
 
     /**
-     * Permet d'indiquer que le monstre est oui ou non une ia
-     * @param isMonsterAI
+     * Permet de modifier si le monstre est une ia
+     * @param isMonsterAI si le monstre est une ia
      */
     public void setMonsterAI(boolean isMonsterAI) {
         this.isMonsterAI = isMonsterAI;
@@ -328,14 +334,15 @@ public class Game extends Subject{
 
     /**
      * Permet de connaitre la distance du brouillard
-     * @return
+     * @return la distance du brouillard
      */
     public int getFog() {
-        return fog;
+        return this.fog;
     }
 
     /**
      * Permet d'indiquer la distance du brouillard
+     * @param fog la distance du brouillard à modifier
      */
     public void setFog(int fog) {
         this.fog = fog;
@@ -349,14 +356,26 @@ public class Game extends Subject{
         return predefined;
     }
 
+    /**
+     * Permet d'indiquer si le plateau est prédéfini
+     * @param predefined si le plateau est prédéfini ou non
+     */
     public void setPredefined(boolean predefined) {
         this.predefined = predefined;
     }
 
+    /**
+     * Permet de récupérer le plateau
+     * @return le plateau
+     */
     public Board getBoard() {
-        return board;
+        return this.board;
     }
 
+    /**
+     * Permet de modifier le plateau
+     * @param board le plateau à modifier
+     */
     public void setBoard(Board board) {
         this.board = board;
     }
@@ -375,7 +394,11 @@ public class Game extends Subject{
         this.gameTreeMap =  board.getBoard();
     }
 
-    public static  void setProba(int proba){
+    /**
+     * <p>La méthode qui permet de modifier la probabilité d'avoir un mur</p>
+     * @param proba la nouvelle probabilité de générer un mur
+     */
+    public static void setProba(int proba){
         probaWall = proba;
     }
 
@@ -425,6 +448,12 @@ public class Game extends Subject{
         }
 
     }
+
+
+    /**
+     * <p>La méthode qui permet d'ajouter une coordonée a l'historique du monstre</p>
+     * @param monsterCoo la coordonnée du monstre à ajouter
+     */
     public void addMonsterCoordinate(Coordinate monsterCoo){
         monster.addCoordinate(monsterCoo);
     }
@@ -456,7 +485,7 @@ public class Game extends Subject{
 
     /**
      * La methode qui permet d'indiquer que le monstre à gagné
-     * @param winMonster
+     * @param winMonster si le monstre à gagné
      */
     public void setWinMonster(boolean winMonster) {
         this.winMonster = winMonster;
@@ -498,7 +527,6 @@ public class Game extends Subject{
 
     /**
      * <p>La méthode qui permet de jouer le monstre</p>
-     * @throws MonsterWonException
      */
     public void playMonster(){
         this.monster.monsterStrategy = new MonsterStrategy(this);
@@ -685,6 +713,7 @@ public class Game extends Subject{
     /**
      * <p>La méthode qui permet d'obtenir une liste de Coordinate </p>
      * Cette méthode permet de retourner la liste de coordonées des murs présent sur le plateau
+     * @return la liste de coordonées des murs
      */
     public List<Coordinate> getWallCoordinate(){
         List<Coordinate> tab = new ArrayList<>();
@@ -701,6 +730,7 @@ public class Game extends Subject{
     /**
      * <p>La méthode qui permet d'obtenir une liste de Coordinate </p>
      * Cette méthode permet de retourner la liste de coordonées des cases vides du plateau
+     * @return la liste de coordonées des cases vides
      */
     public List<Coordinate> getEmpty(){
         List<Coordinate> tab = new ArrayList<>();
@@ -717,6 +747,7 @@ public class Game extends Subject{
     /**
      * <p>La méthode qui permet d'obtenir une Coordinate </p>
      * Cette méthode permet de retourner la coordonée de la sortie sur le plateau
+     * @return la coordonée de la sortie
      */
     public Coordinate whereExit(){
         return this.getCoordinateCellInfo(CellInfo.EXIT);

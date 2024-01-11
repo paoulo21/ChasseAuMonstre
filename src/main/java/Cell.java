@@ -139,6 +139,13 @@ public class Cell implements Serializable {
     public boolean isShot(){
         return this.ce.getTurn() != 0;
     }
+
+    /**
+     * Permet de savoir si la case a été tiré
+     * @param turn le tour oû la case a été tiré
+     * @see CellEvent
+     * @see CellEvent#setTurn(int)
+     */
     public void getShot(int turn){
         setTurn(turn);
     }

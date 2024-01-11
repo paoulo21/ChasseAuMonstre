@@ -10,6 +10,14 @@ import java.util.TreeMap;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
 import main.java.exception.InvalidCoordinateException;
 
+/**
+ * <p>La classe qui initialise le plateau de jeu</p>
+ * La classe Board permet de créer un plateau de jeu.
+ * @author <a href="mailto:hocine.chebout.etu@univ-lille.fr">Hocine CHEBOUT</a>
+ * @author <a href="mailto:manel.boumansour.etu@univ-lille.fr">Manel BOUMANSOUR</a>
+ * @author <a href="mailto:illies.douhab.etu@univ-lille.fr">Illies DOUHAB</a>
+ * @author <a href="mailto:paullouis.gomis.etu@univ-lille.fr">Paul-Louis GOMIS</a>
+ */
 public class Board {
 
     private int width;
@@ -77,7 +85,7 @@ public class Board {
     /**
      * Construit un Board a partir d'un fichier txt
      * @param file le fichier txt
-     * @throws InvalidCoordinateException
+     * @throws InvalidCoordinateException si le fichier txt n'est pas valide
      */
     public Board(String file) throws InvalidCoordinateException{
         this.convertFileToTreeMap(file);
@@ -318,7 +326,7 @@ public class Board {
         /**
          * Converti un fichier txt en un plateau de jeu
          * @param filePath le chemin du fichier txt
-         * @throws InvalidCoordinateException
+         * @throws InvalidCoordinateException si les coordonnées ne sont pas valide
          */
     public void convertFileToTreeMap(String filePath) throws InvalidCoordinateException {
         try {
@@ -393,6 +401,11 @@ public class Board {
         }
     }
 
+    /**
+     * Programme principal
+     * @param args les arguments
+     * @throws InvalidCoordinateException si les coordonnées ne sont pas valide
+     */
     public static void main(String[] args) throws InvalidCoordinateException {
         Board board = new Board("src/main/resources/mapTexte.txt");
         board.displayBoard();
