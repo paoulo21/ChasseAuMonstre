@@ -17,7 +17,7 @@ public class ReadWriteCSV {
     }
 
     /**
-     * Permet d'importer les paramétres depuis un fichier CSV
+     * Permet d'importer les paramètres depuis un fichier CSV
      * @return La liste des joueurs importés
      */
     public static List<Player> importCSV() {
@@ -40,7 +40,6 @@ public class ReadWriteCSV {
                 boolean musicActivated = false;
                 double volume = 0.5;
                 String mode = "Default";
-                // Ajoutez d'autres paramètres si besoins
 
                 int i = 0;
                 while (fieldScanner.hasNext()) {
@@ -69,10 +68,23 @@ public class ReadWriteCSV {
                     } else if (header[i].equals("MODE")) {
                         mode = fieldScanner.next();
                     }
-                    // Ajoutez d'autres conditions pour les paramètres supplémentaires
                     i++;
                 }
+
+                // Créez le joueur avec les paramètres extraits
                 Player player = new Player(name);
+                player.setSizeX(sizeX);
+                player.setSizeY(sizeY);
+                player.setPurcentWall(purcentWall);
+                player.setMoreMove(moreMoves);
+                player.setMonsterBot(monsterBot);
+                player.setHunterBot(hunterBot);
+                player.setLevel(level);
+                player.setFog(fog);
+                player.setMusic(musicActivated);
+                player.setVolume(volume);
+                player.setMode(mode);
+
                 players.add(player);
             }
         } catch (FileNotFoundException e) {
@@ -82,20 +94,65 @@ public class ReadWriteCSV {
     }
 
     /**
-     * @param fileName Le nom du fichier à créer
-     * Permet d'exporter les paramétres dans un fichier CSV
+     * Permet d'exporter les paramètres dans un fichier CSV PAS FINI
+     * @param players La liste des joueurs à exporter
      */
-    public static void exportCSV() {
+    public static void exportCSV(List<Player> players) {
         try {
-            FileWriter fileWriter = new FileWriter(PATH, true);
-            try (BufferedWriter bw = new BufferedWriter(fileWriter)) {
-                bw.newLine();
-                for(int i = 0; i < importCSV().size(); i++){
+            List<Player> existingPlayers = importCSV(); // Charger les joueurs existants
+
+            // Mettre à jour les informations existantes avec les nouvelles informations
+            for (Player updatedPlayer : players) {
+                boolean playerUpdated = false;
+                for (Player existingPlayer : existingPlayers) {
+                    if (updatedPlayer.getName().equals(existingPlayer.getName())) {
+                        existingPlayer.setSizeX(updatedPlayer.getSizeX());
+                        existingPlayer.setSizeY(updatedPlayer.getSizeY());
+                        existingPlayer.setPurcentWall(updatedPlayer.getPurcentWall());
+                        existingPlayer.setMoreMove(updatedPlayer.isMoreMove());
+                        existingPlayer.setMonsterBot(updatedPlayer.isMonsterBot());
+                        existingPlayer.setHunterBot(updatedPlayer.isHunterBot());
+                        existingPlayer.setLevel(updatedPlayer.getLevel());
+                        existingPlayer.setFog(updatedPlayer.getFog());
+                        existingPlayer.setMusic(updatedPlayer.isMusic());
+                        existingPlayer.setVolume(updatedPlayer.getVolume());
+                        existingPlayer.setMode(updatedPlayer.getMode());
+                        // Mettez à jour d'autres informations du joueur si nécessaire
+                        playerUpdated = true;
+                        break; // Sortir de la boucle car le joueur a été mis à jour
+                    }
                 }
-                bw.write(importCSV().get(0).getName() + ";");
+
+                // Si le joueur n'a pas été trouvé, ajouter la nouvelle ligne
+                if (!playerUpdated) {
+                    existingPlayers.add(updatedPlayer);
+                }
+            }
+
+            // Réécrire l'ensemble du fichier avec les données mises à jour
+            try (BufferedWriter bw = new BufferedWriter(new FileWriter(PATH))) {
+                bw.write("NAME;SIZEX;SIZEY;PURCENTWALL;MOREMOVE;MONSTERBOT;HUNTERBOT;LEVEL;FOG;MUSIC;VOLUME;MODE");
+                bw.newLine();
+
+                for (Player player : existingPlayers) {
+                    bw.write(player.getName() + ";");
+                    bw.write(player.getSizeX() + ";");
+                    bw.write(player.getSizeY() + ";");
+                    bw.write(player.getPurcentWall() + ";");
+                    bw.write(player.isMoreMove() + ";");
+                    bw.write(player.isMonsterBot() + ";");
+                    bw.write(player.isHunterBot() + ";");
+                    bw.write(player.getLevel() + ";");
+                    bw.write(player.getFog() + ";");
+                    bw.write(player.isMusic() + ";");
+                    bw.write(player.getVolume() + ";");
+                    bw.write(player.getMode() + ";");
+                    bw.newLine(); // Ajouter une nouvelle ligne après chaque enregistrement
+                }
             }
         } catch (Exception e) {
             System.err.println(e);
         }
     }
+    
 }
