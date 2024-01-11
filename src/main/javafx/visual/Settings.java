@@ -53,14 +53,11 @@ public class Settings extends Stage {
     private CheckBox botMonster = new CheckBox();
     private CheckBox botHunter = new CheckBox();
     private Spinner<Integer> fog = new Spinner<>(0,5,0);
-    private static final String PATH_SONG = "src/main/resources/texture/sounds/";
     private static final String PATH_TEXTURE = "src/main/resources/textures";
-    private static final String PATH_IMG = "src/main/resources/textures/img";
     private static final String OFF = "Désactivé";
     private static final String ON = "Activé";
     public static final CheckBox MORE_MOVE = new CheckBox();
     private static final int TITLE = 18;
-    private static final int SUBTITLE = 13;
     private static final int DEFAULT_SIZE = 8;
     private static final int DEFAULT_WALL = 25;
     private static final Label NONE_LABEL = new Label("");
@@ -160,7 +157,8 @@ public class Settings extends Stage {
                 parent.game.setMonsterAI(true);
                 parent.game.initializeBoard();
                 Game.setExtraMove(true);
-            }if (isBotOnHunter) {
+            }
+            if (isBotOnHunter) {
                 parent.game.setHunterAI(true);
                 parent.game.getHunter().setHunterStrategy(new HunterStrategy(parent.game.getSizeX(), parent.game.getSizeY()));
             }
@@ -260,10 +258,10 @@ public class Settings extends Stage {
             items.add("Couleur");
             Arrays.stream(directories).forEach(file -> items.add(file.getName()));
         }
-        ListView listView = new ListView<>(items);
+        ListView<String> listView = new ListView<>(items);
         listView.getSelectionModel().selectFirst();
         listView.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
-            PlateauStage.setTexturePackName(newValue.toString());
+            PlateauStage.setTexturePackName(newValue);
         });
         // Fin Choix Pack Texture
 
@@ -432,11 +430,7 @@ public class Settings extends Stage {
         connected.setFont(Menu.loadFont(font, Menu.DEFAULT_FONT_SIZE));
 
         HBox connexionBox = new HBox(DEFAULT_SIZE);
-        if(login.getText().equals("Se déconnecter")){
-            connexionBox.getChildren().addAll(connected, login);
-        }else{  
-            connexionBox.getChildren().addAll(connected, login);
-        }
+        connexionBox.getChildren().addAll(connected, login);
 
         content.getChildren().addAll(
             createLabelAndNode(custom, buttonBox, TITLE),
