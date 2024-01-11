@@ -316,7 +316,9 @@ public class Settings extends Stage {
                 isWallactive = !isWallactive;
                 MORE_MOVE.setSelected(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).isMoreMove());
                 botMonster.setSelected(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).isMonsterBot());
+                isBotOnMonster = ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).isMonsterBot();
                 botHunter.setSelected(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).isHunterBot());
+                isBotOnHunter = ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).isHunterBot();
                 easy.setSelected(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).getLevel().equals("easy"));
                 medium.setSelected(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).getLevel().equals("medium"));
                 hard.setSelected(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).getLevel().equals("hard"));
