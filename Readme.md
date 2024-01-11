@@ -11,6 +11,7 @@ Contacts :
 ## Présentation de la "Chasse au Monstre"
 > [!NOTE]
 >  * `java -jar G4_SAE3A` pour excuter le programme
+>  * En cas de problème, avec le jar, vous pouvez lancer dans fichier `PlayTurn.java` dans le package `party` avec votre IDE. Une méthode `public static void main(String[] args)` est présente dans ce fichier.
 >  * Vous trouverez le sujet en pdf expliquant l'intégralité du projet [ici](doc/Sujet%20SAE.pdf)
 >  * Pour générér la documentation du projet, la commande (à faire a la racine du projet) est `javadoc -author -d doc/javadoc -classpath src/main/resources/cam-player-api-base.jar src/main/java/actors/.java src/main/java/exception/.java src/main/java/strategy/.java src/main/java/.java
 
