@@ -57,7 +57,7 @@ public class Game extends Subject{
     /**
      * Si c'est le tour du chasseur (par défaut c'est le tour du chasseur)
      */
-    private static boolean isTurnHunter = false;
+    private boolean isTurnHunter = false;
     /**
      * Le tour actuel de la partie
      */
@@ -66,10 +66,6 @@ public class Game extends Subject{
      * Permet de savoir si le monstre a gagner 
      */
     private boolean winMonster = false;
-    /**
-     * Permet de savoir si le chasseur a gagner 
-     */
-    private boolean winHunter = false;
     /**
      * Permet de savoir si les déplacement sont possible en diagonal 
      */
@@ -188,7 +184,6 @@ public class Game extends Subject{
      * @return la cellule
      */
     public Cell getCell(int row, int col){
-        //System.out.println(this.gameTreeMap.get(new Coordinate(row, col)));
         if(this.gameTreeMap.get(new Coordinate(row, col)) == null){
             this.gameTreeMap.put(new Coordinate(row, col), new Cell('E', new CellEvent(new Coordinate(row, col), CellInfo.EMPTY)));
         }
@@ -295,13 +290,7 @@ public class Game extends Subject{
         setTurn(turn+1);
     }
 
-    /**
-     * Permet de savoir si c'est le tour du monstre
-     * @return si c'est le tour du monstre
-     */
-    public static boolean isIsTurnHunter() {
-        return isTurnHunter;
-    }
+
     /**
      * Permet de savoir si le monstre est une IA
      * @return si le monstre est une IA
@@ -533,8 +522,6 @@ public class Game extends Subject{
         boolean move = false;
         while(!move){
             Coordinate iCoord = this.monster.getMonsterStrategy().play();
-            /*this.gameTreeMap.get(this.isMonster()).set('E', CellInfo.EMPTY);
-            this.gameTreeMap.get(iCoord).set('M', CellInfo.MONSTER);*/
             this.monster.addCoordinate(iCoord);
             move = true; 
         }
@@ -601,18 +588,7 @@ public class Game extends Subject{
         for(int i=0;i<wall.size();i++){
             System.out.println(wall.get(i));
         }
-        /*for(int row=0;row<sizeX;row++){
-            for(int col = 0; col<sizeY;col++){
-                System.out.println(this.gameTreeMap.get(new Coordinate(row, col)).toString());
-            }
-        }
-        System.out.println("ICI");*/
         playMonster();
-        /*for(int row=0;row<sizeX;row++){
-            for(int col = 0; col<sizeY;col++){
-                System.out.println(this.gameTreeMap.get(new Coordinate(row, col)).toString());
-            }
-        }*/
     }
 
     /**
@@ -698,10 +674,7 @@ public class Game extends Subject{
                 this.gameTreeMap.replace(this.monster.getCoordinate(this.monster.getMonsterList().size()), new Cell('M', new CellEvent(new Coordinate(toRow,toCol), CellInfo.MONSTER)));
                 this.gameTreeMap.replace(this.monster.getCoordinate(this.monster.getMonsterList().size()-1), new Cell('E', new CellEvent(new Coordinate(toRow,toCol), CellInfo.EMPTY)));
                 return true;
-            }/*else if (gameTreeMap.get(new Coordinate(toRow,toCol)).getInfoCell()==CellInfo.EXIT){
-                System.out.println("Sortie trouvé !");
-                return true;
-            }*/else if (gameTreeMap.get(new Coordinate(toRow,toCol)).getInfoCell()==CellInfo.MONSTER){
+            } else if (gameTreeMap.get(new Coordinate(toRow,toCol)).getInfoCell()==CellInfo.MONSTER){
                 System.out.println("C'est " + this.monster.toString() + " !");
             }else{
                 System.out.println("Déplacement impossible !");
