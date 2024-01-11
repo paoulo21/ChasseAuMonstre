@@ -3,17 +3,55 @@ package main.javafx.party;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.FileReader;
 import java.io.FileWriter;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
+
+import com.opencsv.CSVReader;
+import com.opencsv.CSVWriter;
+import com.opencsv.exceptions.CsvException;
 
 import main.java.actors.Player;
 
 public class ReadWriteCSV {
     private static final String PATH = "src/main/resources/login/Account.csv";
 
-    private ReadWriteCSV() {
+    public ReadWriteCSV(String[] args) throws CsvException {
+
+        // Lire le fichier CSV
+        List<String[]> lines = new ArrayList<>();
+        try (CSVReader reader = new CSVReader(new FileReader(PATH))) {
+            lines = reader.readAll();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        // Modifier la ligne souhaitée (par exemple, la première ligne)
+        if (!lines.isEmpty()) {
+            String[] firstLine = lines.get(0);
+            firstLine[0] = "NAME";
+            firstLine[1] = "SIZEX";
+            firstLine[2] = "SIZEY";
+            firstLine[3] = "PURCENTWALL";
+            firstLine[4] = "MOREMOVE";
+            firstLine[5] = "MONSTERBOT";
+            firstLine[6] = "HUNTERBOT";
+            firstLine[7] = "LEVEL";
+            firstLine[8] = "FOG";
+            firstLine[9] = "MUSIC";
+            firstLine[10] = "VOLUME";
+            firstLine[11] = "MODE";
+        }
+
+        // Écrire les modifications dans le fichier CSV
+        try (CSVWriter writer = new CSVWriter(new FileWriter(PATH))) {
+            writer.writeAll(lines);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     /**
