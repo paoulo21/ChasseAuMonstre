@@ -181,7 +181,6 @@ Contacts :
 ## Semaine du 1 janvier ##
 
 # Hocine CHEBOUT #
-
 * Poursuite de l'implementation de la connexion de compte
 * Refactorisation de seetings.java
 * Réflexion sur lajout du mode "Best Of 3"
@@ -192,3 +191,11 @@ Contacts :
 # Manel BOUMANSOUR #
 
 # Paul-Louis GOMIS #
+
+## Semaine du 8 janvier ##
+
+# Hocine CHEBOUT #
+* Poursuit de l'implémentation de la connexion
+* Refactorisation du code
+* Ajout de lajadoc
+* Ajout de tests

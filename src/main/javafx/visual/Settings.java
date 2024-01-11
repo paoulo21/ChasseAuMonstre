@@ -48,7 +48,6 @@ public class Settings extends Stage {
     private boolean isMusicOn;
     private boolean isBotOnMonster;
     private boolean isBotOnHunter;
-    private boolean isWallactive = false;
     private MediaPlayer mediaPlayer;
     private CheckBox botMonster = new CheckBox();
     private CheckBox botHunter = new CheckBox();
@@ -74,7 +73,6 @@ public class Settings extends Stage {
     private String font = "invalidfont.ttf";
     private Button music = new Button(OFF);
     private File directory = new File(PATH_TEXTURE);
-    private Button wallActive = new Button(ON);
     private File selectedFile;
     private Button save;
 
@@ -205,20 +203,9 @@ public class Settings extends Stage {
         });
 
         percentWall.setOnMouseReleased(e->{
-            Game.setProba((int)percentWall.getValue());
-            System.out.println((int)percentWall.getValue());
-        });
-        wallActive.setOnAction(event -> {
-            if (isWallactive) {
-                wallActive.setText(ON);
-                percentWall.setDisable(false);
-                isWallactive = !isWallactive;
-                
-            } else {
-                wallActive.setText(OFF);
-                percentWall.setDisable(true);
-                isWallactive = !isWallactive;
-            }
+            int nbwall = percentWall.getValue();
+            Game.setProba(nbwall);
+            System.out.println(percentWall.getValueFactory().getValue());
         });
 
         Alert youSure = new Alert(Alert.AlertType.INFORMATION, "Vos préférences seront sauvegardées jusqu'à fermeture du jeu.\nUne fois le jeu férmé, vos parametres seront perdus.");
@@ -311,9 +298,6 @@ public class Settings extends Stage {
                 sizeTabX.getValueFactory().setValue(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).getSizeX());
                 sizeTabY.getValueFactory().setValue(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).getSizeY());
                 percentWall.getValueFactory().setValue(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).getPurcentWall());
-                wallActive.setText(ON);
-                percentWall.setDisable(false);
-                isWallactive = !isWallactive;
                 MORE_MOVE.setSelected(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).isMoreMove());
                 botMonster.setSelected(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).isMonsterBot());
                 isBotOnMonster = ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).isMonsterBot();
@@ -433,7 +417,6 @@ public class Settings extends Stage {
             createNodeWithTitle(NONE_LABEL, createButtonBox(login, logout, save)),
             createLabelAndNode(sizeXLabel, sizeTabX, DEFAULT_SIZE),
             createLabelAndNode(sizeYLabel, sizeTabY, DEFAULT_SIZE),
-            createLabelAndNode(wallActiveLabel, wallActive, DEFAULT_SIZE),
             createLabelAndNode(percentWallLabel, percentWall, DEFAULT_SIZE),
             createLabelAndNode(monsterBotLabel, botMonster, DEFAULT_SIZE),
             createLabelAndNode(nameMonsterLabel, nameMonster, DEFAULT_SIZE),
