@@ -181,26 +181,6 @@ public class MonsterView extends PlateauStage {
         }
     }
 
-
-    /**
-     * Fonction qui permet de générer les cases (pas terminer)
-     */
-    private void generateNearbyCell() {
-        Coordinate[] listCoo  = super.game.generatePossibleMove();
-        if(printPossibleMove){
-            for (int i = 0; i < listCoo.length ; i++) {
-                Coordinate coo = listCoo[i];
-                int adjRow = coo.getRow();
-                int adjCol = coo.getCol();
-                if (super.game.getCell(adjRow, adjCol) != null && super.game.getCell(adjRow, adjCol).getInfoCell().equals(CellInfo.EMPTY) && coo.getRow() == adjRow && coo.getCol() == adjCol){
-                        super.setRecImage(coo.getRow(), coo.getCol(), this.getStringPathTexturePack() +  DIRECTION[i]);
-                }
-            }
-        }else{
-            this.displayEmpty();
-        }
-    }
-
     /**
      * Permet d'initialiser la vue du monstre
      */
