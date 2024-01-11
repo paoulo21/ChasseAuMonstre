@@ -338,7 +338,27 @@ public class Settings extends Stage {
                 wantCreate.showAndWait().filter(response -> response == wantCreate.getButtonTypes().get(0)).ifPresent(response -> {
                     // À FAIRE : Enregistrer le nouveau joueur ici
                     // Puis exporter le nouveau joueur
-                    ReadWriteCSV.exportCSV(ReadWriteCSV.importCSV());
+                    String name = getUserName;
+                    String sizeX = sizeTabX.getValueFactory().toString();
+                    String sizeY = sizeTabY.getValueFactory().toString();
+                    String purcentWall = percentWall.getValue() + "";
+                    String moreMoves = MORE_MOVE.isSelected() + "";
+                    String monsterBot = botHunter.isSelected() + "";
+                    String hunterBot = botHunter.isSelected() + "";
+                    String level;
+                    if (medium.isSelected()) {
+                        level = "medium";
+                    } else if (hard.isSelected()) {
+                        level = "hard";
+                    }else{
+                        level = "easy";
+                    }
+                    String fogs = fog.getValueFactory().toString();
+                    String musicActivated = String.valueOf(isMusicOn);
+                    String volume = String.valueOf(volumeChoice.getValue());
+                    String mode = listView.getSelectionModel().getSelectedItem();
+                    String[] player = {name, sizeX, sizeY, purcentWall, moreMoves, monsterBot, hunterBot, level, fogs, musicActivated, volume, mode};
+                    ReadWriteCSV.editCsv(player);
                 });
             }
         });
