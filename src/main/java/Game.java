@@ -134,7 +134,7 @@ public class Game extends Subject{
         this.sizeX = board.getheight();
         this.sizeY = board.getwidth();
         this.gameTreeMap = board.getBoard();
-
+        this.board = board;
         this.monster = monster;
         this.hunter = hunter;
         this.monster.addCoordinate(board.getFirstOccurence(CellInfo.MONSTER));
@@ -155,6 +155,7 @@ public class Game extends Subject{
      */
     public Game() {
         this(DEF_SIZE,DEF_SIZE,new Monster(), new Hunter());
+        board = new Board();
     }
 
     /** 
@@ -367,7 +368,7 @@ public class Game extends Subject{
         Coordinate cooMonster = new Coordinate(r.nextInt(this.getSizeX()),r.nextInt(getSizeY()));
         Coordinate cooExit = new Coordinate(r.nextInt(this.getSizeX()),r.nextInt(getSizeY()));
 
-        Board board = new Board(sizeX, sizeY, cooMonster.getRow(), cooMonster.getCol(),cooExit.getRow(),cooExit.getCol(),this.probaWall);
+        board = new Board(sizeX, sizeY, cooMonster.getRow(), cooMonster.getCol(),cooExit.getRow(),cooExit.getCol(),this.probaWall);
 
         this.monster.addCoordinate(cooMonster);
         this.gameTreeMap =  board.getBoard();
@@ -526,13 +527,15 @@ public class Game extends Subject{
      * Permet de recommencer une nouvelle partie 
      */
     public void resetGame(){
-        if (!isPredefined() || monster.size()>1) {
+        getHunter().resetHunter();
+        if (!isPredefined() || monster.size()>1){
+            initializeBoard();
+        }
+        gameTreeMap = board.getBoard();
+        if (monster.size()>1) {
             getMonster().resetMonster();
             getMonster().addCoordinate(board.getMonsterCoordinate());
         }
-        getHunter().resetHunter();
-        if (!isPredefined())
-            initializeBoard();
         setGameOver(false);
         setTurn(1);
         setWinMonster(false);

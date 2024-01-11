@@ -56,6 +56,10 @@ public class Board {
         this(width, height, r.nextInt(width), r.nextInt(height), r.nextInt(width), r.nextInt(height), propa);
         displayBoard();
     }
+    public Board() {
+        this(10, 10, r.nextInt(10), r.nextInt(10), r.nextInt(10), r.nextInt(10), 25);
+        displayBoard();
+    }
     /**
      * COnstructeur de Board
      * @param width
