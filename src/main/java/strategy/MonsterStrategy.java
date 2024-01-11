@@ -65,6 +65,14 @@ public class MonsterStrategy implements IMonsterStrategy{
     }
 
     /**
+     * <p>La méthode permet de savoir si les coordonnées saisies sont dans la vue</p>
+     * @return un boolean
+     */
+    boolean isValid(int x, int y){
+        return view.length >= x && view.length >= y && x >= 0 && y >= 0;
+    }
+
+    /**
      * <p>La méthode qui va envoyer la coordonées de déplacement du monstre</p>
      * @return la coordonée du prochain déplacement du monstre
      */
@@ -73,42 +81,34 @@ public class MonsterStrategy implements IMonsterStrategy{
         Coordinate e = this.g.whereExit(); 
         int diffRow = m.getRow() - e.getRow();
         int diffCol = m.getCol() - e.getCol();
-        if(diffRow != 0 || diffCol != 0){
-            if(diffRow < 0 && diffCol < 0){
-                if(view[m.getRow() + 1][m.getCol() + 1]){
-                    return new Coordinate(m.getRow() + 1, m.getCol() + 1);
-                }
-            }else if(diffRow < 0 && diffCol > 0){
-                if(view[m.getRow() + 1][m.getCol() - 1]){
-                    return new Coordinate(m.getRow() + 1, m.getCol() - 1);
-                }
-            }else if(diffRow < 0){
-                if(view[m.getRow() + 1][m.getCol()]){
-                    return new Coordinate(m.getRow() + 1, m.getCol());
-                }
-            }else if(diffRow > 0 && diffCol < 0){
-                if(view[m.getRow() - 1][m.getCol() + 1]){
-                    return new Coordinate(m.getRow() - 1, m.getCol() + 1);
-                }
-            }else if(diffRow > 0 && diffCol > 0){
-                if(view[m.getRow() - 1][m.getCol() - 1]){
-                    return new Coordinate(m.getRow() - 1, m.getCol() - 1);
-                }
-            }else if(diffRow > 0){
-                if(view[m.getRow() - 1][m.getCol()]){
-                    return new Coordinate(m.getRow() - 1, m.getCol());
-                }
-            }else if(diffCol < 0){
-                if(view[m.getRow()][m.getCol() + 1]){
-                    return new Coordinate(m.getRow(), m.getCol() + 1);
-                }
-            }else if(diffCol > 0){
-                if(view[m.getRow()][m.getCol() - 1]){
-                    return new Coordinate(m.getRow(), m.getCol() - 1);
-                }
-            }
-        }   
-        return new Coordinate(0);      
+        if(diffRow < 0 && isValid(m.getRow() + 1,m.getCol()) && view[m.getRow() + 1][m.getCol()]){
+            return new Coordinate(m.getRow() + 1, m.getCol());
+        }else if((diffRow < 0 && diffCol < 0) && isValid(m.getRow() + 1,m.getCol() + 1) && view[m.getRow() + 1][m.getCol() + 1]){
+            return new Coordinate(m.getRow() + 1, m.getCol() + 1);
+        }else if((diffRow < 0 && diffCol > 0) && isValid(m.getRow() + 1,m.getCol() - 1) && view[m.getRow() + 1][m.getCol() - 1]){
+            return new Coordinate(m.getRow() + 1, m.getCol() - 1);
+        }else if(diffRow < 0 && isValid(m.getRow() + 1,m.getCol() + 1) && view[m.getRow() + 1][m.getCol() + 1]){
+            return new Coordinate(m.getRow() + 1, m.getCol() + 1);
+        }else if(diffRow > 0 && isValid(m.getRow() - 1,m.getCol()) && view[m.getRow() - 1][m.getCol()]){
+            return new Coordinate(m.getRow() - 1, m.getCol());
+        }else if((diffRow > 0 && diffCol < 0) && isValid(m.getRow() - 1,m.getCol() + 1) && view[m.getRow() - 1][m.getCol() + 1]){
+            return new Coordinate(m.getRow() - 1, m.getCol() + 1);
+        }else if((diffRow > 0 && diffCol > 0) && isValid(m.getRow() - 1,m.getCol() - 1) && view[m.getRow() - 1][m.getCol() - 1]){
+            return new Coordinate(m.getRow() - 1, m.getCol() - 1);
+        }else if(diffCol < 0 && isValid(m.getRow(),m.getCol() + 1) && view[m.getRow()][m.getCol() + 1]){
+            return new Coordinate(m.getRow(), m.getCol() + 1);
+        }else if(diffCol < 0 && isValid(m.getRow() + 1,m.getCol() + 1) && view[m.getRow() + 1][m.getCol() + 1]){
+            return new Coordinate(m.getRow() + 1, m.getCol() + 1);
+        }else if(diffCol < 0 && isValid(m.getRow() - 1,m.getCol() + 1) && view[m.getRow() - 1][m.getCol() + 1]){
+            return new Coordinate(m.getRow() - 1, m.getCol() + 1);
+        }else if(diffCol > 0 && isValid(m.getRow(),m.getCol() - 1) && view[m.getRow()][m.getCol() - 1]){
+            return new Coordinate(m.getRow(), m.getCol() - 1);
+        }else if(diffCol > 0 && isValid(m.getRow() + 1,m.getCol() - 1) && view[m.getRow() + 1][m.getCol() - 1]){
+            return new Coordinate(m.getRow() + 1, m.getCol() - 1);
+        }else if(diffCol > 0 && isValid(m.getRow() - 1,m.getCol() - 1) && view[m.getRow() - 1][m.getCol() - 1]){
+            return new Coordinate(m.getRow() - 1, m.getCol() - 1);
+        }
+        return new Coordinate(0);
     }
 
     /**
