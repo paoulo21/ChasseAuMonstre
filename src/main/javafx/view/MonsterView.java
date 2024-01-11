@@ -192,10 +192,8 @@ public class MonsterView extends PlateauStage {
                 Coordinate coo = listCoo[i];
                 int adjRow = coo.getRow();
                 int adjCol = coo.getCol();
-                if (super.game.getCell(adjRow, adjCol) != null && super.game.getCell(adjRow, adjCol).getInfoCell().equals(CellInfo.EMPTY)){
-                    if(coo.getRow() == adjRow && coo.getCol() == adjCol){
+                if (super.game.getCell(adjRow, adjCol) != null && super.game.getCell(adjRow, adjCol).getInfoCell().equals(CellInfo.EMPTY) && coo.getRow() == adjRow && coo.getCol() == adjCol){
                         super.setRecImage(coo.getRow(), coo.getCol(), this.getStringPathTexturePack() +  DIRECTION[i]);
-                    }
                 }
             }
         }else{
@@ -219,10 +217,6 @@ public class MonsterView extends PlateauStage {
         if (game.isGameOver()) {
             showPopup("La partie est terminé !");
         } else {
-            /*if (Objects.equals(game.whereExit(), new Coordinate(toRow, toCol))) {
-                game.setWinMonster(true);
-                buttonChangeTurn.setVisible(true);
-            }*/
 
             if (!super.game.getIsTurnHunter() && !hasMoved) {
                 if (super.game.moveMonster(toRow, toCol)) {
@@ -237,7 +231,6 @@ public class MonsterView extends PlateauStage {
                     this.monsterCol = toCol;
                     buttonChangeTurn.setVisible(true);
                     this.hasMoved = true;
-                    //game.getMonster().addCoordinate(toCol,toRow);
                 }
             } else {
                 showPopup("C'est pas ton tour !!! ");
@@ -265,10 +258,8 @@ public class MonsterView extends PlateauStage {
         System.out.println("Jai bougé");
     }
 
-
+    @Override
     protected void handleCellClick(int row, int col) {
-        Coordinate clickedCoordinate = new Coordinate(row, col); 
-        Cell clickedCell = gameTreeMap.get(clickedCoordinate);
         moveMonster(row, col);
     }
 

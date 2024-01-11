@@ -69,9 +69,9 @@ public class GameBoard extends Application implements Observer {
      */
     public GameBoard() {
         this(SIZE_DEFAULT,SIZE_DEFAULT);
-        Game g = new Game();
-        g.initializeBoard();
-        this.gameTreeMap = g.getGameTreeMap();
+        Game game = new Game();
+        game.initializeBoard();
+        this.gameTreeMap = game.getGameTreeMap();
     }
     /**
      * Fonction instanciant la grille de jeu affichant la fenetre

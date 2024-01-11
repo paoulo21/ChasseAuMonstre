@@ -2,7 +2,6 @@ package main.java;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
-import java.time.Year;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -17,8 +16,8 @@ public class Board {
     private int width;
     private int height;
     private TreeMap<Coordinate, Cell> grid = new TreeMap<>();
-    private final int[] dx = {0, 1, 0, -1};
-    private final int[] dy = {-1, 0, 1, 0};
+    private final int[] DX = {0, 1, 0, -1};
+    private final int[] DY = {-1, 0, 1, 0};
     private static Random r = new Random();
     private Coordinate monster;
     private Coordinate exit;
@@ -78,7 +77,13 @@ public class Board {
         this.convertFileToTreeMap(file);
     }
 
+    public Coordinate getMonster() {
+        return monster;
+    }
 
+    public void setMonster(Coordinate monster) {
+        this.monster = monster;
+    }
 
     private void cleanNextToExit(int xExit, int yExit) {
         for (int i = -1; i < 2; i++) {
@@ -95,16 +100,15 @@ public class Board {
      * @param propa la probabité qu'il y ait un mur sur une case
      */
     private void initgrid(int propa) {
-        Random r = new Random();
+        Random rand = new Random();
         int valueAlea;
         for (int i = 0; i < height; i++) {
             for (int j = 0; j < width; j++) {
-                valueAlea = r.nextInt(100);
+                valueAlea = rand.nextInt(100);
                 if (valueAlea > propa) {
                     this.grid.put(new Coordinate(i,j), new Cell('E', new CellEvent(new Coordinate(i,j), CellInfo.EMPTY)));
                 }else{
                     this.grid.put(new Coordinate(i,j), new Cell('W', new CellEvent(new Coordinate(i,j), CellInfo.WALL)));
-   
                 }
             }
         }
@@ -139,11 +143,11 @@ public class Board {
     private void generateBoard(int xMonster, int yMonster, int xExit, int yExit) {
         int[] directions = {0, 1, 2, 3};
             for (int direction : directions) {
-                int nx = xMonster + dx[direction] * 2;
-                int ny = yMonster + dy[direction] * 2;
+                int nx = xMonster + DX[direction] * 2;
+                int ny = yMonster + DY[direction] * 2;
         
-            if (isValide(nx, ny, xExit, yExit) && !estDeadEnd(nx, ny)) {
-                this.grid.put(new Coordinate(xMonster + dx[direction], yMonster + dy[direction]), new Cell('E', new CellEvent(new Coordinate(xMonster + dx[direction], yMonster + dy[direction]), CellInfo.EMPTY)));
+            if (isValide(nx, ny, xExit, yExit) && !isDeadEnd(nx, ny)) {
+                this.grid.put(new Coordinate(xMonster + DX[direction], yMonster + DY[direction]), new Cell('E', new CellEvent(new Coordinate(xMonster + DX[direction], yMonster + DY[direction]), CellInfo.EMPTY)));
                 this.grid.put(new Coordinate(nx, ny), new Cell('E', new CellEvent(new Coordinate(nx, ny), CellInfo.EMPTY)));
                 generateBoard(nx, ny, xExit, yExit);
             }
@@ -159,14 +163,13 @@ public class Board {
         return (x >= 0 && y >= 0) && (x < height && y < width);
     }
 
-
-    private boolean estDeadEnd(int x, int y) {
+    private boolean isDeadEnd(int x, int y) {
         int[] directions = {0, 1, 2, 3};
         int count = 0;
     
         for (int i = 0; i < directions.length; i++) {
-            int nx = x + dx[directions[i]];
-            int ny = y + dy[directions[i]];
+            int nx = x + DX[directions[i]];
+            int ny = y + DY[directions[i]];
     
             if (isValide(nx, ny)) {
                 count++;
@@ -272,7 +275,6 @@ public class Board {
      */
     private List<Coordinate> getWalls(){
         List<Coordinate> list = new ArrayList<>();
-
         for (int i = 0; i < height; i++) {
             for (int j = 0; j < width; j++) {
                 if (grid.get(new Coordinate(i,j)).getInfoCell() == CellInfo.WALL) {
@@ -369,6 +371,7 @@ public class Board {
         }
         if (car == 'M' || car == 'm') {
             return new Cell('M', new CellEvent(coo, CellInfo.MONSTER));
+
         }
         if (car == 'X' || car == 'x') {
             return new Cell('X', new CellEvent(coo, CellInfo.EXIT));

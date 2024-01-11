@@ -95,6 +95,9 @@ public class Game extends Subject{
      * Permet de savoir le brouillard 
      */
     private int fog = 0;
+    private boolean predefined = false;
+
+    private Board board;
 
     /**
      * Constructeur avec des paramètres
@@ -132,7 +135,6 @@ public class Game extends Subject{
         this.sizeY = board.getwidth();
         this.gameTreeMap = board.getBoard();
 
-        
         this.monster = monster;
         this.hunter = hunter;
         this.monster.addCoordinate(board.getFirstOccurence(CellInfo.MONSTER));
@@ -223,8 +225,8 @@ public class Game extends Subject{
      * Permet de récupérer si c'est le tour du chasseur
      * @return si c'est le tour du chasseur
      */
-    public static boolean getIsTurnHunter() {
-        return Game.isTurnHunter;
+    public boolean getIsTurnHunter() {
+        return isTurnHunter;
     }
 
     /**
@@ -262,8 +264,8 @@ public class Game extends Subject{
      * Successeur de isTurnHunter
      * @param isTurnHunter le changement de tour
      */
-    public static void setIsTurnHunter(boolean isTurnHunter) {
-        Game.isTurnHunter = isTurnHunter;
+    public void setIsTurnHunter(boolean isTurnHunter) {
+        this.isTurnHunter = isTurnHunter;
     }
 
     /**
@@ -341,6 +343,22 @@ public class Game extends Subject{
         this.fog = fog;
     }
 
+    public boolean isPredefined() {
+        return predefined;
+    }
+
+    public void setPredefined(boolean predefined) {
+        this.predefined = predefined;
+    }
+
+    public Board getBoard() {
+        return board;
+    }
+
+    public void setBoard(Board board) {
+        this.board = board;
+    }
+
     /**
      * <p>La méthode qui permet d'initialiser le plateau</p>
      */
@@ -404,6 +422,9 @@ public class Game extends Subject{
             throw new IllegalArgumentException("Le monstre n'est pas sur le plateau");
         }
 
+    }
+    public void addMonsterCoordinate(Coordinate monsterCoo){
+        monster.addCoordinate(monsterCoo);
     }
 
     /**
@@ -505,13 +526,17 @@ public class Game extends Subject{
      * Permet de recommencer une nouvelle partie 
      */
     public void resetGame(){
-        getMonster().resetMonster();
+        if (!isPredefined() || monster.size()>1) {
+            getMonster().resetMonster();
+            getMonster().addCoordinate(board.getMonsterCoordinate());
+        }
         getHunter().resetHunter();
-        initializeBoard();
+        if (!isPredefined())
+            initializeBoard();
         setGameOver(false);
         setTurn(1);
         setWinMonster(false);
-        Game.setIsTurnHunter(false);
+        setIsTurnHunter(false);
     }
 
     /**
