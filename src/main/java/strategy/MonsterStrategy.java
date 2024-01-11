@@ -1,8 +1,5 @@
 package main.java.strategy;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
 import java.util.Random;
 
 import fr.univlille.iutinfo.cam.player.monster.IMonsterStrategy;
@@ -24,25 +21,20 @@ public class MonsterStrategy implements IMonsterStrategy{
      * la vue du monstre
      */
     private boolean[][] view;
-    /**
-     * le jeu
-     */
-    public Game game;
-    /**
-     * le parcour du monstre
-     */
-    private Map<Integer,Coordinate> parcours = new HashMap<>();
 
     /**
-     * <p>Le constructeur de la classe MonsterStrategy</p>
-     * @param game le jeu
-     * @see Game
-     * @see MonsterStrategy
-     * @see MonsterStrategy#initParcoursInter()
+     * la game en cours
      */
-    public MonsterStrategy(Game game){
-        this.game = game;
-        this.initParcoursInter();
+    public Game g;
+
+    /**
+     * <p>Le constructeur qui prends en paramètre un tableau à deux dimensions de boolean et une game</p>
+     * @param view la vue du monstre
+     * @param g la game du monstre
+     */
+    public MonsterStrategy(boolean[][] view, Game g){
+        this.view = view;
+        this.g = g;
     }
 
     /**
@@ -50,103 +42,26 @@ public class MonsterStrategy implements IMonsterStrategy{
      */
     public MonsterStrategy(){}
 
-    /**
-     * <p>La méthode qui permet de renvoyer la prochiane coordonée de déplacement de l'IA du monstre en mode facile</p>
-     * @return la coordonée du prochain déplacement du monstre, si le monstre ne peut pas se déplacer, la méthode renvoie null
-     * @see Coordinate
+
+     /**
+     * <p>La méthode qui permet de renvoyer la prochaine coordonée de déplacement de l'IA du monstre en mode facile</p>
+     * @return la coordonée du prochain déplacement du monstre
      */
-    public Coordinate initParcoursEasy(){
-        List<Coordinate> wall = this.game.getWallCoordinate();
-        Coordinate startMonster = this.game.getMonsterCoordinate();
+    public Coordinate playEasy(){
+        Coordinate m = this.g.getMonsterCoordinate();
         Random r = new Random();
         int i;
         i = r.nextInt(4);
-        if(i == 0 && !wall.contains(new Coordinate(startMonster.getRow() + 1, startMonster.getCol()))){
-            return new Coordinate(startMonster.getRow() + 1, startMonster.getCol());
-        }else if(i == 1 && !wall.contains(new Coordinate(startMonster.getRow() , startMonster.getCol() + 1))){
-            return new Coordinate(startMonster.getRow() , startMonster.getCol() + 1);
-        }else if(i == 2 && !wall.contains(new Coordinate(startMonster.getRow() - 1, startMonster.getCol()))){
-            return new Coordinate(startMonster.getRow() - 1, startMonster.getCol());
-        }else if(i == 3 && !wall.contains(new Coordinate(startMonster.getRow(), startMonster.getCol() - 1))){
-            return new Coordinate(startMonster.getRow(), startMonster.getCol() - 1);
+        if(i == 0 && view[m.getRow() + 1][m.getCol()]){
+            return new Coordinate(m.getRow() + 1, m.getCol());
+        }else if(i == 1 && view[m.getRow() ][m.getCol() + 1]){
+            return new Coordinate(m.getRow() , m.getCol() + 1);
+        }else if(i == 2 && view[m.getRow() - 1][m.getCol()]){
+            return new Coordinate(m.getRow() - 1, m.getCol());
+        }else if(i == 3 && view[m.getRow() ][m.getCol() - 1]){
+            return new Coordinate(m.getRow(), m.getCol() - 1);
         }
         return null;     
-    }
-
-
-    /**
-     * <p>La méthode qui permet d'initialiser une liste de coordonée qui représente le parcours de l'IA du monstre en mode intermédiaire</p>
-     */
-    public void initParcoursInter(){
-        boolean complete = false;
-        List<Coordinate> wall = this.game.getWallCoordinate();
-        Coordinate exit = this.game.whereExit();
-        Coordinate startMonster = this.game.getMonsterCoordinate();
-        this.parcours.put(0, startMonster);
-        int diffRow = 0;
-        int diffCol = 0;
-        while(!complete){
-            startMonster = this.parcours.get(this.parcours.size() - 1);
-            if(startMonster.equals(exit)){
-                complete = true;
-            }else{
-                diffRow = startMonster.getRow() - exit.getRow();
-                diffCol = startMonster.getCol() - exit.getCol();
-                if(diffRow != 0){
-                    if(diffRow < 0){
-                        if(!wall.contains(new Coordinate(startMonster.getRow() + 1, startMonster.getCol()))){
-                            this.parcours.put(this.parcours.size(),new Coordinate(startMonster.getRow() + 1, startMonster.getCol()));
-                        }else if(diffCol < 0){
-                            if(!wall.contains(new Coordinate(startMonster.getRow() + 1, startMonster.getCol() + 1))){
-                                this.parcours.put(this.parcours.size(),new Coordinate(startMonster.getRow() + 1, startMonster.getCol() + 1));
-                            }
-                        }else if(diffCol > 0){
-                            if(!wall.contains(new Coordinate(startMonster.getRow() + 1, startMonster.getCol() - 1))){
-                                this.parcours.put(this.parcours.size(),new Coordinate(startMonster.getRow() + 1, startMonster.getCol() - 1));
-                            }
-                        }
-                    }else if(diffRow > 0){
-                        if(!wall.contains(new Coordinate(startMonster.getRow() - 1, startMonster.getCol()))){
-                            this.parcours.put(this.parcours.size(),new Coordinate(startMonster.getRow() - 1, startMonster.getCol()));
-                        }else if(diffCol < 0){
-                            if(!wall.contains(new Coordinate(startMonster.getRow() - 1, startMonster.getCol() + 1))){
-                                this.parcours.put(this.parcours.size(),new Coordinate(startMonster.getRow() - 1, startMonster.getCol() + 1));
-                            }
-                        }else if(diffCol > 0){
-                            if(!wall.contains(new Coordinate(startMonster.getRow() - 1, startMonster.getCol() - 1))){
-                                this.parcours.put(this.parcours.size(),new Coordinate(startMonster.getRow() - 1, startMonster.getCol() - 1));
-                            }
-                        }
-                    }
-                }else if(diffCol != 0){
-                    if(diffCol < 0){
-                        if(!wall.contains(new Coordinate(startMonster.getRow(), startMonster.getCol() + 1))){
-                            this.parcours.put(this.parcours.size(),new Coordinate(startMonster.getRow(), startMonster.getCol() + 1));
-                        }else if(!wall.contains(new Coordinate(startMonster.getRow() + 1, startMonster.getCol() + 1))){
-                            this.parcours.put(this.parcours.size(),new Coordinate(startMonster.getRow() + 1 , startMonster.getCol() + 1));
-                        }else if(!wall.contains(new Coordinate(startMonster.getRow() - 1, startMonster.getCol() + 1))){
-                            this.parcours.put(this.parcours.size(),new Coordinate(startMonster.getRow() - 1 , startMonster.getCol() + 1));
-                        }
-                    }else if(diffCol > 0){
-                        if(!wall.contains(new Coordinate(startMonster.getRow(), startMonster.getCol() - 1))){
-                            this.parcours.put(this.parcours.size(),new Coordinate(startMonster.getRow(), startMonster.getCol() - 1));
-                        }else if(!wall.contains(new Coordinate(startMonster.getRow() + 1, startMonster.getCol() - 1))){
-                            this.parcours.put(this.parcours.size(),new Coordinate(startMonster.getRow() + 1 , startMonster.getCol() - 1));
-                        }else if(!wall.contains(new Coordinate(startMonster.getRow() - 1, startMonster.getCol() - 1))){
-                            this.parcours.put(this.parcours.size(),new Coordinate(startMonster.getRow() - 1 , startMonster.getCol() - 1));
-                        }
-                    }
-                }
-            } 
-        }
-        this.parcours.remove(0);
-    }
-
-
-    /**
-     * <p>La méthode qui permet d'initialiser une liste de coordonée qui représente le parcours de l'IA du monstre en mode compliqué</p>
-     */
-    public void initParcoursComp(){
     }
 
     /**
@@ -154,10 +69,46 @@ public class MonsterStrategy implements IMonsterStrategy{
      * @return la coordonée du prochain déplacement du monstre
      */
     public Coordinate play() {
-        Coordinate c = this.parcours.get(1);
-        this.parcours.remove(c);
-        return c;
-        //return initParcoursEasy() ;
+        Coordinate m = this.g.getMonsterCoordinate();
+        Coordinate e = this.g.whereExit(); 
+        int diffRow = m.getRow() - e.getRow();
+        int diffCol = m.getCol() - e.getCol();
+        if(diffRow != 0 || diffCol != 0){
+            if(diffRow < 0 && diffCol < 0){
+                if(view[m.getRow() + 1][m.getCol() + 1]){
+                    return new Coordinate(m.getRow() + 1, m.getCol() + 1);
+                }
+            }else if(diffRow < 0 && diffCol > 0){
+                if(view[m.getRow() + 1][m.getCol() - 1]){
+                    return new Coordinate(m.getRow() + 1, m.getCol() - 1);
+                }
+            }else if(diffRow < 0){
+                if(view[m.getRow() + 1][m.getCol()]){
+                    return new Coordinate(m.getRow() + 1, m.getCol());
+                }
+            }else if(diffRow > 0 && diffCol < 0){
+                if(view[m.getRow() - 1][m.getCol() + 1]){
+                    return new Coordinate(m.getRow() - 1, m.getCol() + 1);
+                }
+            }else if(diffRow > 0 && diffCol > 0){
+                if(view[m.getRow() - 1][m.getCol() - 1]){
+                    return new Coordinate(m.getRow() - 1, m.getCol() - 1);
+                }
+            }else if(diffRow > 0){
+                if(view[m.getRow() - 1][m.getCol()]){
+                    return new Coordinate(m.getRow() - 1, m.getCol());
+                }
+            }else if(diffCol < 0){
+                if(view[m.getRow()][m.getCol() + 1]){
+                    return new Coordinate(m.getRow(), m.getCol() + 1);
+                }
+            }else if(diffCol > 0){
+                if(view[m.getRow()][m.getCol() - 1]){
+                    return new Coordinate(m.getRow(), m.getCol() - 1);
+                }
+            }
+        }   
+        return new Coordinate(0);      
     }
 
     /**
@@ -177,13 +128,4 @@ public class MonsterStrategy implements IMonsterStrategy{
     public void initialize(boolean[][] arg0) {
         this.view = arg0;
     }
-
-    /**
-     * Permet de recuperer le parcour que va emprinter le monstre
-     * @return le parcour du monstre
-     */
-    public Map<Integer, Coordinate> getParcours(){
-        return this.parcours;
-    }
-    
 }
