@@ -15,21 +15,21 @@ public class Board {
     private int width;
     private int height;
     private TreeMap<Coordinate, Cell> grid = new TreeMap<>();
-    private final int[] DX = {0, 1, 0, -1};
-    private final int[] DY = {-1, 0, 1, 0};
+    private static final int[] DX = {0, 1, 0, -1};
+    private static final int[] DY = {-1, 0, 1, 0};
     private static Random r = new Random();
     private Coordinate monster;
     private Coordinate exit;
-
+    private Random rand = new Random();
     /**
-     * COnstructeur de Board
-     * @param width
-     * @param height
-     * @param xMonster
-     * @param yMonster
-     * @param xExit
-     * @param yExit
-     * @param propa
+     * Constructeur de Board
+     * @param width la largeur du plateau
+     * @param height la hauteur du plateau
+     * @param xMonster la coordonnée x du monstre
+     * @param yMonster la coordonnée y du monstre
+     * @param xExit la coordonnée x de la sortie
+     * @param yExit la coordonnée y de la sortie
+     * @param propa la probabilité qu'il y ait un mur sur une case
      */
     public Board(int width, int height, int xMonster, int yMonster, int xExit, int yExit, int propa) {
         this.width = width;
@@ -41,29 +41,32 @@ public class Board {
         initgrid(propa);
         generateBoard(xMonster, yMonster, xExit, yExit);
         setMonsterExit(xMonster, yMonster, xExit, yExit);
-        cleanNextToExit(xExit,xMonster);
-
+        cleanNextToExit();
     }
- 
+
     /**
-     * COnstructeur de Board
-     * @param width
-     * @param height
-     * @param propa
+     * Le constructeur de Board
+     * @param width la largeur du plateau
+     * @param height la hauteur du plateau
+     * @param propa la probabilité qu'il y ait un mur sur une case
      */
     public Board(int width, int height, int propa) {
         this(width, height, r.nextInt(width), r.nextInt(height), r.nextInt(width), r.nextInt(height), propa);
         displayBoard();
     }
+
+    /**
+     * Le constructeur par défaut de Board
+     */
     public Board() {
         this(10, 10, r.nextInt(10), r.nextInt(10), r.nextInt(10), r.nextInt(10), 25);
         displayBoard();
     }
     /**
-     * COnstructeur de Board
-     * @param width
-     * @param height
-     * @param map
+     * Le constructeur de Board
+     * @param width la largeur du plateau
+     * @param height la hauteur du plateau
+     * @param map le plateau
      */
     public Board(int width, int height, TreeMap<Coordinate,Cell> map) {
         this.width  =width;
@@ -73,22 +76,29 @@ public class Board {
 
     /**
      * Construit un Board a partir d'un fichier txt
-     * @param file
+     * @param file le fichier txt
      * @throws InvalidCoordinateException
      */
     public Board(String file) throws InvalidCoordinateException{
         this.convertFileToTreeMap(file);
     }
 
+    /**
+     * @return la coordonnée du monstre
+     */
     public Coordinate getMonster() {
         return monster;
     }
 
+    /**
+     * Permet de modifier la coordonnée du monstre
+     * @param monster la nouvelle coordonnée du monstre
+     */
     public void setMonster(Coordinate monster) {
         this.monster = monster;
     }
 
-    private void cleanNextToExit(int xExit, int yExit) {
+    private void cleanNextToExit() {
         for (int i = -1; i < 2; i++) {
             for (int j = -1; j < 2; j++) {
                 if ((i != 0 && j != 0) && grid.get(new Coordinate(i, j)) != null && grid.get(new Coordinate(i, j)).getInfoCell() == CellInfo.WALL) {
@@ -103,7 +113,7 @@ public class Board {
      * @param propa la probabité qu'il y ait un mur sur une case
      */
     private void initgrid(int propa) {
-        Random rand = new Random();
+
         int valueAlea;
         for (int i = 0; i < height; i++) {
             for (int j = 0; j < width; j++) {
@@ -125,9 +135,8 @@ public class Board {
             for (int j = 0; j < width; j++) {
                 try {
                     System.out.print(this.grid.get(new Coordinate(i,j)).getName());
-                    
                 } catch (Exception e) {
-                   System.out.println("NULL");
+                    System.out.println("NULL");
                 }
                 
             }
@@ -138,10 +147,10 @@ public class Board {
     
     /**
      * Creer le plateau de jeu  
-     * @param xMonster
-     * @param yMonster
-     * @param xExit
-     * @param yExit
+     * @param xMonster la coordonnée x du monstre
+     * @param yMonster la coordonnée y du monstre
+     * @param xExit la coordonnée x de la sortie
+     * @param yExit la coordonnée y de la sortie
      */
     private void generateBoard(int xMonster, int yMonster, int xExit, int yExit) {
         int[] directions = {0, 1, 2, 3};
@@ -158,9 +167,9 @@ public class Board {
     }
         /**
          * Permet de savoir si les valeurs sont valide
-         * @param x
-         * @param y
-         * @return
+         * @param x la coordonnée x
+         * @param y la coordonnée y
+         * @return true si les valeurs sont valide
          */
     public boolean isValide(int x, int y){
         return (x >= 0 && y >= 0) && (x < height && y < width);
@@ -186,23 +195,22 @@ public class Board {
 
     /**
      * permet de voir si une coordonnée est valide
-     * @param x
-     * @param y
-     * @param xExit
-     * @param yExit
-     * @return
+     * @param x la coordonnée x
+     * @param y la coordonnée y
+     * @param xExit la coordonnée x de la sortie
+     * @param yExit la coordonnée y de la sortie
+     * @return true si la coordonnée est valide
      */
     private boolean isValide(int x, int y, int xExit, int yExit) {
-        return x > 0 && x < width - 1 && y > 0 && y < height - 1 &&
-               (x != xExit || y != yExit) && this.isValide(x,y) && this.grid.get(new Coordinate(x,y)).getInfoCell() == CellInfo.WALL;
+        return x > 0 && x < width - 1 && y > 0 && y < height - 1 && (x != xExit || y != yExit) && this.isValide(x,y) && this.grid.get(new Coordinate(x,y)).getInfoCell() == CellInfo.WALL;
     }
 
     /**
      * Positionne le monstre et la sortie
-     * @param xMonster
-     * @param yMonster
-     * @param xExit
-     * @param yExit
+     * @param xMonster la coordonnée x du monstre
+     * @param yMonster la coordonnée y du monstre
+     * @param xExit la coordonnée x de la sortie
+     * @param yExit la coordonnée y de la sortie
      */
     public void setMonsterExit(int xMonster, int yMonster, int xExit, int yExit){
         this.grid.put(new Coordinate(xMonster,yMonster),new Cell('M', new CellEvent(new Coordinate(xMonster,yMonster), CellInfo.MONSTER)));
@@ -212,7 +220,7 @@ public class Board {
         
     /**
      * retourne le plateau
-     * @return
+     * @return le plateau
      */
     public TreeMap<Coordinate, Cell> getBoard(){
         return this.grid;
@@ -221,7 +229,7 @@ public class Board {
     /**
      * retourne le premiere Cellinfo dans le plateau de jeu
      * @param ci la valeur recherché
-     * @return
+     * @return la coordonnée de la valeur recherché
      * @throws InvalidCoordinateException si aucune valeur n'est trouvé 
      */
     public Coordinate getFirstOccurence(CellInfo ci) throws InvalidCoordinateException{
@@ -236,29 +244,29 @@ public class Board {
     
     /**
      * Permet obtenir la largerur
-     * @return
+     * @return la largeur
      */
     public int getwidth() {
-        return width;
+        return this.width;
     }
     /**
      * Permet obtenir la hauteur
-     * @return
+     * @return la hauteur
      */
     public int getheight() {
-        return height;
+        return this.height;
     }
     
     /**
      * Permet d'obtenir le plateau de jeu
-     * @return
+     * @return le plateau de jeu
      */
     public TreeMap<Coordinate, Cell> getgrid() {
-        return grid;
+        return this.grid;
     }
     /**
      * Permet d'obtenir la coordonnée du monstre
-     * @return
+     * @return la coordonnée du monstre
      */
     public Coordinate getMonsterCoordinate(){
         return this.monster;
@@ -266,7 +274,7 @@ public class Board {
 
     /**
      * Permet d'obtenir la coordonnée de la sortie
-     * @return
+     * @return la coordonnée de la sortie
      */
     public Coordinate getExitCoordinate(){
         return this.exit;
@@ -274,7 +282,7 @@ public class Board {
 
     /**
      * Permet d'obtenir une liste avec toutes les coordonnée des murs
-     * @return
+     * @return la liste des coordonnée des murs
      */
     private List<Coordinate> getWalls(){
         List<Coordinate> list = new ArrayList<>();
@@ -290,7 +298,7 @@ public class Board {
 
         /**
      * Permet d'obtenir une liste avec toutes les coordonnée des case vide
-     * @return
+     * @return la liste des coordonnée des case vide
      */
     private List<Coordinate> getEmptys(){
         List<Coordinate> list = new ArrayList<>();
@@ -309,7 +317,7 @@ public class Board {
 
         /**
          * Converti un fichier txt en un plateau de jeu
-         * @param filePath
+         * @param filePath le chemin du fichier txt
          * @throws InvalidCoordinateException
          */
     public void convertFileToTreeMap(String filePath) throws InvalidCoordinateException {
@@ -337,13 +345,18 @@ public class Board {
             this.height = sizeX;
             this.width = sizeY;
 
-             
-
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
 
+    /**
+     * Permet de savoir si le plateau est valide
+     * @param map le plateau
+     * @param sizeX la largeur
+     * @param sizeY la hauteur
+     * @return true si le plateau est valide
+     */
     public static boolean isValidBoard(TreeMap<Coordinate,Cell> map,int sizeX, int sizeY){
         boolean monster = false;
         boolean exit = false;
@@ -358,38 +371,30 @@ public class Board {
                 }
             }
         }
-
         return monster && exit;
     }
 
     /**
      * Convertie un caractere en un Cell
-     * @param car
-     * @param coo
-     * @return
+     * @param car le caractere
+     * @param coo la coordonnée
+     * @return la cellule
      */
     public Cell convertCarToCell(char car, Coordinate coo){
         if (car == '#' || car == 'W') {
             return new Cell('W', new CellEvent(coo, CellInfo.WALL));
-        }
-        if (car == 'M' || car == 'm') {
+        } else if (car == 'M' || car == 'm') {
             this.monster = coo;
             return new Cell('M', new CellEvent(coo, CellInfo.MONSTER));
-
-        }
-        if (car == 'X' || car == 'x') {
+        } else if (car == 'X' || car == 'x') {
             return new Cell('X', new CellEvent(coo, CellInfo.EXIT));
-        }
-        else{
+        } else{
             return new  Cell('E', new CellEvent(coo, CellInfo.EMPTY));
         }
     }
 
-
     public static void main(String[] args) throws InvalidCoordinateException {
-
         Board board = new Board("src/main/resources/mapTexte.txt");
-
         board.displayBoard();
     }
 }

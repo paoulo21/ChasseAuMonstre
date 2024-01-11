@@ -24,23 +24,40 @@ public class MonsterStrategy implements IMonsterStrategy{
      * la vue du monstre
      */
     private boolean[][] view;
-    public Game g;
+    /**
+     * le jeu
+     */
+    public Game game;
+    /**
+     * le parcour du monstre
+     */
     private Map<Integer,Coordinate> parcours = new HashMap<>();
 
-    public MonsterStrategy(Game g){
-        this.g = g;
+    /**
+     * <p>Le constructeur de la classe MonsterStrategy</p>
+     * @param game le jeu
+     * @see Game
+     * @see MonsterStrategy
+     * @see MonsterStrategy#initParcoursInter()
+     */
+    public MonsterStrategy(Game game){
+        this.game = game;
         this.initParcoursInter();
     }
 
+    /**
+     * <p>Le constructeur par défaut de la classe MonsterStrategy</p>
+     */
     public MonsterStrategy(){}
 
-
-     /**
+    /**
      * <p>La méthode qui permet de renvoyer la prochiane coordonée de déplacement de l'IA du monstre en mode facile</p>
+     * @return la coordonée du prochain déplacement du monstre, si le monstre ne peut pas se déplacer, la méthode renvoie null
+     * @see Coordinate
      */
     public Coordinate initParcoursEasy(){
-        List<Coordinate> wall = this.g.getWallCoordinate();
-        Coordinate startMonster = this.g.getMonsterCoordinate();
+        List<Coordinate> wall = this.game.getWallCoordinate();
+        Coordinate startMonster = this.game.getMonsterCoordinate();
         Random r = new Random();
         int i;
         i = r.nextInt(4);
@@ -62,9 +79,9 @@ public class MonsterStrategy implements IMonsterStrategy{
      */
     public void initParcoursInter(){
         boolean complete = false;
-        List<Coordinate> wall = this.g.getWallCoordinate();
-        Coordinate exit = this.g.whereExit();
-        Coordinate startMonster = this.g.getMonsterCoordinate();
+        List<Coordinate> wall = this.game.getWallCoordinate();
+        Coordinate exit = this.game.whereExit();
+        Coordinate startMonster = this.game.getMonsterCoordinate();
         this.parcours.put(0, startMonster);
         int diffRow = 0;
         int diffCol = 0;
@@ -131,7 +148,6 @@ public class MonsterStrategy implements IMonsterStrategy{
      */
     public void initParcoursComp(){
     }
-   
 
     /**
      * <p>La méthode qui va envoyer la coordonées de déplacement du monstre</p>
@@ -146,6 +162,7 @@ public class MonsterStrategy implements IMonsterStrategy{
 
     /**
      * <p>La méthode qui met à jour la vue de l'IA</p>
+     * @param arg0 l'événement de la cellule
      */
     @Override
     public void update(ICellEvent arg0) {
@@ -154,6 +171,7 @@ public class MonsterStrategy implements IMonsterStrategy{
 
     /**
      * <p>La méthode qui initialise la vue du monstre</p>
+     * @param arg0 la vue du monstre
      */
     @Override
     public void initialize(boolean[][] arg0) {
@@ -162,7 +180,7 @@ public class MonsterStrategy implements IMonsterStrategy{
 
     /**
      * Permet de recuperer le parcour que va emprinter le monstre
-     * @return
+     * @return le parcour du monstre
      */
     public Map<Integer, Coordinate> getParcours(){
         return this.parcours;

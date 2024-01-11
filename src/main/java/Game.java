@@ -9,7 +9,6 @@ import java.util.TreeMap;
 import main.java.actors.Hunter;
 import main.java.actors.Monster;
 import main.java.exception.InvalidCoordinateException;
-import main.java.exception.MonsterWonException;
 import main.java.strategy.MonsterStrategy;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
 
@@ -255,7 +254,7 @@ public class Game extends Subject{
 
     /**
      * Permet d'indiquer que la partie est terminer
-     * @return 
+     * @param gameOver si la partie est terminer ou non
      */
     public void setGameOver(boolean gameOver) {
         this.gameOver = gameOver;
@@ -271,14 +270,13 @@ public class Game extends Subject{
 
     /**
      * Permet de connaitre le tour de la partie
-     * @return
+     * @return le tour de la partie
      */
     public int getTurn() {
         return this.turn;
     }
     /**
      * Permet de paramètrer le tour de la partie
-     * @return
      */
     public void setTurn(int turn) {
         this.turn = turn;
@@ -322,7 +320,7 @@ public class Game extends Subject{
     }
     /**
      * Permet d'indiquer que le chasseur est oui ou non une ia
-     * @param isMonsterAI
+     * @param isHunterAI si le chasseur est une ia
      */
     public void setHunterAI(boolean isHunterAI) {
         this.isHunterAI = isHunterAI;
@@ -338,12 +336,15 @@ public class Game extends Subject{
 
     /**
      * Permet d'indiquer la distance du brouillard
-     * @return
      */
     public void setFog(int fog) {
         this.fog = fog;
     }
 
+    /**
+     * Permet de connaitre si le plateau est prédéfini
+     * @return si le plateau est prédéfini
+     */
     public boolean isPredefined() {
         return predefined;
     }
@@ -723,8 +724,7 @@ public class Game extends Subject{
 
     /**
      * <p>Programme principal</p>
-     * @param args les arguments
-     * @throws MonsterWonException
+     * @param args les arguments du programme
      */
     public static void main(String[] args) {
         Monster j1 = new Monster("Illies");
