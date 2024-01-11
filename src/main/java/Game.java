@@ -63,13 +63,37 @@ public class Game extends Subject{
      * Le tour actuel de la partie
      */
     private int turn;
+    /**
+     * Permet de savoir si le monstre a gagner 
+     */
     private boolean winMonster = false;
+    /**
+     * Permet de savoir si le chasseur a gagner 
+     */
     private boolean winHunter = false;
+    /**
+     * Permet de savoir si les déplacement sont possible en diagonal 
+     */
     protected static boolean extraMove = false;
+    /**
+     * Permet de savoir si la partie est terminer 
+     */
     private boolean gameOver = false;
+    /**
+     * Permet de savoir si l'ia du monstre doit etre utilisé 
+     */
     private boolean isMonsterAI = false;
+    /**
+     * Permet de savoir si l'ia du chasseur doit etre utilisé 
+     */
     private boolean isHunterAI = false;
+    /**
+     * Permet de savoir la probilité des murs 
+     */
     private static int probaWall = 0;
+    /**
+     * Permet de savoir le brouillard 
+     */
     private int fog = 0;
 
     /**
@@ -96,15 +120,22 @@ public class Game extends Subject{
         initializeBoard();
     }
 
-    public Game(Board b, Monster monster, Hunter hunter) throws InvalidCoordinateException {
-        this.sizeX = b.getheight();
-        this.sizeY = b.getwidth();
-        this.gameTreeMap = b.getBoard();
+    /**
+     * Constructeur de la Classe Game
+     * @param board 
+     * @param monster
+     * @param hunter
+     * @throws InvalidCoordinateException
+     */
+    public Game(Board board, Monster monster, Hunter hunter) throws InvalidCoordinateException {
+        this.sizeX = board.getheight();
+        this.sizeY = board.getwidth();
+        this.gameTreeMap = board.getBoard();
 
         
         this.monster = monster;
         this.hunter = hunter;
-        this.monster.addCoordinate(b.getFirstOccurence(CellInfo.MONSTER));
+        this.monster.addCoordinate(board.getFirstOccurence(CellInfo.MONSTER));
         turn = 1;
     }
 
@@ -196,18 +227,33 @@ public class Game extends Subject{
         return Game.isTurnHunter;
     }
 
+    /**
+     * Permet de récupérer si les mouvement en diagonal sont autirisé
+     * @return 
+     */
     public static boolean getExtraMove() {
         return extraMove;
     }
 
+    /**
+     * Permet paramètrer si les mouvement en diagonal sont autirisé
+     * @return 
+     */
     public static void setExtraMove(boolean active) {
         extraMove = active;
     }
-
+    /**
+     * Permet de récupérer si la partie est terminer
+     * @return 
+     */
     public boolean isGameOver() {
         return gameOver;
     }
 
+    /**
+     * Permet d'indiquer que la partie est terminer
+     * @return 
+     */
     public void setGameOver(boolean gameOver) {
         this.gameOver = gameOver;
     }
@@ -220,42 +266,77 @@ public class Game extends Subject{
         Game.isTurnHunter = isTurnHunter;
     }
 
+    /**
+     * Permet de connaitre le tour de la partie
+     * @return
+     */
     public int getTurn() {
         return this.turn;
     }
-
+    /**
+     * Permet de paramètrer le tour de la partie
+     * @return
+     */
     public void setTurn(int turn) {
         this.turn = turn;
     }
+
+    /**
+     * Incrémente le tour de la partie de 1
+     */
     public void incrementTurn() {
         setTurn(turn+1);
     }
 
+    /**
+     * Permet de savoir si c'est le tour du monstre
+     * @return
+     */
     public static boolean isIsTurnHunter() {
         return isTurnHunter;
     }
-
+    /**
+     * Permet de savoir si le monstre est une IA
+     * @return
+     */
     public boolean isMonsterAI() {
         return isMonsterAI;
     }
-
+    /**
+     * Permet de savoir si le chasseur est une IA
+     * @return
+     */
     public boolean isHunterAI() {
         return isHunterAI;
     }
 
-
+    /**
+     * Permet d'indiquer que le monstre est oui ou non une ia
+     * @param isMonsterAI
+     */
     public void setMonsterAI(boolean isMonsterAI) {
         this.isMonsterAI = isMonsterAI;
     }
-
+    /**
+     * Permet d'indiquer que le chasseur est oui ou non une ia
+     * @param isMonsterAI
+     */
     public void setHunterAI(boolean isHunterAI) {
         this.isHunterAI = isHunterAI;
     }
 
+    /**
+     * Permet de connaitre la distance du brouillard
+     * @return
+     */
     public int getFog() {
         return fog;
     }
 
+    /**
+     * Permet d'indiquer la distance du brouillard
+     * @return
+     */
     public void setFog(int fog) {
         this.fog = fog;
     }
@@ -350,6 +431,10 @@ public class Game extends Subject{
         return this.winMonster;
     }
 
+    /**
+     * La methode qui permet d'indiquer que le monstre à gagné
+     * @param winMonster
+     */
     public void setWinMonster(boolean winMonster) {
         this.winMonster = winMonster;
     }
@@ -416,6 +501,9 @@ public class Game extends Subject{
         notifyObservers();
     }
 
+    /**
+     * Permet de recommencer une nouvelle partie 
+     */
     public void resetGame(){
         getMonster().resetMonster();
         getHunter().resetHunter();
@@ -426,10 +514,20 @@ public class Game extends Subject{
         Game.setIsTurnHunter(false);
     }
 
+    /**
+     * Permet au chasseur de tirer 
+     * @param row coordonné en X
+     * @param col coordonné en Y
+     */
     public void hunterShoot(int row,int col){
         hunter.addCoordinate(new Coordinate(row,col));
     }
 
+    /**
+     * Permet au Monstre de bouger 
+     * @param row coordonné en X
+     * @param col coordonné en Y
+     */
     public void monsterMove(int row,int col){
         monster.addCoordinate(new Coordinate(row,col));
     }

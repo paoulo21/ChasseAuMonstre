@@ -59,17 +59,29 @@ public class PlateauStage extends Stage implements Observer {
      * Constante de la taille maximale du plateau
      */
     public static final int SIZE_MAX = 20;
-    
+    /**
+     * La partie
+     */
     protected Game game;
+    /**
+     * Le plateau de jeu
+     */
     protected TreeMap<Coordinate, Cell> gameTreeMap = new TreeMap<>();
+    /**
+     * Le bouton de changement de tou
+     */
     protected Button buttonChangeTurn;
+    /** la taille des case de jeu  */
     private double sizeRec;
+    /** indique le tour  */
     public Label currentTurn;
-
-
+    /** Le nom du texture pack */
     protected static String texturePackName;
+    /** Le chemin du texture pack */
     protected static String pathPack;
+    /** le chemin vers le dossier avec l'ensemble des texture pack */
     protected static final String PATH = "src/main/resources/textures/";
+    /** permet de savoir si l'utiliserur souhaite des couleurs ou des images */
     protected static boolean isImage;
     
     /**
@@ -254,6 +266,13 @@ public class PlateauStage extends Stage implements Observer {
             stackPane.getChildren().add(rectangle);
         }
     }
+
+    /**
+     * Permet d'affciher une case pour le chasseur 
+     * @param row
+     * @param col
+     * @param imagePath
+     */
     public void setRecImageHunter(int row, int col, String imagePath) {
         // Récupère la cellule à la position spécifiée
         StackPane stackPane = getStackPane(row, col);
@@ -381,20 +400,34 @@ public class PlateauStage extends Stage implements Observer {
 
     }
 
-
+    /**
+     * Permet d'obtenir le nom du texture pack
+     * @return
+     */
     public static String getTexturePackName(){
         return PlateauStage.texturePackName;
     }
 
+    /**
+     * Permet d'obtenir le chemin vers le texture pack
+     * @return
+     */
     public static String getPathTexturePack(){
         return PlateauStage.pathPack;
     }
 
+    /**
+     * Permet de savoir si l'utilisateur souhaite un textur pack ou des couleurs
+     * @return
+     */
     public static boolean getIsImg(){
         return PlateauStage.isImage;
     }
 
-
+    /**
+     * Permet de chosir le texture pack
+     * @param texturePackName le nom du texture pack
+     */
     public static void setTexturePackName(String texturePackName){
         System.out.println(texturePackName);
         PlateauStage.texturePackName = texturePackName;
@@ -402,13 +435,16 @@ public class PlateauStage extends Stage implements Observer {
         System.out.println("les image sont : " + PlateauStage.getIsImg());
         PlateauStage.setPathTexturePack(texturePackName);
     }
-
+    /**
+     * Permet de configurer le chemin vers le texture pack
+     * @param texturePackName le nom du texture pack
+     */
     private static void setPathTexturePack(String pathTexturePack){
         PlateauStage.pathPack = PATH + getTexturePackName() + "/";
         System.out.println(pathPack);
     }
 
-
+    /** permet de choisir entre les images et les couleurs */
     private static boolean setIsImg(String packName){
         return !packName.equals("default");
     }

@@ -160,6 +160,10 @@ public class MonsterStrategy implements IMonsterStrategy{
         this.view = arg0;
     }
 
+    /**
+     * Permet de recuperer le parcour que va emprinter le monstre
+     * @return
+     */
     public Map<Integer, Coordinate> getParcours(){
         return this.parcours;
     }

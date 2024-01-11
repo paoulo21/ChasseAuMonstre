@@ -86,20 +86,25 @@ public class Coordinate implements ICoordinate,Comparable<Coordinate>,Serializab
     
     }
 
+    /**
+     * Permet de comparer 2 Coordinate entre elle
+     * @param other l'autre connrdonné
+     * @return
+     */
     public int compareTo(Coordinate other) {
-        // Compare this Coordinate with the other Coordinate
+
         if (this.x < other.x) {
             return -1;
         } else if (this.x > other.x) {
             return 1;
         } else {
-            // If x values are equal, compare y values
+
             if (this.y < other.y) {
                 return -1;
             } else if (this.y > other.y) {
                 return 1;
             } else {
-                return 0; // Both x and y are equal
+                return 0; 
             }
         }
     }

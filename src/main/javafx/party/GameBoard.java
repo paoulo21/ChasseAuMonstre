@@ -25,13 +25,21 @@ import main.java.Subject;
  * @author <a href="mailto:paullouis.gomis.etu@univ-lille.fr">Paul-Louis GOMIS</a>
  */
 public class GameBoard extends Application implements Observer {
+    /** La taille en X */
     private int sizeX;
+    /** La taille en Y */
     private int sizeY;
+    /** La vue du plateau de jeu */
     protected GridPane grid;
+    /** La taille par defaut */
     public static final int SIZE_DEFAULT = 10;
+    /** La taille minimum */
     public static final int SIZE_MIN = 5;
+    /** La taille maximum */
     public static final int SIZE_MAX = 20;
+    /** La partie */
     protected Game game;
+     /** Le plateau de jeu */
     protected TreeMap<Coordinate, Cell> gameTreeMap = new TreeMap<>();
 
     

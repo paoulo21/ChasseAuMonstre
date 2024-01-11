@@ -141,6 +141,11 @@ public class Monster extends Player{
         System.out.println("La liste est maintenant vide");
     }
 
+    /**
+     * permet de savoir a quelle tour il est passer sur un coordonnée
+     * @param c
+     * @return 
+     */
     public int getTurnPassed(Coordinate c){
         int turn = 0;
         for (int i = 0; i < history.size(); i++) {

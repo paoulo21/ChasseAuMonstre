@@ -53,6 +53,5 @@ public class Sound {
         mediaPlayer.stop();
     }
 
-    // Ajoutez d'autres méthodes si nécessaire
 
 }

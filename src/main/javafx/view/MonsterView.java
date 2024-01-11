@@ -53,6 +53,9 @@ public class MonsterView extends PlateauStage {
      */
     private static final String MON = "Monster";
 
+    /**
+     * Liste des Case visible
+     */
     private List<Coordinate> visible = new ArrayList<>();
 
     private Lighting lighting = new Lighting();
@@ -242,6 +245,9 @@ public class MonsterView extends PlateauStage {
         }
     }
 
+    /** 
+     * Permet a l'IA de se deplacer
+     */
     public void moveAi(){
         super.game.getMonster().monsterStrategy = new MonsterStrategy(super.game);
         Coordinate toMove = super.game.getMonster().getMonsterStrategy().play();
@@ -265,6 +271,11 @@ public class MonsterView extends PlateauStage {
         Cell clickedCell = gameTreeMap.get(clickedCoordinate);
         moveMonster(row, col);
     }
+
+    /**
+     * Genere les case visible avec le brouillard
+     * @param range
+     */
     public void seeNewCells(int range) {
 
         for (int x = 0; x <= range; x++) {
@@ -283,6 +294,9 @@ public class MonsterView extends PlateauStage {
         }
 
     }
+    /**
+     * Affcihe le brouillard
+     */
      public void displayFog(){
          for(Coordinate c : super.game.getGameTreeMap().keySet()){
              if (!visible.contains(c))

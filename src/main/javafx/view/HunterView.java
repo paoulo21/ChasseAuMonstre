@@ -126,6 +126,9 @@ public class HunterView extends PlateauStage {
         }
     }
 
+    /**
+     * Permet a l'IA de se tirer
+     */
     public void shootAI(){
         Coordinate coo = super.game.getHunter().getHunterStrategy().play();
 

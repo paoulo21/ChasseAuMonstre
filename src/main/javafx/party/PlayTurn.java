@@ -31,6 +31,7 @@ public class PlayTurn extends Application implements Observer{
      * 
      */
     Game game;
+
     Game currentSettings;
     /**
      * La vue du chasseur
@@ -80,6 +81,9 @@ public class PlayTurn extends Application implements Observer{
         modalStage.showAndWait();
     }
 
+    /**
+     * Lance un partie
+     */
     public void startGame(){
         game = currentSettings;
         //game.resetGame();
@@ -98,16 +102,25 @@ public class PlayTurn extends Application implements Observer{
         openMenu();
     }
 
+    /**
+     * Ouvre le menu de parametres
+     */
     private void openMenu() {
         menu = new Menu(this);
         menu.show();
     }
 
+    /** 
+     * Lance la partie depuis le menu
+     */
     public void startGameFromMenu() {
         currentSettings = Menu.getGame();
         startGame();
     }
 
+    /**
+     * Ouvre une pop de confiramtion
+     */
     private void openConfirmationModal() {
         Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
         confirm.setTitle("Confirmation");

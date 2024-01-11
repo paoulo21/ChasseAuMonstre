@@ -11,6 +11,10 @@ import javafx.stage.Stage;
 public class PopUp {
     
     Button closeButton;
+    /**
+     * Ouvre un Pop Up avec un Texte
+     * @param text texte qui va s'afficher dans la Pop Up
+     */
     public PopUp(String text){
         Stage popupStage = new Stage();
         popupStage.initModality(Modality.APPLICATION_MODAL);
@@ -34,6 +38,10 @@ public class PopUp {
         popupStage.showAndWait();
     }
 
+    /**
+     * Ouvre un Pop Up avec un Texte (sous forme de Label)
+     * @param label texte qui va s'afficher dans la Pop Up
+     */
     public PopUp(Label label){
         Stage popupStage = new Stage();
         popupStage.initModality(Modality.APPLICATION_MODAL);
@@ -58,6 +66,7 @@ public class PopUp {
         popupStage.showAndWait();
     }
 
+    
     public Button getButton(){
         return this.closeButton;
     }
