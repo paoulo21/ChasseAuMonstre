@@ -1,11 +1,8 @@
 package test.java;
 
-import static org.junit.jupiter.api.Assertions.assertNotEquals;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertNull;
-import static org.junit.Assert.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.AfterAll;
@@ -71,7 +68,6 @@ public class TestCoordinate {
         assertTrue(c2.isValid());
         assertTrue(c3.isValid());
         assertFalse(c4.isValid());
-        //assertThrows(IndexOutOfBoundsException.class, c4::isValid);
     }
 
     @Test
