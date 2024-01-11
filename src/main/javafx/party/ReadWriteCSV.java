@@ -192,5 +192,37 @@ public class ReadWriteCSV {
             System.err.println(e);
         }
     }
+
+
+    public void editCsv(String[] newLineCsv) {
+        String filePath = PATH;
+
+        List<String[]> lines = new ArrayList<>();
+        try (CSVReader reader = new CSVReader(new FileReader(filePath))) {
+            try {
+                lines = reader.readAll();
+            } catch (CsvException e) {
+                e.printStackTrace();
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        if (!lines.isEmpty()) {
+            for (int i = 0; i < lines.size(); i++) {
+               if (lines.get(i)[0].equals(newLineCsv[0])) {
+                for (int j = 0; j < newLineCsv.length; j++) {
+                    lines.get(i)[j] = newLineCsv[j];
+                }
+               }
+            }
+        }
+
+        try (CSVWriter writer = new CSVWriter(new FileWriter(filePath))) {
+            writer.writeAll(lines);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
     
 }
