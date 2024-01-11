@@ -242,14 +242,14 @@ public class MonsterView extends PlateauStage {
      * Permet a l'IA de se deplacer
      */
     public void moveAi(){
-        super.game.getMonster().monsterStrategy = new MonsterStrategy(super.game);
+        super.game.getMonster().monsterStrategy = new MonsterStrategy(super.game.getBooleanMap(), super.game);
         Coordinate toMove = super.game.getMonster().getMonsterStrategy().play();
 
         System.out.println("X:" + this.monsterRow + "Y:" + this.monsterCol);
         System.out.println("to X:" + toMove.getRow() + "to Y:" + toMove.getCol());
         System.out.println("Sortie : X:" + super.game.getCoordinateCellInfo(CellInfo.EXIT).getRow() + "Y:" + super.game.getCoordinateCellInfo(CellInfo.EXIT).getCol());
         System.out.println("Tour:" + super.game.getTurn());
-        System.out.println(super.game.getMonster().getMonsterStrategy().getParcours());
+        System.out.println(super.game.getMonster().getMonsterStrategy().play());
 
         List<Coordinate> wall = super.game.getWallCoordinate();
         System.out.println(wall);
