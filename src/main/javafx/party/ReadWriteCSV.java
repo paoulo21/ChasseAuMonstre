@@ -69,7 +69,7 @@ public class ReadWriteCSV {
                 String name ="";
                 int sizeX = 10;
                 int sizeY = 10;
-                int purcentWall = 0;
+                int purcentWall = 50;
                 boolean moreMoves = false;
                 boolean monsterBot = false;
                 boolean hunterBot = false;

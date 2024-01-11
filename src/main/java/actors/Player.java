@@ -148,7 +148,7 @@ public class Player {
      * @return le pourcentage de mur
      */
     public int getPurcentWall() {
-        return purcentWall;
+        return this.purcentWall;
     }
 
     /**
