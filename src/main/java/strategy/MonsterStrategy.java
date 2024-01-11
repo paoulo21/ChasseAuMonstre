@@ -21,8 +21,17 @@ public class MonsterStrategy implements IMonsterStrategy{
      * la vue du monstre
      */
     private boolean[][] view;
+
+    /**
+     * la game en cours
+     */
     public Game g;
 
+    /**
+     * <p>Le constructeur qui prends en paramètre un tableau à deux dimensions de boolean et une game</p>
+     * @param view la vue du monstre
+     * @param g la game du monstre
+     */
     public MonsterStrategy(boolean[][] view, Game g){
         this.view = view;
         this.g = g;
@@ -36,6 +45,7 @@ public class MonsterStrategy implements IMonsterStrategy{
 
      /**
      * <p>La méthode qui permet de renvoyer la prochaine coordonée de déplacement de l'IA du monstre en mode facile</p>
+     * @return la coordonée du prochain déplacement du monstre
      */
     public Coordinate playEasy(){
         Coordinate m = this.g.getMonsterCoordinate();
