@@ -756,8 +756,8 @@ public class Game extends Subject{
     /**
      * <p>La méthode qui permet d'obtenir un tableau à double dimension de boolean représentant la map </p>
      * Cette méthode permet de retourner un tableau à double dimension de boolean représentant la map
+     * @return un tableau à double dimension de boolean représentant la map
      */
-
     public boolean[][] getBooleanMap(){
         boolean[][] map = new boolean[getSizeX()][getSizeY()];
         TreeMap<Coordinate, Cell> tmp = getGameTreeMap();
