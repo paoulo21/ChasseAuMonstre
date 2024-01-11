@@ -194,7 +194,7 @@ public class ReadWriteCSV {
     }
 
 
-    public void editCsv(String[] newLineCsv) {
+    public static void editCsv(String[] newLineCsv) {
         String filePath = PATH;
 
         List<String[]> lines = new ArrayList<>();
