@@ -1,5 +1,3 @@
 NAME;SIZEX;SIZEY;PURCENTWALL;MOREMOVE;MONSTERBOT;HUNTERBOT;LEVEL;FOG;MUSIC;VOLUME;MODE
-Hocine;15;15;25;true;true;true;hard;5;true;75.5;Undertale;
-Manel;20;20;50;false;false;false;easy;0;false;25.0;Five Nights at Freddy's;
-Ilies;30;30;75;true;false;true;medium;5;true;50.0;Super Mario Bros;
-Paul-Louis;40;40;100;false;false;false;hard;5;false;100.0;Extraterrestre;
+All;20;20;50;true;true;true;hard;5;true;100.5;Couleur;
+Min;5;5;0;false;false;false;easy;0;false;0.0;Couleur;

@@ -42,7 +42,7 @@ public class Settings extends Stage {
 
     private Spinner<Integer> sizeTabX =new Spinner<>(PlateauStage.getSizeMin(), PlateauStage.getSizeMax(), PlateauStage.getSizeDefaut());
     private Spinner<Integer> sizeTabY =new Spinner<>(PlateauStage.getSizeMin(), PlateauStage.getSizeMax(), PlateauStage.getSizeDefaut());
-    private Slider percentWall = new Slider(0, 50,25);
+    private Spinner<Integer> percentWall = new Spinner<>(0, 50,25);
     private TextField nameMonster = new TextField();
     private TextField nameHunter = new TextField();
     private boolean isMusicOn;
@@ -204,9 +204,6 @@ public class Settings extends Stage {
             isBotOnHunter = !isBotOnHunter;
         });
 
-        percentWall.setShowTickLabels(true);
-        percentWall.setShowTickMarks(true);
-        percentWall.setMajorTickUnit(10);
         percentWall.setOnMouseReleased(e->{
             Game.setProba((int)percentWall.getValue());
             System.out.println((int)percentWall.getValue());
@@ -220,7 +217,6 @@ public class Settings extends Stage {
             } else {
                 wallActive.setText(OFF);
                 percentWall.setDisable(true);
-                percentWall.setValue(0);
                 isWallactive = !isWallactive;
             }
         });
@@ -275,26 +271,26 @@ public class Settings extends Stage {
 
         Alert search = new Alert(Alert.AlertType.INFORMATION, "Veuillez entrer votre nom d'utilisateur :");
         search.getButtonTypes().setAll(ok, cancelPopup);
-        Label connected = new Label("Aucun utilisateur connecté");
+        Label connected = new Label("Aucune configuration chargée");
 
         save = new Button("Sauvegarder");
         save.setVisible(false);
-        Button login = new Button("Se connecter");
+        Button login = new Button("Charger config");
 
-
-        Button logout = new Button("Se déconnecter");
+        Button logout = new Button("Config par défaut");
         logout.setVisible(false);
+        List<String> listUser = new ArrayList<>();
+        for (int i = 0; i < ReadWriteCSV.importCSV().size(); i++) {
+            listUser.add(ReadWriteCSV.importCSV().get(i).getName().toLowerCase());
+        }
+        
 
         login.setFont(Menu.loadFont(Menu.DEFAULT_FONT, DEFAULT_SIZE));
         login.setOnAction(event -> {
-            List<String> listUser = new ArrayList<>();
-            for (int i = 0; i < ReadWriteCSV.importCSV().size(); i++) {
-                listUser.add(ReadWriteCSV.importCSV().get(i).getName().toLowerCase());
-            }
             System.out.println(listUser);
-        
-            search.setHeaderText("Veuillez entrer votre nom d'utilisateur :");
-            search.setTitle("Connexion");
+            search.setHeaderText("Veuillez entrer un nom de configuration :\n" + listUser.toString());
+            search.setContentText("Nom de configuration :" + listUser);
+            search.setTitle("Charger une configuration");
             TextField username = new TextField();
             search.getDialogPane().setContent(username);
             username.setFont(Menu.loadFont(Menu.DEFAULT_FONT, DEFAULT_SIZE));
@@ -304,16 +300,20 @@ public class Settings extends Stage {
         
             if (getUserName.equals("")) {
                 System.out.println("pas ok");
-                Alert noName = new Alert(Alert.AlertType.INFORMATION, "Veuillez entrer un nom d'utilisateur valide");
+                Alert noName = new Alert(Alert.AlertType.INFORMATION, "Veuillez entrer une configuration valide");
+                noName.setHeaderText("Configuration invalide");
                 ButtonType okName = new ButtonType("Ok");
                 noName.getButtonTypes().setAll(okName);
                 noName.showAndWait();
             } else if (listUser.contains(getUserName)) {
-                save.setVisible(true);
+                save.setVisible(false);
                 logout.setVisible(true);
                 sizeTabX.getValueFactory().setValue(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).getSizeX());
                 sizeTabY.getValueFactory().setValue(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).getSizeY());
-                percentWall.setValue(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).getPurcentWall());
+                percentWall.getValueFactory().setValue(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).getPurcentWall());
+                wallActive.setText(ON);
+                percentWall.setDisable(false);
+                isWallactive = !isWallactive;
                 MORE_MOVE.setSelected(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).isMoreMove());
                 botMonster.setSelected(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).isMonsterBot());
                 botHunter.setSelected(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).isHunterBot());
@@ -324,53 +324,25 @@ public class Settings extends Stage {
                 music.setText(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).isMusic() ? ON : OFF);
                 volumeChoice.setValue(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).getVolume());
                 listView.getSelectionModel().select(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).getMode());
-                if (getUserName.charAt(0) == 'h' || getUserName.charAt(0) == 'a' || getUserName.charAt(0) == 'e' || getUserName.charAt(0) == 'i' || getUserName.charAt(0) == 'o' || getUserName.charAt(0) == 'u' || getUserName.charAt(0) == 'y') {
-                    connected.setText("Connecté en tant qu'" + getUserName);
-                } else {
-                    connected.setText("Connecté en tant que " + getUserName);
-                }
-                login.setText("Changer de compte");
+                connected.setText("Configuration " + getUserName);
+                login.setText("Changer config");
                 System.out.println("ok");
             } else {
                 System.out.println("pas ok");
-                Alert wantCreate = new Alert(Alert.AlertType.INFORMATION, "Voulez-vous créer un compte au nom de " + getUserName + " ?");
-                wantCreate.getButtonTypes().setAll(yes, no);
-                wantCreate.showAndWait().filter(response -> response == wantCreate.getButtonTypes().get(0)).ifPresent(response -> {
-                    // À FAIRE : Enregistrer le nouveau joueur ici
-                    // Puis exporter le nouveau joueur
-                    String name = getUserName;
-                    String sizeX = sizeTabX.getValueFactory().toString();
-                    String sizeY = sizeTabY.getValueFactory().toString();
-                    String purcentWall = percentWall.getValue() + "";
-                    String moreMoves = MORE_MOVE.isSelected() + "";
-                    String monsterBot = botHunter.isSelected() + "";
-                    String hunterBot = botHunter.isSelected() + "";
-                    String level;
-                    if (medium.isSelected()) {
-                        level = "medium";
-                    } else if (hard.isSelected()) {
-                        level = "hard";
-                    }else{
-                        level = "easy";
-                    }
-                    String fogs = fog.getValueFactory().toString();
-                    String musicActivated = String.valueOf(isMusicOn);
-                    String volume = String.valueOf(volumeChoice.getValue());
-                    String mode = listView.getSelectionModel().getSelectedItem();
-                    String[] player = {name, sizeX, sizeY, purcentWall, moreMoves, monsterBot, hunterBot, level, fogs, musicActivated, volume, mode};
-                    ReadWriteCSV.editCsv(player);
-                });
+                Alert wantCreate = new Alert(Alert.AlertType.INFORMATION, "Cette configuration n'existe pas ou est invalide");
+                wantCreate.setHeaderText("Configuration invalide");
+                wantCreate.showAndWait();
             }
         });
 
         logout.setFont(Menu.loadFont(Menu.DEFAULT_FONT, DEFAULT_SIZE));
         logout.setOnAction(event -> {
             save.setVisible(false);
-            connected.setText("Aucun utilisateur connecté");
-            login.setText("Se connecter");
+            connected.setText("Aucune configuration chargée");
+            login.setText("Charger config");
             sizeTabX.getValueFactory().setValue(PlateauStage.getSizeDefaut());
             sizeTabY.getValueFactory().setValue(PlateauStage.getSizeDefaut());
-            percentWall.setValue(DEFAULT_WALL);
+            percentWall.getValueFactory().setValue(DEFAULT_WALL);
             MORE_MOVE.setSelected(false);
             botMonster.setSelected(false);
             botHunter.setSelected(false);
@@ -395,7 +367,8 @@ public class Settings extends Stage {
                 noUser.showAndWait();
             }else{
                 save.setVisible(true);
-                ReadWriteCSV.exportCSV(ReadWriteCSV.importCSV());
+                String[] player = new String[] {login.getText(), String.valueOf(sizeTabX.getValue()), String.valueOf(sizeTabY.getValue()), String.valueOf(percentWall.getValue()), String.valueOf(MORE_MOVE.isSelected()), String.valueOf(botMonster.isSelected()), String.valueOf(botHunter.isSelected()), easy.isSelected() ? "easy" : medium.isSelected() ? "medium" : "hard", String.valueOf(fog.getValue()), String.valueOf(music.getText().equals("Activé")), String.valueOf(volumeChoice.getValue()), String.valueOf(listView.getSelectionModel().getSelectedItem())};
+                ReadWriteCSV.editCsv(player);
             }
         });
 
@@ -455,7 +428,7 @@ public class Settings extends Stage {
         content.getChildren().addAll(
             createLabelAndNode(custom, buttonBox, TITLE),
             connexionBox,
-            createNodeWithTitle(NONE_LABEL, createButtonBox(login, save, logout)),
+            createNodeWithTitle(NONE_LABEL, createButtonBox(login, logout, save)),
             createLabelAndNode(sizeXLabel, sizeTabX, DEFAULT_SIZE),
             createLabelAndNode(sizeYLabel, sizeTabY, DEFAULT_SIZE),
             createLabelAndNode(wallActiveLabel, wallActive, DEFAULT_SIZE),
