@@ -150,6 +150,7 @@ public class Settings extends Stage {
                 }       
             }else{
                 parent.game = new Game(sizeTabY.getValue(), sizeTabX.getValue(), new Monster(nameMonster.getText()), new Hunter(nameHunter.getText()));
+                parent.game.setProba(percentWall.getValue());
             }
             if (isBotOnMonster) {
                 parent.game.setMonsterAI(true);
