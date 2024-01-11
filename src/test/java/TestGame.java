@@ -1,18 +1,16 @@
 package test.java;
 
-import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertNull;
-import static org.junit.Assert.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.List;
 
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
-
 
 import main.java.Coordinate;
 import main.java.Game;
@@ -75,6 +73,47 @@ public class TestGame {
         assertEquals(h, g2.getHunter());
         assertNotEquals(h, g3.getHunter());
         assertNotEquals(h, g4.getHunter());
+    }
+
+    @Test
+    public void testInitialization() {
+        assertNotNull(g1.getGameTreeMap());
+        assertNotNull(g1.getMonster());
+        assertNotNull(g1.getHunter());
+        assertEquals(5, g1.getSizeX());
+        assertEquals(4, g1.getSizeY());
+        assertFalse(g1.getIsTurnHunter());
+        assertEquals(1, g1.getTurn());
+        assertFalse(g1.isWinMonster());
+        assertFalse(g1.isWinHunter());
+        assertFalse(g1.isGameOver());
+        assertFalse(g1.isMonsterAI());
+        assertFalse(g1.isHunterAI());
+        assertEquals(0, g1.getFog());
+        assertFalse(g1.isPredefined());
+        assertNotNull(g1.getBoard());
+    }
+
+    @Test
+    public void testMoveMonster() {
+        int row = 1;
+        int col = 2;
+
+        assertFalse(g1.moveMonster(row, col));
+        assertEquals(2, g1.getMonster().size());
+    }
+
+    @Test
+    public void testGeneratePossibleMove() {
+        Coordinate[] possibleMoves = g1.generatePossibleMove();
+        assertEquals(4, possibleMoves.length);
+    }
+
+    @Test
+    public void testGetWallCoordinate() {
+        List<Coordinate> wallCoordinates = g1.getWallCoordinate();
+        assertNotNull(wallCoordinates);
+        assertTrue(wallCoordinates.isEmpty());
     }
 
     /**

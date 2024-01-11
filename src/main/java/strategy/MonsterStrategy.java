@@ -25,8 +25,12 @@ public class MonsterStrategy implements IMonsterStrategy{
 
     public MonsterStrategy(boolean[][] view, Game g){
         this.view = view;
+        this.g = g;
     }
 
+    /**
+     * <p>Le constructeur par défaut de la classe MonsterStrategy</p>
+     */
     public MonsterStrategy(){}
 
 
@@ -99,6 +103,7 @@ public class MonsterStrategy implements IMonsterStrategy{
 
     /**
      * <p>La méthode qui met à jour la vue de l'IA</p>
+     * @param arg0 l'événement de la cellule
      */
     @Override
     public void update(ICellEvent arg0) {
@@ -107,6 +112,7 @@ public class MonsterStrategy implements IMonsterStrategy{
 
     /**
      * <p>La méthode qui initialise la vue du monstre</p>
+     * @param arg0 la vue du monstre
      */
     @Override
     public void initialize(boolean[][] arg0) {

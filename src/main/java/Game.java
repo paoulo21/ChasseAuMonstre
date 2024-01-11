@@ -9,7 +9,6 @@ import java.util.TreeMap;
 import main.java.actors.Hunter;
 import main.java.actors.Monster;
 import main.java.exception.InvalidCoordinateException;
-import main.java.exception.MonsterWonException;
 import main.java.strategy.MonsterStrategy;
 import fr.univlille.iutinfo.cam.player.perception.ICellEvent.CellInfo;
 
@@ -134,7 +133,7 @@ public class Game extends Subject{
         this.sizeX = board.getheight();
         this.sizeY = board.getwidth();
         this.gameTreeMap = board.getBoard();
-
+        this.board = board;
         this.monster = monster;
         this.hunter = hunter;
         this.monster.addCoordinate(board.getFirstOccurence(CellInfo.MONSTER));
@@ -155,6 +154,7 @@ public class Game extends Subject{
      */
     public Game() {
         this(DEF_SIZE,DEF_SIZE,new Monster(), new Hunter());
+        board = new Board();
     }
 
     /** 
@@ -254,7 +254,7 @@ public class Game extends Subject{
 
     /**
      * Permet d'indiquer que la partie est terminer
-     * @return 
+     * @param gameOver si la partie est terminer ou non
      */
     public void setGameOver(boolean gameOver) {
         this.gameOver = gameOver;
@@ -270,14 +270,13 @@ public class Game extends Subject{
 
     /**
      * Permet de connaitre le tour de la partie
-     * @return
+     * @return le tour de la partie
      */
     public int getTurn() {
         return this.turn;
     }
     /**
      * Permet de paramètrer le tour de la partie
-     * @return
      */
     public void setTurn(int turn) {
         this.turn = turn;
@@ -321,7 +320,7 @@ public class Game extends Subject{
     }
     /**
      * Permet d'indiquer que le chasseur est oui ou non une ia
-     * @param isMonsterAI
+     * @param isHunterAI si le chasseur est une ia
      */
     public void setHunterAI(boolean isHunterAI) {
         this.isHunterAI = isHunterAI;
@@ -337,12 +336,15 @@ public class Game extends Subject{
 
     /**
      * Permet d'indiquer la distance du brouillard
-     * @return
      */
     public void setFog(int fog) {
         this.fog = fog;
     }
 
+    /**
+     * Permet de connaitre si le plateau est prédéfini
+     * @return si le plateau est prédéfini
+     */
     public boolean isPredefined() {
         return predefined;
     }
@@ -367,7 +369,7 @@ public class Game extends Subject{
         Coordinate cooMonster = new Coordinate(r.nextInt(this.getSizeX()),r.nextInt(getSizeY()));
         Coordinate cooExit = new Coordinate(r.nextInt(this.getSizeX()),r.nextInt(getSizeY()));
 
-        Board board = new Board(sizeX, sizeY, cooMonster.getRow(), cooMonster.getCol(),cooExit.getRow(),cooExit.getCol(),this.probaWall);
+        board = new Board(sizeX, sizeY, cooMonster.getRow(), cooMonster.getCol(),cooExit.getRow(),cooExit.getCol(),this.probaWall);
 
         this.monster.addCoordinate(cooMonster);
         this.gameTreeMap =  board.getBoard();
@@ -526,13 +528,15 @@ public class Game extends Subject{
      * Permet de recommencer une nouvelle partie 
      */
     public void resetGame(){
-        if (!isPredefined() || monster.size()>1) {
+        getHunter().resetHunter();
+        if (!isPredefined() || monster.size()>1){
+            initializeBoard();
+        }
+        gameTreeMap = board.getBoard();
+        if (monster.size()>1) {
             getMonster().resetMonster();
             getMonster().addCoordinate(board.getMonsterCoordinate());
         }
-        getHunter().resetHunter();
-        if (!isPredefined())
-            initializeBoard();
         setGameOver(false);
         setTurn(1);
         setWinMonster(false);

@@ -53,14 +53,11 @@ public class Settings extends Stage {
     private CheckBox botMonster = new CheckBox();
     private CheckBox botHunter = new CheckBox();
     private Spinner<Integer> fog = new Spinner<>(0,5,0);
-    private static final String PATH_SONG = "src/main/resources/texture/sounds/";
     private static final String PATH_TEXTURE = "src/main/resources/textures";
-    private static final String PATH_IMG = "src/main/resources/textures/img";
     private static final String OFF = "Désactivé";
     private static final String ON = "Activé";
     public static final CheckBox MORE_MOVE = new CheckBox();
     private static final int TITLE = 18;
-    private static final int SUBTITLE = 13;
     private static final int DEFAULT_SIZE = 8;
     private static final int DEFAULT_WALL = 25;
     private static final Label NONE_LABEL = new Label("");
@@ -160,7 +157,8 @@ public class Settings extends Stage {
                 parent.game.setMonsterAI(true);
                 parent.game.initializeBoard();
                 Game.setExtraMove(true);
-            }if (isBotOnHunter) {
+            }
+            if (isBotOnHunter) {
                 parent.game.setHunterAI(true);
                 parent.game.getHunter().setHunterStrategy(new HunterStrategy(parent.game.getSizeX(), parent.game.getSizeY()));
             }
@@ -197,65 +195,6 @@ public class Settings extends Stage {
             fileChooser.getExtensionFilters().add(extFilter);
             selectedFile = fileChooser.showOpenDialog(this);
         }); 
-
-        Alert search = new Alert(Alert.AlertType.INFORMATION, "Veuillez entrer votre nom d'utilisateur :");
-        search.getButtonTypes().setAll(ok, cancelPopup);
-        Label connected = new Label("Aucun utilisateur connecté");
-        Button login = new Button("Se connecter");
-        login.setFont(Menu.loadFont(Menu.DEFAULT_FONT, DEFAULT_SIZE));
-        login.setOnAction(event -> {
-            List<String> listUser = new ArrayList<>();
-            for(int i = 0; i < ReadWriteCSV.importCSV().size(); i++){
-                listUser.add(ReadWriteCSV.importCSV().get(i).getName().toLowerCase());
-            }
-            System.out.println(listUser);
-            search.setHeaderText("Veuillez entrer votre nom d'utilisateur :");
-            search.setTitle("Connexion");
-            TextField username = new TextField();
-            search.getDialogPane().setContent(username);
-            username.setFont(Menu.loadFont(Menu.DEFAULT_FONT, DEFAULT_SIZE));
-            search.showAndWait();
-            String getUserName = username.getText().toLowerCase();
-            if(getUserName.equals("")){
-                System.out.println("pas ok");
-                Alert noName = new Alert(Alert.AlertType.INFORMATION, "Veuillez entrer un nom d'utilisateur valide");
-                ButtonType okName = new ButtonType("Ok");
-                noName.getButtonTypes().setAll(okName);
-                noName.showAndWait();
-            }else if(listUser.contains(getUserName)){
-                // A FAIRE : Récupérer les paramètres de l'utilisateur PAS FINI ET PROBLEME DE VALEUR
-                if(getUserName.charAt(0) == 'h' || getUserName.charAt(0) == 'a' || getUserName.charAt(0) == 'e' || getUserName.charAt(0) == 'i' || getUserName.charAt(0) == 'o' || getUserName.charAt(0) == 'u' || getUserName.charAt(0) == 'y'){
-                    connected.setText("Connecté en tant qu'" + getUserName);
-                }else{
-                    connected.setText("Connecté en tant que " + getUserName);
-                }
-                login.setText("Se déconnecter");
-                System.out.println("ok");
-            }else{
-                System.out.println("pas ok");
-                Alert wantCreate = new Alert(Alert.AlertType.INFORMATION, "Voulez-vous créer un compte au nom de " +getUserName + " ?");
-                wantCreate.getButtonTypes().setAll(yes, no);
-                wantCreate.showAndWait().filter(response -> response == wantCreate.getButtonTypes().get(0)).ifPresent(response -> {
-                    ReadWriteCSV.exportCSV();
-                    login.setText("Se déconnecter");
-                });
-            }
-        });
-
-        save = new Button("Sauvegarder");
-        save.setFont(Menu.loadFont(Menu.DEFAULT_FONT, DEFAULT_SIZE));
-        save.setOnAction(event -> {
-            if(login.getText().equals("Se connecter")){
-                save.setVisible(false);
-                Alert noUser = new Alert(Alert.AlertType.INFORMATION, "Veuillez vous connecter pour sauvegarder vos paramètres");
-                ButtonType okName = new ButtonType("Ok");
-                noUser.getButtonTypes().setAll(okName);
-                noUser.showAndWait();
-            }else{
-                save.setVisible(true);
-                ReadWriteCSV.exportCSV();
-            }
-        });
             
         botMonster.setOnAction(event -> {
             isBotOnMonster = !isBotOnMonster;
@@ -286,7 +225,7 @@ public class Settings extends Stage {
             }
         });
 
-        Alert youSure = new Alert(Alert.AlertType.INFORMATION, "Vos préférences seront sauvegardées jusqu'à fermeture du jeu.");
+        Alert youSure = new Alert(Alert.AlertType.INFORMATION, "Vos préférences seront sauvegardées jusqu'à fermeture du jeu.\nUne fois le jeu férmé, vos parametres seront perdus.");
         youSure.initModality(Modality.APPLICATION_MODAL);
         youSure.setTitle("Retour au menu principal");
         youSure.setHeaderText("Retourner au menu principal ?");
@@ -319,10 +258,10 @@ public class Settings extends Stage {
             items.add("Couleur");
             Arrays.stream(directories).forEach(file -> items.add(file.getName()));
         }
-        ListView listView = new ListView<>(items);
+        ListView<String> listView = new ListView<>(items);
         listView.getSelectionModel().selectFirst();
         listView.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
-            PlateauStage.setTexturePackName(newValue.toString());
+            PlateauStage.setTexturePackName(newValue);
         });
         // Fin Choix Pack Texture
 
@@ -331,6 +270,112 @@ public class Settings extends Stage {
                 Game.setExtraMove(true);
             }else{
                 Game.setExtraMove(false);
+            }
+        });
+
+        Alert search = new Alert(Alert.AlertType.INFORMATION, "Veuillez entrer votre nom d'utilisateur :");
+        search.getButtonTypes().setAll(ok, cancelPopup);
+        Label connected = new Label("Aucun utilisateur connecté");
+
+        save = new Button("Sauvegarder");
+        save.setVisible(false);
+        Button login = new Button("Se connecter");
+
+
+        Button logout = new Button("Se déconnecter");
+        logout.setVisible(false);
+
+        login.setFont(Menu.loadFont(Menu.DEFAULT_FONT, DEFAULT_SIZE));
+        login.setOnAction(event -> {
+            List<String> listUser = new ArrayList<>();
+            for (int i = 0; i < ReadWriteCSV.importCSV().size(); i++) {
+                listUser.add(ReadWriteCSV.importCSV().get(i).getName().toLowerCase());
+            }
+            System.out.println(listUser);
+        
+            search.setHeaderText("Veuillez entrer votre nom d'utilisateur :");
+            search.setTitle("Connexion");
+            TextField username = new TextField();
+            search.getDialogPane().setContent(username);
+            username.setFont(Menu.loadFont(Menu.DEFAULT_FONT, DEFAULT_SIZE));
+            search.showAndWait();
+        
+            String getUserName = username.getText().toLowerCase();
+        
+            if (getUserName.equals("")) {
+                System.out.println("pas ok");
+                Alert noName = new Alert(Alert.AlertType.INFORMATION, "Veuillez entrer un nom d'utilisateur valide");
+                ButtonType okName = new ButtonType("Ok");
+                noName.getButtonTypes().setAll(okName);
+                noName.showAndWait();
+            } else if (listUser.contains(getUserName)) {
+                save.setVisible(true);
+                logout.setVisible(true);
+                sizeTabX.getValueFactory().setValue(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).getSizeX());
+                sizeTabY.getValueFactory().setValue(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).getSizeY());
+                percentWall.setValue(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).getPurcentWall());
+                MORE_MOVE.setSelected(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).isMoreMove());
+                botMonster.setSelected(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).isMonsterBot());
+                botHunter.setSelected(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).isHunterBot());
+                easy.setSelected(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).getLevel().equals("easy"));
+                medium.setSelected(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).getLevel().equals("medium"));
+                hard.setSelected(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).getLevel().equals("hard"));
+                fog.getValueFactory().setValue(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).getFog());
+                music.setText(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).isMusic() ? ON : OFF);
+                volumeChoice.setValue(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).getVolume());
+                listView.getSelectionModel().select(ReadWriteCSV.importCSV().get(listUser.indexOf(getUserName)).getMode());
+                if (getUserName.charAt(0) == 'h' || getUserName.charAt(0) == 'a' || getUserName.charAt(0) == 'e' || getUserName.charAt(0) == 'i' || getUserName.charAt(0) == 'o' || getUserName.charAt(0) == 'u' || getUserName.charAt(0) == 'y') {
+                    connected.setText("Connecté en tant qu'" + getUserName);
+                } else {
+                    connected.setText("Connecté en tant que " + getUserName);
+                }
+                login.setText("Changer de compte");
+                System.out.println("ok");
+            } else {
+                System.out.println("pas ok");
+                Alert wantCreate = new Alert(Alert.AlertType.INFORMATION, "Voulez-vous créer un compte au nom de " + getUserName + " ?");
+                wantCreate.getButtonTypes().setAll(yes, no);
+                wantCreate.showAndWait().filter(response -> response == wantCreate.getButtonTypes().get(0)).ifPresent(response -> {
+                    // À FAIRE : Enregistrer le nouveau joueur ici
+                    // Puis exporter le nouveau joueur
+                    ReadWriteCSV.exportCSV(ReadWriteCSV.importCSV());
+                });
+            }
+        });
+
+        logout.setFont(Menu.loadFont(Menu.DEFAULT_FONT, DEFAULT_SIZE));
+        logout.setOnAction(event -> {
+            save.setVisible(false);
+            connected.setText("Aucun utilisateur connecté");
+            login.setText("Se connecter");
+            sizeTabX.getValueFactory().setValue(PlateauStage.getSizeDefaut());
+            sizeTabY.getValueFactory().setValue(PlateauStage.getSizeDefaut());
+            percentWall.setValue(DEFAULT_WALL);
+            MORE_MOVE.setSelected(false);
+            botMonster.setSelected(false);
+            botHunter.setSelected(false);
+            easy.setSelected(true);
+            medium.setSelected(false);
+            hard.setSelected(false);
+            fog.getValueFactory().setValue(0);
+            music.setText(OFF);
+            volumeChoice.setValue(initialVolume);
+            listView.getSelectionModel().selectFirst();
+            logout.setVisible(false);
+        });
+        
+
+        save.setFont(Menu.loadFont(Menu.DEFAULT_FONT, DEFAULT_SIZE));
+        save.setOnAction(event -> {
+            if(login.getText().equals("Se connecter")){
+                save.setVisible(false);
+                Alert noUser = new Alert(Alert.AlertType.INFORMATION, "Veuillez vous connecter pour sauvegarder vos paramètres");
+                ButtonType okName = new ButtonType("Ok");
+                noUser.getButtonTypes().setAll(okName);
+                noUser.showAndWait();
+            }else{
+                save.setVisible(true);
+                ReadWriteCSV.exportCSV(ReadWriteCSV.importCSV());
             }
         });
 
@@ -385,16 +430,12 @@ public class Settings extends Stage {
         connected.setFont(Menu.loadFont(font, Menu.DEFAULT_FONT_SIZE));
 
         HBox connexionBox = new HBox(DEFAULT_SIZE);
-        if(login.getText().equals("Se déconnecter")){
-            connexionBox.getChildren().addAll(connected, login);
-        }else{  
-            connexionBox.getChildren().addAll(connected, login);
-        }
+        connexionBox.getChildren().addAll(connected, login);
 
         content.getChildren().addAll(
             createLabelAndNode(custom, buttonBox, TITLE),
             connexionBox,
-            createNodeWithTitle(NONE_LABEL, createButtonBox(login, save)),
+            createNodeWithTitle(NONE_LABEL, createButtonBox(login, save, logout)),
             createLabelAndNode(sizeXLabel, sizeTabX, DEFAULT_SIZE),
             createLabelAndNode(sizeYLabel, sizeTabY, DEFAULT_SIZE),
             createLabelAndNode(wallActiveLabel, wallActive, DEFAULT_SIZE),
