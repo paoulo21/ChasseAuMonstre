@@ -365,11 +365,12 @@ public class Board {
      * @param coo
      * @return
      */
-    public static Cell convertCarToCell(char car, Coordinate coo){
+    public Cell convertCarToCell(char car, Coordinate coo){
         if (car == '#' || car == 'W') {
             return new Cell('W', new CellEvent(coo, CellInfo.WALL));
         }
         if (car == 'M' || car == 'm') {
+            this.monster = coo;
             return new Cell('M', new CellEvent(coo, CellInfo.MONSTER));
 
         }
