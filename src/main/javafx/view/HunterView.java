@@ -108,10 +108,11 @@ public class HunterView extends PlateauStage {
 
                 if (clickedCell != null) {
                     if (PlateauStage.getIsImg()){
-                        setRecImageHunter(row,col,this.getStringPathTexturePack() + (gameTreeMap.get(new Coordinate(row,col)).toString().toLowerCase())+".gif");
-                        if (gameTreeMap.get(new Coordinate(col,row)).isExit())
-                            setRecImageHunter(row,col,this.getStringPathTexturePack() +"empty.gif");
-
+                        if (clickedCell.isExit()) {
+                            setRecImageHunter(row, col, this.getStringPathTexturePack() + "empty.gif");
+                        } else {
+                            setRecImageHunter(row, col, this.getStringPathTexturePack() + (gameTreeMap.get(new Coordinate(row, col)).toString().toLowerCase()) + ".gif");
+                        }
                     } else {
                         showCase(row, col);
                     }
