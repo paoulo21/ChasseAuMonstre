@@ -499,7 +499,7 @@ public class Game extends Subject{
      * @throws MonsterWonException
      */
     public void playMonster(){
-        this.monster.monsterStrategy = new MonsterStrategy(this);
+        this.monster.monsterStrategy = new MonsterStrategy(this.getBooleanMap(),this);
         boolean move = false;
         while(!move){
             Coordinate iCoord = this.monster.getMonsterStrategy().play();
@@ -719,16 +719,22 @@ public class Game extends Subject{
     }
 
     /**
-     * <p>Programme principal</p>
-     * @param args les arguments
-     * @throws MonsterWonException
+     * <p>La méthode qui permet d'obtenir un tableau à double dimension de boolean représentant la map </p>
+     * Cette méthode permet de retourner un tableau à double dimension de boolean représentant la map
      */
-    public static void main(String[] args) {
-        Monster j1 = new Monster("Illies");
-        Hunter j2 = new Hunter("Hocine");
-        Game g1 = new Game(j1, j2);
-        g1.initializeBoard();
-        g1.monster.monsterStrategy = new MonsterStrategy(g1);
-        System.out.println(g1.getMonster().getMonsterStrategy().getParcours()); 
+
+    public boolean[][] getBooleanMap(){
+        boolean[][] map = new boolean[getSizeX()][getSizeY()];
+        TreeMap<Coordinate, Cell> tmp = getGameTreeMap();
+        for(int x = 0; x < getSizeX(); x ++){
+            for(int y = 0; y < getSizeY(); y ++){
+                if(tmp.get(new Coordinate(x,y)).getInfoCell().equals(CellInfo.WALL)){
+                    map[x][y] = false;
+                }else{
+                    map[x][y] = true;
+                }
+            }
+        }
+        return map;
     }
 }
