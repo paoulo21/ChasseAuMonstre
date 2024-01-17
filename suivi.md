@@ -135,6 +135,10 @@ Contacts :
 * Amélioration méthode initializeBoard
 * Amélioration de l'IA du monstre
 
+# Paul-Louis GOMIS #
+* Image visible sur la vue Hunter
+* Chemin du monstre visible sur vue hunter sans image
+
 ## Semaine du 11 Décembre ##
 
 # Hocine CHEBOUT #
@@ -170,6 +174,10 @@ Contacts :
 * Fix probleme IA
 * Debut Algorithme IA monster compliqué (A*)
 
+# Paul-Louis GOMIS #
+* Refactoring
+* Reglage d'erreur au relancement de la partie
+
 ## Semaine du 25 Décembre ##
 
 # Hocine CHEBOUT #
@@ -191,6 +199,7 @@ Contacts :
 # Manel BOUMANSOUR #
 
 # Paul-Louis GOMIS #
+Reglage d'erreur(sortie accesible de n'importe ou)
 
 ## Semaine du 8 janvier ##
 
@@ -199,3 +208,8 @@ Contacts :
 * Refactorisation du code
 * Ajout de lajadoc
 * Ajout de tests
+
+# Paul-Louis GOMIS #
+* Correction de code (relancer une partie et partie prédéfinie tout les 2 disponibles)
+* Reglage d'erreur sonarlint
+* Sortie non visible sur Hunter avec image
